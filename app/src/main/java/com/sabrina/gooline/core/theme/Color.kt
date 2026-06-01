@@ -1,4 +1,4 @@
-package com.sabrina.gooline.ui.theme
+package com.sabrina.gooline.core.theme
 
 import androidx.compose.ui.graphics.Color
 
