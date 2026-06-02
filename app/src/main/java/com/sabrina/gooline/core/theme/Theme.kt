@@ -32,6 +32,21 @@ private val LightColorScheme = lightColorScheme(
     */
 )
 
+
+private val GooLineColorScheme = darkColorScheme(
+    primary = GooLinePrimary,
+    secondary = GooLineSecondary,
+    background = GooLineBackground,
+    surface = GooLineSurface,
+    surfaceVariant = GooLineSurfaceVariant,
+    error = GooLineError,
+    onPrimary = TextPrimary,
+    onBackground = TextPrimary,
+    onSurface = TextPrimary,
+    onSurfaceVariant = TextSecondary
+)
+
+
 @Composable
 fun GooLineTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
@@ -50,7 +65,7 @@ fun GooLineTheme(
     }
 
     MaterialTheme(
-        colorScheme = colorScheme,
+        colorScheme = GooLineColorScheme,
         typography = Typography,
         content = content
     )
