@@ -2,22 +2,25 @@ package com.sabrina.gooline.core.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowForward
+import androidx.compose.material.icons.outlined.Home
+import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.ShoppingCart
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.sabrina.gooline.core.theme.TextPrimary
@@ -25,122 +28,205 @@ import com.sabrina.gooline.core.theme.TextSecondary
 
 data class CargoInfo(
     val id: String,
-    val fromLocation: String,
-    val toLocation: String,
-    val date: String,
+    val fromCity: String,
+    val fromDate: String,
+    val toCity: String,
+    val toDate: String,
+    val distance: String,
     val transportType: String,
     val weight: String,
     val volume: String,
     val price: String
 )
 
-
 @Composable
 fun CargoCard(
     cargo: CargoInfo,
-    onClick: () -> Unit,
+    onDetailClick: () -> Unit,
     modifier: Modifier = Modifier
-){
+) {
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
+            .clip(RoundedCornerShape(24.dp))
             .background(MaterialTheme.colorScheme.surface)
-            .clickable{onClick()}
-            .padding(16.dp)
+            .clickable { onDetailClick() }
+            .padding(20.dp)
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    text = cargo.fromLocation,
-                    color = TextPrimary,
-                    fontSize = 18.sp,
-                    fontWeight = FontWeight.Bold
-                )
-                Text(
-                    text = " ➔ ",
-                    color = MaterialTheme.colorScheme.primary,
-                    fontSize = 18.sp,
-                    fontWeight = FontWeight.Bold
-                )
-                Text(
-                    text = cargo.toLocation,
-                    color = TextPrimary,
-                    fontSize = 18.sp,
-                    fontWeight = FontWeight.Bold
+            Column(modifier = Modifier.weight(1f)) {
+                Text(text = "YUKLASH", color = TextSecondary, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+                Spacer(modifier = Modifier.height(4.dp))
+                Text(text = cargo.fromCity, color = TextPrimary, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                Spacer(modifier = Modifier.height(4.dp))
+                Text(text = cargo.fromDate, color = TextSecondary, fontSize = 13.sp)
+            }
+
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                modifier = Modifier.padding(horizontal = 8.dp)
+            ) {
+                Box(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(6.dp))
+                        .background(MaterialTheme.colorScheme.surfaceVariant)
+                        .padding(horizontal = 8.dp, vertical = 4.dp)
+                ) {
+                    Text(text = cargo.distance, color = TextSecondary, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                }
+                Spacer(modifier = Modifier.height(4.dp))
+                Icon(
+                    imageVector = Icons.Default.ArrowForward,
+                    contentDescription = null,
+                    tint = TextSecondary.copy(alpha = 0.6f),
+                    modifier = Modifier.size(16.dp)
                 )
             }
 
-            Text(
-                text = cargo.date,
-                color = TextSecondary,
-                fontSize = 12.sp
-            )
+            Column(
+                modifier = Modifier.weight(1f),
+                horizontalAlignment = Alignment.End
+            ) {
+                Text(text = "TUSHIRISH", color = TextSecondary, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+                Spacer(modifier = Modifier.height(4.dp))
+                Text(text = cargo.toCity, color = TextPrimary, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                Spacer(modifier = Modifier.height(4.dp))
+                Text(text = cargo.toDate, color = TextSecondary, fontSize = 13.sp)
+            }
         }
 
-        Spacer(modifier = Modifier.height(2.dp))
+        Spacer(modifier = Modifier.height(18.dp))
 
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            CargoBadge(text = cargo.transportType)
-            CargoBadge(text = cargo.weight)
-            CargoBadge(text = cargo.volume)
+            CargoParamBadge(
+                icon = Icons.Outlined.Info,
+                text = cargo.weight,
+                modifier = Modifier.weight(1f)
+            )
+
+            CargoParamBadge(
+                icon = Icons.Outlined.ShoppingCart,
+                text = cargo.volume,
+                modifier = Modifier.weight(1f)
+            )
+
+            CargoParamBadge(
+                icon = Icons.Outlined.Home,
+                text = cargo.transportType,
+                modifier = Modifier.weight(1f)
+            )
         }
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(20.dp))
 
         Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(1.dp)
-                .background(MaterialTheme.colorScheme.surfaceVariant)
-            )
+                .background(TextSecondary.copy(alpha = 0.15f))
+        )
 
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(16.dp))
 
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
+            verticalAlignment = Alignment.Bottom
         ) {
-            Text(
-                text = "Taklif qilingan narx:",
-                color = TextSecondary,
-                fontSize = 14.sp
-            )
-            Text(
-                text = cargo.price,
-                color = MaterialTheme.colorScheme.primary,
-                fontSize = 18.sp,
-                fontWeight = FontWeight.ExtraBold
-            )
+            Column {
+                Text(text = "Taklif narxi", color = TextSecondary, fontSize = 13.sp)
+                Spacer(modifier = Modifier.height(4.dp))
+                Text(
+                    text = cargo.price,
+                    color = MaterialTheme.colorScheme.primary,
+                    fontSize = 22.sp,
+                    fontWeight = FontWeight.ExtraBold
+                )
+            }
+
+            Row(
+                modifier = Modifier
+                    .clip(CircleShape)
+                    .background(Color.White)
+                    .clickable { onDetailClick() }
+                    .padding(horizontal = 20.dp, vertical = 12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.Center
+            ) {
+                Text(
+                    text = "Batafsil",
+                    color = Color(0xFF0B121F),
+                    fontSize = 15.sp,
+                    fontWeight = FontWeight.Bold
+                )
+                Spacer(modifier = Modifier.width(6.dp))
+                Icon(
+                    imageVector = Icons.Default.ArrowForward,
+                    contentDescription = null,
+                    tint = Color(0xFF0B121F),
+                    modifier = Modifier.size(16.dp)
+                )
+            }
         }
     }
 }
 
-
 @Composable
-fun CargoBadge(
+fun CargoParamBadge(
+    icon: ImageVector,
     text: String,
     modifier: Modifier = Modifier
-){
-    Box(
+) {
+    Column(
         modifier = modifier
-            .clip(RoundedCornerShape(8.dp))
-            .background(MaterialTheme.colorScheme.surfaceVariant)
-            .padding(horizontal = 10.dp, vertical = 6.dp)
-    ){
+            .clip(RoundedCornerShape(16.dp))
+            .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f))
+            .padding(vertical = 14.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    ) {
+        Icon(
+            imageVector = icon,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.size(20.dp)
+        )
+        Spacer(modifier = Modifier.height(8.dp))
         Text(
             text = text,
             color = TextPrimary,
-            fontSize = 3.sp,
-            fontWeight = FontWeight.Medium
+            fontSize = 14.sp,
+            fontWeight = FontWeight.Bold
+        )
+    }
+}
+
+
+@Preview(showBackground = true, backgroundColor = 0xFF0B121F)
+@Composable
+fun PreviewCargoCard() {
+    Box(modifier = Modifier.padding(16.dp)) {
+        CargoCard(
+            cargo = CargoInfo(
+                id = "4921",
+                fromCity = "Toshkent",
+                fromDate = "Bugun, 14:00",
+                toCity = "Buxoro",
+                toDate = "Ertaga, 09:00",
+                distance = "540km",
+                weight = "22 Ton",
+                volume = "86 m³",
+                transportType = "Tent",
+                price = "4,200,000 UZS"
+            ),
+            onDetailClick = {}
         )
     }
 }
