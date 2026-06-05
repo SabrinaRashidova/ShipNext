@@ -12,6 +12,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -29,7 +30,8 @@ fun GooLineButton(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     isLoading: Boolean = false,
-    icon: ImageVector? = null,
+    leadingIcon: ImageVector? = null,
+    trailingIcon: ImageVector? = null,
     containerColor: Color = GooLinePrimary
 ) {
     Button(
@@ -41,17 +43,17 @@ fun GooLineButton(
         shape = RoundedCornerShape(12.dp),
         colors = ButtonDefaults.buttonColors(
             containerColor = containerColor,
-            disabledContentColor = containerColor.copy(alpha = 0.5f)
+            disabledContainerColor = containerColor.copy(alpha = 0.5f)
         )
-    ){
-        if (isLoading){
+    ) {
+        if (isLoading) {
             CircularProgressIndicator(
                 modifier = Modifier.size(24.dp),
                 color = TextPrimary,
                 strokeWidth = 2.dp
             )
-        }else{
-            icon?.let {
+        } else {
+            leadingIcon?.let {
                 Icon(
                     imageVector = it,
                     contentDescription = null,
@@ -60,21 +62,23 @@ fun GooLineButton(
                 )
                 Spacer(modifier = Modifier.width(8.dp))
             }
+
             Text(
                 text = text,
                 color = TextPrimary,
                 fontSize = 16.sp,
                 fontWeight = FontWeight.Bold
             )
+
+            trailingIcon?.let {
+                Spacer(modifier = Modifier.width(8.dp))
+                Icon(
+                    imageVector = it,
+                    contentDescription = null,
+                    tint = TextPrimary,
+                    modifier = Modifier.size(20.dp)
+                )
+            }
         }
     }
-}
-
-@Preview(showBackground = true)
-@Composable
-fun PreviewGooLineButton(){
-    GooLineButton(
-        text = "Yukni qabul qilish",
-        onClick = {}
-    )
 }
