@@ -59,6 +59,12 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.test.manifest)
 
     implementation("androidx.compose.material:material-icons-core")
-    implementation("androidx.compose.material:material-icons-extended") 
+    implementation("androidx.compose.material:material-icons-extended")
+
+
+    implementation("io.github.jan-tennert.supabase:postgrest-kt:3.6.0")
+    implementation("io.github.jan-tennert.supabase:gotrue-kt:2.6.1")
+
+    implementation("io.ktor:ktor-client-android:3.5.0")
 
 }

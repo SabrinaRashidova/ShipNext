@@ -1,0 +1,40 @@
+package com.sabrina.gooline.features.auth.data
+
+import com.sabrina.gooline.features.auth.domain.AuthRepository
+import io.github.jan.supabase.SupabaseClient
+import io.github.jan.supabase.auth.auth
+import io.github.jan.supabase.auth.providers.builtin.Phone
+
+class AuthRepositoryImpl(
+    private val supabaseClient: SupabaseClient,
+) : AuthRepository {
+    override suspend fun loginWithPhone(
+        phone: String,
+        password: String,
+    ): Result<Unit> {
+        return try {
+            val fullPhoneNumber = if (!phone.startsWith("+")) "+998$phone" else phone
+
+            supabaseClient.auth.signInWith(Phone) {
+                this.phone = fullPhoneNumber
+                this.password = password
+            }
+            Result.success(Unit)
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
+
+    override suspend fun logout(): Result<Unit> {
+        return try {
+            supabaseClient.auth.signOut()
+            Result.success(Unit)
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
+
+    override suspend fun isUserLoggedIn(): Boolean {
+        return supabaseClient.auth.currentSessionOrNull() != null
+    }
+}
