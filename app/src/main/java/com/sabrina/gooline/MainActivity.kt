@@ -3,45 +3,40 @@ package com.sabrina.gooline
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
+import com.sabrina.gooline.core.SupabaseModule
+import com.sabrina.gooline.features.auth.data.AuthRepositoryImpl
+import com.sabrina.gooline.features.auth.presentation.LoginScreen
+import com.sabrina.gooline.features.auth.presentation.LoginViewModel
 import com.sabrina.gooline.core.theme.GooLineTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
-        setContent {
-            GooLineTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
+
+        val authRepository = AuthRepositoryImpl(SupabaseModule.client)
+
+        val viewModelFactory = object : ViewModelProvider.Factory {
+            override fun <T : ViewModel> create(modelClass: Class<T>): T {
+                if (modelClass.isAssignableFrom(LoginViewModel::class.java)) {
+                    @Suppress("UNCHECKED_CAST")
+                    return LoginViewModel(authRepository) as T
                 }
+                throw IllegalArgumentException("Unknown ViewModel class")
             }
         }
-    }
-}
 
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
+        val loginViewModel = ViewModelProvider(this, viewModelFactory)[LoginViewModel::class.java]
 
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    GooLineTheme {
-        Greeting("Android")
+        setContent {
+            GooLineTheme {
+                LoginScreen(
+                    viewModel = loginViewModel,
+                    onLoginSuccess = { },
+                    onRegisterClick = {  }
+                )
+            }
+        }
     }
 }
