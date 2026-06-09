@@ -1,17 +1,18 @@
 package com.sabrina.gooline.features.auth.presentation
 
-import androidx.compose.runtime.MutableState
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.sabrina.gooline.features.auth.domain.AuthRepository
 import kotlinx.coroutines.channels.Channel
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
 
-class LoginViewModel : ViewModel(){
+class LoginViewModel(
+    private val authRepository: AuthRepository
+) : ViewModel(){
 
     private val _state = MutableStateFlow(LoginState())
     val state: StateFlow<LoginState> = _state.asStateFlow()
@@ -53,7 +54,15 @@ class LoginViewModel : ViewModel(){
         viewModelScope.launch {
             _state.value = _state.value.copy(isLoading = true)
 
-            delay(2000)
+            val result = authRepository.loginWithPhone(currentPhone, currentPassword)
+
+            _state.value = _state.value.copy(isLoading = false)
+
+            result.onSuccess {
+                _effect.send(LoginEffect.NavigateToHome)
+            }.onFailure { error ->
+                _state.value = _state.value.copy(errorMessage = error.localizedMessage ?: "Noma'lum xatolik yuz berdi")
+            }
 
             _state.value = _state.value.copy(isLoading = false)
 
