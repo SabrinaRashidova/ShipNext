@@ -1,6 +1,6 @@
-package com.sabrina.gooline.features.auth.login.data
+package com.sabrina.gooline.features.auth.data
 
-import com.sabrina.gooline.features.auth.login.domain.AuthRepository
+import com.sabrina.gooline.features.auth.domain.AuthRepository
 import io.github.jan.supabase.SupabaseClient
 import io.github.jan.supabase.auth.auth
 import io.github.jan.supabase.auth.providers.builtin.Phone
