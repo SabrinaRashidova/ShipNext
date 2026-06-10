@@ -1,4 +1,4 @@
-package com.sabrina.gooline.features.auth.presentation
+package com.sabrina.gooline.features.auth.login.presentation
 
 sealed interface LoginIntent {
     data class OnPhoneChanged(val phone: String) : LoginIntent

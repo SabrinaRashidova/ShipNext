@@ -6,9 +6,9 @@ import androidx.activity.compose.setContent
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import com.sabrina.gooline.core.SupabaseModule
-import com.sabrina.gooline.features.auth.data.AuthRepositoryImpl
-import com.sabrina.gooline.features.auth.presentation.LoginScreen
-import com.sabrina.gooline.features.auth.presentation.LoginViewModel
+import com.sabrina.gooline.features.auth.login.data.AuthRepositoryImpl
+import com.sabrina.gooline.features.auth.login.presentation.LoginScreen
+import com.sabrina.gooline.features.auth.login.presentation.LoginViewModel
 import com.sabrina.gooline.core.theme.GooLineTheme
 
 class MainActivity : ComponentActivity() {

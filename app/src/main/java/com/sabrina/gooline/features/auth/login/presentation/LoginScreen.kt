@@ -1,4 +1,4 @@
-package com.sabrina.gooline.features.auth.presentation
+package com.sabrina.gooline.features.auth.login.presentation
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background

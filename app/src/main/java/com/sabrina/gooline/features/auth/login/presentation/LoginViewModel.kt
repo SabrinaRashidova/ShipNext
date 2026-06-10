@@ -1,8 +1,8 @@
-package com.sabrina.gooline.features.auth.presentation
+package com.sabrina.gooline.features.auth.login.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.sabrina.gooline.features.auth.domain.AuthRepository
+import com.sabrina.gooline.features.auth.login.domain.AuthRepository
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
