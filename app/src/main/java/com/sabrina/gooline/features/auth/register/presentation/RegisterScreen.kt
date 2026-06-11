@@ -1,26 +1,34 @@
 package com.sabrina.gooline.features.auth.register.presentation
 
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowForward
+import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.Person
+import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.sabrina.gooline.R
 import com.sabrina.gooline.core.components.GooLineButton
 import com.sabrina.gooline.core.components.GooLineTextField
+import com.sabrina.gooline.core.theme.GooLineSecondary
+import com.sabrina.gooline.core.theme.TextPrimary
+import com.sabrina.gooline.core.theme.TextSecondary
 
 @Composable
 fun RegisterScreen(
@@ -35,89 +43,153 @@ fun RegisterScreen(
             modifier = Modifier.fillMaxSize(),
             contentScale = ContentScale.Crop
         )
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(
+                    Brush.verticalGradient(
+                        colors = listOf(
+                            Color(0xFF0B121F).copy(alpha = 0.6f),
+                            Color(0xFF0B121F).copy(alpha = 0.95f)
+                        )
+                    )
+                )
+        )
 
-        Surface(
-            modifier = Modifier.fillMaxSize(),
-            color = MaterialTheme.colorScheme.background.copy(alpha = 0.85f)
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .statusBarsPadding()
+                .navigationBarsPadding()
+                .padding(24.dp)
+                .verticalScroll(rememberScrollState()),
+            horizontalAlignment = Alignment.Start
         ) {
+            Spacer(modifier = Modifier.height(56.dp))
+
+            Text(
+                text = "RO'YXATDAN O'TISH",
+                color = GooLineSecondary,
+                fontSize = 12.sp,
+                fontWeight = FontWeight.Bold,
+                letterSpacing = 1.5.sp
+            )
+
+            Text(
+                text = "Yangi hisob yaratish",
+                color = TextPrimary,
+                fontSize = 32.sp,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.padding(vertical = 4.dp)
+            )
+
+            Text(
+                text = "Platformamizga qo'shiling va yuk tashiydigan buyurtmalarni oling",
+                color = TextSecondary,
+                fontSize = 15.sp,
+                lineHeight = 20.sp
+            )
+
+            Spacer(modifier = Modifier.height(36.dp))
+
             Column(
                 modifier = Modifier
-                    .fillMaxSize()
-                    .padding(24.dp),
-                verticalArrangement = Arrangement.Center,
-                horizontalAlignment = Alignment.CenterHorizontally
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(24.dp))
+                    .background(Color(0xFF0E1726).copy(alpha = 0.9f))
+                    .padding(20.dp)
             ) {
-                Text(
-                    text = "RO'YXATDAN O'TISH",
-                    style = MaterialTheme.typography.headlineMedium,
-                    color = MaterialTheme.colorScheme.onBackground
-                )
-
-                Spacer(modifier = Modifier.height(24.dp))
-
                 GooLineTextField(
                     value = state.name,
-                    onValueChange = { onIntent(RegisterIntent.OnNameChanged(it))},
+                    onValueChange = { onIntent(RegisterIntent.OnNameChanged(it)) },
                     label = "ISM VA FAMILIYA",
-                    placeholder = "John Doe"
+                    placeholder = "John Doe",
+                    leadingIcon = {
+                        Icon(Icons.Default.Person, contentDescription = null, tint = TextSecondary)
+                    }
                 )
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(20.dp))
 
                 GooLineTextField(
                     value = state.phone,
-                    onValueChange = { onIntent(RegisterIntent.OnPhoneChanged(it))},
+                    onValueChange = { onIntent(RegisterIntent.OnPhoneChanged(it)) },
                     label = "TELEFON RAQAMI",
-                    placeholder = "90 123 45 67"
+                    placeholder = "90 123 45 67",
+                    leadingIcon = {
+                        Text(
+                            text = "+998",
+                            color = TextPrimary,
+                            fontWeight = FontWeight.Medium,
+                            modifier = Modifier.padding(start = 16.dp, end = 8.dp)
+                        )
+                    }
                 )
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(20.dp))
 
                 GooLineTextField(
                     value = state.password,
                     onValueChange = { onIntent(RegisterIntent.OnPasswordChanged(it)) },
                     label = "MAXFIY KALIT",
+                    placeholder = "••••••••",
                     isPassword = true,
                     isPasswordVisible = state.isPasswordVisible,
                     onPasswordToggle = { onIntent(RegisterIntent.OnTogglePasswordVisibility) },
-                    placeholder = ""
+                    leadingIcon = {
+                        Icon(Icons.Default.Lock, contentDescription = null, tint = TextSecondary)
+                    }
                 )
+
+                Spacer(modifier = Modifier.height(20.dp))
 
                 GooLineTextField(
                     value = state.confirmPassword,
                     onValueChange = { onIntent(RegisterIntent.OnConfirmPasswordChanged(it)) },
                     label = "MAXFIY KALITNI TASDIQLASH",
+                    placeholder = "••••••••",
                     isPassword = true,
                     isPasswordVisible = state.isConfirmPasswordVisible,
                     onPasswordToggle = { onIntent(RegisterIntent.OnToggleConfirmPasswordVisibility) },
-                    placeholder = ""
+                    leadingIcon = {
+                        Icon(Icons.Default.Lock, contentDescription = null, tint = TextSecondary)
+                    }
                 )
 
                 if (state.errorMessage != null) {
                     Text(
                         text = state.errorMessage,
                         color = MaterialTheme.colorScheme.error,
-                        modifier = Modifier.padding(vertical = 8.dp)
+                        fontSize = 13.sp,
+                        modifier = Modifier.padding(top = 12.dp, start = 4.dp)
                     )
                 }
 
-                Spacer(modifier = Modifier.height(24.dp))
+                Spacer(modifier = Modifier.height(28.dp))
 
                 GooLineButton(
                     text = "Ro'yxatdan o'tish",
                     isLoading = state.isLoading,
-                    onClick = { onIntent(RegisterIntent.OnRegisterClicked) }
+                    onClick = { onIntent(RegisterIntent.OnRegisterClicked) },
+                    trailingIcon = Icons.Default.ArrowForward
                 )
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(20.dp))
 
-                TextButton(onClick = onNavigateToLogin) {
+                TextButton(
+                    onClick = onNavigateToLogin,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
                     Text(
                         text = "Akkountingiz bormi? Tizimga kirish",
-                        color = MaterialTheme.colorScheme.primary
+                        color = GooLineSecondary,
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.Medium
                     )
                 }
             }
+
+            Spacer(modifier = Modifier.height(40.dp))
         }
     }
 }

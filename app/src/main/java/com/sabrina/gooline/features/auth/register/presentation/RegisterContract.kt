@@ -20,3 +20,7 @@ sealed interface RegisterIntent {
     object OnToggleConfirmPasswordVisibility: RegisterIntent
     object OnRegisterClicked: RegisterIntent
 }
+
+sealed interface RegisterEffect {
+    object NavigateToHome : RegisterEffect
+}

@@ -10,8 +10,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowForward
 import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.Visibility
-import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -24,8 +22,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -138,7 +134,7 @@ fun LoginContent(
                 lineHeight = 20.sp
             )
 
-            Spacer(modifier = Modifier.height(48.dp))
+            Spacer(modifier = Modifier.height(36.dp))
 
             Column(
                 modifier = Modifier
@@ -147,16 +143,10 @@ fun LoginContent(
                     .background(Color(0xFF0E1726).copy(alpha = 0.9f))
                     .padding(20.dp)
             ) {
-                Text(
-                    text = "TELEFON RAQAMI",
-                    color = TextSecondary,
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier.padding(bottom = 8.dp)
-                )
                 GooLineTextField(
                     value = state.phone,
                     onValueChange = { onIntent(LoginIntent.OnPhoneChanged(it)) },
+                    label = "TELEFON RAQAMI",
                     placeholder = "90 123 45 67",
                     leadingIcon = {
                         Text(
@@ -171,30 +161,16 @@ fun LoginContent(
 
                 Spacer(modifier = Modifier.height(20.dp))
 
-                Text(
-                    text = "MAXFIY KALIT",
-                    color = TextSecondary,
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier.padding(bottom = 8.dp)
-                )
-
                 GooLineTextField(
                     value = state.password,
                     onValueChange = { onIntent(LoginIntent.OnPasswordChanged(it)) },
+                    label = "MAXFIY KALIT",
                     placeholder = "••••••••",
-                    visualTransformation = if (state.isPasswordVisible) VisualTransformation.None else PasswordVisualTransformation(),
+                    isPassword = true,
+                    isPasswordVisible = state.isPasswordVisible,
+                    onPasswordToggle = { onIntent(LoginIntent.OnTogglePasswordVisibility) },
                     leadingIcon = {
                         Icon(Icons.Default.Lock, contentDescription = null, tint = TextSecondary)
-                    },
-                    trailingIcon = {
-                        IconButton(onClick = { onIntent(LoginIntent.OnTogglePasswordVisibility) }) {
-                            Icon(
-                                imageVector = if (state.isPasswordVisible) Icons.Default.Visibility else Icons.Default.VisibilityOff,
-                                contentDescription = null,
-                                tint = TextSecondary
-                            )
-                        }
                     }
                 )
 
@@ -205,9 +181,7 @@ fun LoginContent(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
                         Checkbox(
                             checked = state.rememberMe,
                             onCheckedChange = { onIntent(LoginIntent.OnToggleRememberMe(it)) },
@@ -275,15 +249,4 @@ fun LoginContent(
             )
         }
     }
-}
-
-
-@Preview
-@Composable
-fun PreviewLoginScreen() {
-    LoginContent(
-        state = LoginState(),
-        onIntent = {},
-        onRegisterClick = {}
-    )
 }

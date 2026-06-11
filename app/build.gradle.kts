@@ -79,4 +79,6 @@ dependencies {
 
     implementation("io.ktor:ktor-client-android:3.2.3")
 
+    implementation("androidx.navigation:navigation-compose:2.8.8")
+
 }

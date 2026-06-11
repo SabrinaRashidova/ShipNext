@@ -12,7 +12,7 @@ import kotlinx.coroutines.launch
 
 class RegisterViewModel(
     private val authRepository: AuthRepository
-) : ViewModel(){
+) : ViewModel() {
 
     private val _state = MutableStateFlow(RegisterState())
     val state: StateFlow<RegisterState> = _state.asStateFlow()
@@ -20,14 +20,48 @@ class RegisterViewModel(
     private val _effect = Channel<RegisterEffect>()
     val effect = _effect.receiveAsFlow()
 
-    private fun executeRegister(){
+    fun handleIntent(intent: RegisterIntent) {
+        when (intent) {
+            is RegisterIntent.OnNameChanged -> {
+                _state.value = _state.value.copy(name = intent.name, errorMessage = null)
+            }
+            is RegisterIntent.OnPhoneChanged -> {
+                _state.value = _state.value.copy(phone = intent.phone, errorMessage = null)
+            }
+            is RegisterIntent.OnPasswordChanged -> {
+                _state.value = _state.value.copy(password = intent.password, errorMessage = null)
+            }
+            is RegisterIntent.OnConfirmPasswordChanged -> {
+                _state.value = _state.value.copy(confirmPassword = intent.confirmPassword, errorMessage = null)
+            }
+            RegisterIntent.OnTogglePasswordVisibility -> {
+                _state.value = _state.value.copy(isPasswordVisible = !_state.value.isPasswordVisible)
+            }
+            RegisterIntent.OnToggleConfirmPasswordVisibility -> {
+                _state.value = _state.value.copy(isConfirmPasswordVisible = !_state.value.isConfirmPasswordVisible)
+            }
+            RegisterIntent.OnRegisterClicked -> {
+                executeRegister()
+            }
+        }
+    }
+
+    private fun executeRegister() {
         val currentName = _state.value.name
         val currentPhone = _state.value.phone
         val currentPassword = _state.value.password
+        val currentConfirmPassword = _state.value.confirmPassword
 
-        if (currentName.isBlank() || currentPhone.isBlank() || currentPassword.length < 6){
+        if (currentName.isBlank() || currentPhone.isBlank() || currentPassword.length < 6) {
             _state.value = _state.value.copy(
                 errorMessage = "Iltimos, ma'lumotlarni to'g'ri va to'liq kiriting"
+            )
+            return
+        }
+
+        if (currentPassword != currentConfirmPassword) {
+            _state.value = _state.value.copy(
+                errorMessage = "Kiritilgan maxfiy kalitlar bir-biriga mos kelmadi!"
             )
             return
         }
@@ -35,7 +69,11 @@ class RegisterViewModel(
         viewModelScope.launch {
             _state.value = _state.value.copy(isLoading = true)
 
-            val result = authRepository.registerWithPhone(currentPhone,currentPhone,currentPassword)
+            val result = authRepository.registerWithPhone(
+                name = currentName,
+                phone = currentPhone,
+                password = currentPassword
+            )
 
             _state.value = _state.value.copy(isLoading = false)
 
