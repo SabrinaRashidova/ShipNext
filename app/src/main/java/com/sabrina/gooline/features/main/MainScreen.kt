@@ -27,6 +27,7 @@ import androidx.navigation.compose.rememberNavController
 import com.sabrina.gooline.core.theme.GooLineSecondary
 import com.sabrina.gooline.core.theme.TextPrimary
 import com.sabrina.gooline.core.theme.TextSecondary
+import com.sabrina.gooline.features.orders.presenation.OrdersScreen
 
 @Composable
 fun MainScreen(
@@ -92,7 +93,11 @@ fun MainScreen(
             modifier = Modifier.padding(innerPadding)
         ){
             composable(BottomNavItem.Orders.route) {
-                PlaceholderScreen(title = "Buyurtmalar Ekrani (Yaqinda)")
+                OrdersScreen(
+                    onCargoClick = { selectedCargo ->
+
+                    }
+                )
             }
             composable(BottomNavItem.MyTrips.route) {
                 PlaceholderScreen(title = "Mening Reyslarim Ekrani (Yaqinda)")
