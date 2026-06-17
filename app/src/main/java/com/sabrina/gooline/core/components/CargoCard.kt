@@ -9,6 +9,9 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowForward
 import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.Inventory2
+import androidx.compose.material.icons.outlined.LocalShipping
+import androidx.compose.material.icons.outlined.Scale
 import androidx.compose.material.icons.outlined.ShoppingCart
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -106,19 +109,19 @@ fun CargoCard(
             horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             CargoParamBadge(
-                icon = Icons.Outlined.Info,
+                icon = Icons.Outlined.Scale,
                 text = cargo.weight,
                 modifier = Modifier.weight(1f)
             )
 
             CargoParamBadge(
-                icon = Icons.Outlined.ShoppingCart,
+                icon = Icons.Outlined.Inventory2,
                 text = cargo.volume,
                 modifier = Modifier.weight(1f)
             )
 
             CargoParamBadge(
-                icon = Icons.Outlined.Home,
+                icon = Icons.Outlined.LocalShipping,
                 text = cargo.transportType,
                 modifier = Modifier.weight(1f)
             )

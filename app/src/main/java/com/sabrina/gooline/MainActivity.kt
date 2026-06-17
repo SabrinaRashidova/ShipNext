@@ -53,7 +53,7 @@ class MainActivity : ComponentActivity() {
 
                     NavHost(
                         navController = rootNavController,
-                        startDestination = "auth_graph"
+                        startDestination = "main_screen"
                     ) {
 
                         authNavGraph(

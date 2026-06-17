@@ -13,11 +13,13 @@ import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
@@ -27,7 +29,9 @@ import androidx.navigation.compose.rememberNavController
 import com.sabrina.gooline.core.theme.GooLineSecondary
 import com.sabrina.gooline.core.theme.TextPrimary
 import com.sabrina.gooline.core.theme.TextSecondary
-import com.sabrina.gooline.features.orders.presenation.OrdersScreen
+import com.sabrina.gooline.features.orders.domain.MockOrdersRepositoryImpl
+import com.sabrina.gooline.features.orders.presenation.OrdersViewModel
+import com.sabrina.gooline.features.orders.presentation.OrdersScreen
 
 @Composable
 fun MainScreen(
@@ -36,9 +40,14 @@ fun MainScreen(
     val bottomNavController = rememberNavController()
     val items = listOf(
         BottomNavItem.Orders,
-        BottomNavItem.MyTrips,
+        BottomNavItem.Process,
+        BottomNavItem.Wallet,
         BottomNavItem.Profile
     )
+
+    val ordersViewModel: OrdersViewModel = viewModel {
+        OrdersViewModel(repository = MockOrdersRepositoryImpl())
+    }
 
     Scaffold(
         bottomBar = {
@@ -93,14 +102,18 @@ fun MainScreen(
             modifier = Modifier.padding(innerPadding)
         ){
             composable(BottomNavItem.Orders.route) {
+                val state by ordersViewModel.state.collectAsState()
                 OrdersScreen(
-                    onCargoClick = { selectedCargo ->
-
-                    }
+                    state = state,
+                    onIntent = { intent -> ordersViewModel.handleIntent(intent)},
+                    onCargoClick = { selectedCargo -> }
                 )
             }
-            composable(BottomNavItem.MyTrips.route) {
-                PlaceholderScreen(title = "Mening Reyslarim Ekrani (Yaqinda)")
+            composable(BottomNavItem.Process.route) {
+                PlaceholderScreen(title = "Process Ekrani (Yaqinda)")
+            }
+            composable(BottomNavItem.Wallet.route) {
+                PlaceholderScreen(title = "Wallet Ekrani (Yaqinda)")
             }
             composable(BottomNavItem.Profile.route) {
                 PlaceholderScreen(title = "Profil Ekrani (Yaqinda)")
