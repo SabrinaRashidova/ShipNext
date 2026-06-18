@@ -1,0 +1,33 @@
+package com.sabrina.gooline.features.orders.data
+
+import com.sabrina.gooline.core.components.CargoInfo
+import com.sabrina.gooline.features.orders.domain.OrdersRepository
+import io.github.jan.supabase.SupabaseClient
+import io.github.jan.supabase.postgrest.postgrest
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+
+class SupabaseOrdersRepositoryImpl(
+    private val supabaseClient: SupabaseClient
+) : OrdersRepository{
+    override suspend fun getAvailableCargos(): List<CargoInfo> = withContext(Dispatchers.IO){
+        val response = supabaseClient.postgrest["cargos"]
+            .select()
+            .decodeList<CargoDto>()
+
+        response.map { dto ->
+            CargoInfo(
+                id = dto.id,
+                fromCity = dto.fromCity,
+                fromDate = dto.fromDate,
+                toCity = dto.toCity,
+                toDate = dto.toDate,
+                distance = "${dto.distance} km",
+                weight = "${dto.weight} Ton",
+                volume = "${dto.volume} m³",
+                transportType = dto.transportType,
+                price = String.format("%,.0f UZS", dto.price)
+            )
+        }
+    }
+}

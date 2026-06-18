@@ -26,9 +26,11 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.sabrina.gooline.core.SupabaseModule
 import com.sabrina.gooline.core.theme.GooLineSecondary
 import com.sabrina.gooline.core.theme.TextPrimary
 import com.sabrina.gooline.core.theme.TextSecondary
+import com.sabrina.gooline.features.orders.data.SupabaseOrdersRepositoryImpl
 import com.sabrina.gooline.features.orders.domain.MockOrdersRepositoryImpl
 import com.sabrina.gooline.features.orders.presenation.OrdersViewModel
 import com.sabrina.gooline.features.orders.presentation.OrdersScreen
@@ -46,7 +48,9 @@ fun MainScreen(
     )
 
     val ordersViewModel: OrdersViewModel = viewModel {
-        OrdersViewModel(repository = MockOrdersRepositoryImpl())
+        OrdersViewModel(
+            repository = SupabaseOrdersRepositoryImpl(supabaseClient = SupabaseModule.client)
+        )
     }
 
     Scaffold(
