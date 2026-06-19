@@ -29,12 +29,19 @@ class OrdersViewModel(
 
     private fun fetchCargos() {
         viewModelScope.launch {
-            _state.update { it.copy(isLoading = true,error = null) }
+            _state.update { it.copy(isLoading = true, error = null) }
             try {
                 val cargos = repository.getAvailableCargos()
                 _state.update { it.copy(isLoading = false, cargos = cargos) }
-            }catch (e: Exception) {
-                _state.update { it.copy(isLoading = false, error = e.localizedMessage ?: "Xatolik yuz berdi") }
+            } catch (e: Exception) {
+                e.printStackTrace()
+
+                _state.update {
+                    it.copy(
+                        isLoading = false,
+                        error = e.localizedMessage ?: "Xatolik yuz berdi"
+                    )
+                }
             }
         }
     }

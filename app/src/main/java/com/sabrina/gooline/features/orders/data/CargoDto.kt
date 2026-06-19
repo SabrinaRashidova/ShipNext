@@ -10,7 +10,8 @@ data class CargoDto(
     @SerialName("from_date") val fromDate: String,
     @SerialName("to_city") val toCity: String,
     @SerialName("to_date") val toDate: String,
-    @SerialName("distance") val distance: String,
+
+    @SerialName("distance") val distance: Int,
     @SerialName("transport_type") val transportType: String,
     @SerialName("weight") val weight: Double,
     @SerialName("volume") val volume: Double,

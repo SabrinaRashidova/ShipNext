@@ -31,7 +31,6 @@ import com.sabrina.gooline.core.theme.GooLineSecondary
 import com.sabrina.gooline.core.theme.TextPrimary
 import com.sabrina.gooline.core.theme.TextSecondary
 import com.sabrina.gooline.features.orders.data.SupabaseOrdersRepositoryImpl
-import com.sabrina.gooline.features.orders.domain.MockOrdersRepositoryImpl
 import com.sabrina.gooline.features.orders.presenation.OrdersViewModel
 import com.sabrina.gooline.features.orders.presentation.OrdersScreen
 
