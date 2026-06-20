@@ -8,7 +8,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.NavigationBarItemColors
 import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -33,6 +32,7 @@ import com.sabrina.gooline.core.theme.TextSecondary
 import com.sabrina.gooline.features.orders.data.SupabaseOrdersRepositoryImpl
 import com.sabrina.gooline.features.orders.presenation.OrdersViewModel
 import com.sabrina.gooline.features.orders.presentation.OrdersScreen
+import com.sabrina.gooline.navigation.CargoDetailsRoute
 
 @Composable
 fun MainScreen(
@@ -109,7 +109,11 @@ fun MainScreen(
                 OrdersScreen(
                     state = state,
                     onIntent = { intent -> ordersViewModel.handleIntent(intent)},
-                    onCargoClick = { selectedCargo -> }
+                    onCargoClick = { selectedCargo ->
+                        selectedCargo.id.let {cargoId->
+                            rootNavController.navigate(CargoDetailsRoute(cargoId = cargoId))
+                        }
+                    }
                 )
             }
             composable(BottomNavItem.Process.route) {
