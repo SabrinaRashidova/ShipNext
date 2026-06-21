@@ -5,7 +5,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
-import com.sabrina.gooline.features.cargo_detail.CargoDetailsScreen
+import com.sabrina.gooline.features.cargo_detail.presentation.CargoDetailsScreen
 import com.sabrina.gooline.features.main.MainScreen
 
 @Composable

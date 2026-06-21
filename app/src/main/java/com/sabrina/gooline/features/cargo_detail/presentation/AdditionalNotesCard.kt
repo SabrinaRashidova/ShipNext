@@ -1,0 +1,45 @@
+package com.sabrina.gooline.features.cargo_detail.presentation
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+
+@Composable
+fun AdditionalNotesCard(
+    notes: String = "Yuklar qutilarda joylashgan. Ehtiyotkorlik bilan ortish kerak. Kelish vaqtida oldindan qo'ng'iroq qiling."
+){
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(20.dp))
+            .background(Color(0xFF131C2E))
+            .padding(16.dp)
+    ) {
+        Text(
+            text = "QO'SHIMCHA IZOH",
+            color = Color(0xFF94A3B8),
+            fontSize = 11.sp,
+            fontWeight = FontWeight.Bold,
+            letterSpacing = 1.sp
+        )
+        Spacer(modifier = Modifier.height(8.dp))
+        Text(
+            text = notes,
+            color = Color.White,
+            fontSize = 14.sp,
+            lineHeight = 20.sp
+        )
+    }
+}

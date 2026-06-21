@@ -1,8 +1,11 @@
-package com.sabrina.gooline.features.cargo_detail
+package com.sabrina.gooline.features.cargo_detail.presentation
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -21,49 +24,27 @@ fun CargoDetailsScreen(
     onBackClick: () -> Unit
 ){
     Scaffold(
-        bottomBar = {
-            Button(
-                onClick = {},
-                modifier = Modifier.fillMaxWidth().padding(16.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFFF9800))
-            ) {
-                Text("Yukni Qabul Qilish", color = Color.White)
-            }
-        }
-    ) {paddingValues ->
+        modifier = Modifier.fillMaxSize(),
+        containerColor = Color(0xFF0B121F)
+    ){paddingValues ->
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(paddingValues)
-                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 20.dp)
+                .verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            DetailHeader(onBackClick)
-
-            RouteInfoCard()
+            Spacer(modifier = Modifier.height(16.dp))
 
             SpecsGrid()
-
             CompanyCard()
+            AdditionalNotesCard()
+            Spacer(modifier = Modifier.height(12.dp))
+
+            AcceptCargoButton(onClick = { })
+
+            Spacer(modifier = Modifier.height(24.dp))
         }
     }
-}
-
-@Composable
-fun CompanyCard() {
-    TODO("Not yet implemented")
-}
-
-@Composable
-fun SpecsGrid() {
-    TODO("Not yet implemented")
-}
-
-@Composable
-fun RouteInfoCard() {
-    TODO("Not yet implemented")
-}
-
-@Composable
-fun DetailHeader(x0: () -> Unit) {
-    TODO("Not yet implemented")
 }
