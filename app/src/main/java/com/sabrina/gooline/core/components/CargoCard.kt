@@ -25,6 +25,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.sabrina.gooline.core.theme.TextPrimary
 import com.sabrina.gooline.core.theme.TextSecondary
+import com.sabrina.gooline.features.orders.data.CargoDto
 
 data class CargoInfo(
     val id: String,
@@ -38,6 +39,21 @@ data class CargoInfo(
     val volume: String,
     val price: String
 )
+
+fun CargoDto.toCargoInfo(): CargoInfo {
+    return CargoInfo(
+        id = this.id ?: "",
+        fromCity = this.fromCity ?: "Noma'lum",
+        fromDate = this.fromDate ?: "-",
+        toCity = this.toCity ?: "Noma'lum",
+        toDate = this.toDate ?: "-",
+        distance = if (this.distance != null) "${this.distance} km" else "-",
+        weight = if (this.weight != null) "${this.weight} Ton" else "-",
+        volume = if (this.volume != null) "${this.volume} m³" else "-",
+        transportType = this.transportType ?: "Oddiy",
+        price = String.format("%,d UZS", this.price ?: 0)
+    )
+}
 
 @Composable
 fun CargoCard(

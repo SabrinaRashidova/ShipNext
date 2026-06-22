@@ -31,22 +31,22 @@ import androidx.compose.ui.unit.sp
 @Composable
 fun SpecsGrid(
     modifier: Modifier = Modifier,
-    cargType: String = "Mebel",
+    cargoType: String = "Mebel",
     paymentType: String = "Naqd pul",
     weight: String = "2.5 Ton",
-    tranportType: String = "Tent (Kichik)"
+    transportType: String = "Tent (Kichik)"
 ){
     Column(
         modifier = modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            SpecItemCard(title = "Yuk turi", value = cargType, icon = Icons.Outlined.Inventory2, iconColor = Color(0xFFF59E0B), modifier = Modifier.weight(1f))
+            SpecItemCard(title = "Yuk turi", value = cargoType, icon = Icons.Outlined.Inventory2, iconColor = Color(0xFFF59E0B), modifier = Modifier.weight(1f))
             SpecItemCard(title = "To'lov turi", value = paymentType, icon = Icons.Outlined.Payments, iconColor = Color(0xFF10B981), modifier = Modifier.weight(1f))
         }
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             SpecItemCard(title = "Og'irlik", value = weight, icon = Icons.Outlined.Scale, iconColor = Color(0xFF3B82F6), modifier = Modifier.weight(1f))
-            SpecItemCard(title = "Transport", value = tranportType, icon = Icons.Outlined.LocalShipping, iconColor = Color(0xFFA855F7), modifier = Modifier.weight(1f))
+            SpecItemCard(title = "Transport", value = transportType, icon = Icons.Outlined.LocalShipping, iconColor = Color(0xFFA855F7), modifier = Modifier.weight(1f))
         }
     }
 }

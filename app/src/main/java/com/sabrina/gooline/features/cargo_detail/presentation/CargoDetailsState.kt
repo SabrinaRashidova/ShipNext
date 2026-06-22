@@ -1,0 +1,9 @@
+package com.sabrina.gooline.features.cargo_detail.presentation
+
+import com.sabrina.gooline.core.components.CargoInfo
+
+data class CargoDetailsState(
+    val isLoading: Boolean = false,
+    val cargo: CargoInfo? = null,
+    val error: String? = null
+)

@@ -1,8 +1,10 @@
 package com.sabrina.gooline.features.orders.data
 
 import com.sabrina.gooline.core.components.CargoInfo
+import com.sabrina.gooline.core.components.toCargoInfo
 import com.sabrina.gooline.features.orders.domain.OrdersRepository
 import io.github.jan.supabase.SupabaseClient
+import io.github.jan.supabase.postgrest.from
 import io.github.jan.supabase.postgrest.postgrest
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -30,4 +32,43 @@ class SupabaseOrdersRepositoryImpl(
             )
         }
     }
+
+    override suspend fun getCargoById(id: String): CargoInfo? {
+        return try {
+            val cargoDto = supabaseClient
+                .from("cargos")
+                .select {
+                    filter { eq("id",id) }
+                }
+                .decodeAsOrNull<CargoDto>()
+            cargoDto?.toCargoInfo()
+        }catch (e: Exception){
+            e.printStackTrace()
+            null
+        }
+    }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
