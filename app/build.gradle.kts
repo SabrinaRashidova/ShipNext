@@ -4,7 +4,10 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
-    id("org.jetbrains.kotlin.plugin.serialization") version "1.9.24"
+    alias(libs.plugins.kotlin.serialization)
+    alias(libs.plugins.hilt.android)
+//    alias(libs.plugins.ksp)
+    id("kotlin-kapt")
 }
 
 android {
@@ -81,5 +84,10 @@ dependencies {
     implementation("io.ktor:ktor-client-android:3.2.3")
 
     implementation("androidx.navigation:navigation-compose:2.8.8")
+
+    implementation(libs.hilt.android)
+    kapt(libs.hilt.compiler)
+    implementation(libs.hilt.navigation.compose)
+
 
 }

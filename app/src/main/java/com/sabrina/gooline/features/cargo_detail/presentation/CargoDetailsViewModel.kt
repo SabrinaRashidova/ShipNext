@@ -3,11 +3,14 @@ package com.sabrina.gooline.features.cargo_detail.presentation
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.sabrina.gooline.features.orders.domain.OrdersRepository
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
-class CargoDetailsViewModel(
+@HiltViewModel
+class CargoDetailsViewModel @Inject constructor(
     private val repository: OrdersRepository
 ) : ViewModel(){
 
