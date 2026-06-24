@@ -8,8 +8,9 @@ import io.github.jan.supabase.postgrest.from
 import io.github.jan.supabase.postgrest.postgrest
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import javax.inject.Inject
 
-class SupabaseOrdersRepositoryImpl(
+class SupabaseOrdersRepositoryImpl @Inject constructor(
     private val supabaseClient: SupabaseClient
 ) : OrdersRepository{
     override suspend fun getAvailableCargos(): List<CargoInfo> = withContext(Dispatchers.IO){

@@ -5,9 +5,12 @@ plugins {
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.kotlin.serialization)
-    alias(libs.plugins.hilt.android)
+//    alias(libs.plugins.hilt.android)
 //    alias(libs.plugins.ksp)
+//    id("kotlin-kapt")
+
     id("kotlin-kapt")
+    id("com.google.dagger.hilt.android")
 }
 
 android {
@@ -85,9 +88,15 @@ dependencies {
 
     implementation("androidx.navigation:navigation-compose:2.8.8")
 
-    implementation(libs.hilt.android)
-    kapt(libs.hilt.compiler)
-    implementation(libs.hilt.navigation.compose)
+//    implementation(libs.hilt.android)
+//    ksp(libs.hilt.compiler)
+//    implementation(libs.hilt.navigation.compose)
 
+    implementation("com.squareup:javapoet:1.13.0")
+
+
+    implementation("com.google.dagger:hilt-android:2.57.1")
+    kapt("com.google.dagger:hilt-android-compiler:2.57.1")
+    implementation("androidx.hilt:hilt-navigation-compose:1.2.0")
 
 }
