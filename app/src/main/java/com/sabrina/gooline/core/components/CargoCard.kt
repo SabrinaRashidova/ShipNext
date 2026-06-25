@@ -51,7 +51,7 @@ fun CargoDto.toCargoInfo(): CargoInfo {
         weight = if (this.weight != null) "${this.weight} Ton" else "-",
         volume = if (this.volume != null) "${this.volume} m³" else "-",
         transportType = this.transportType ?: "Oddiy",
-        price = String.format("%,d UZS", this.price ?: 0)
+        price = String.format("%,.0f UZS", this.price)
     )
 }
 

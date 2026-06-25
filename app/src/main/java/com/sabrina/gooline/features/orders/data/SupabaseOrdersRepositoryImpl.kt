@@ -41,7 +41,7 @@ class SupabaseOrdersRepositoryImpl @Inject constructor(
                 .select {
                     filter { eq("id",id) }
                 }
-                .decodeAsOrNull<CargoDto>()
+                .decodeSingleOrNull<CargoDto>()
             cargoDto?.toCargoInfo()
         }catch (e: Exception){
             e.printStackTrace()
