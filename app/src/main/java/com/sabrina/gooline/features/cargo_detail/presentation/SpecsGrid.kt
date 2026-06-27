@@ -12,10 +12,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.LocalShipping
 import androidx.compose.material.icons.outlined.Inventory2
 import androidx.compose.material.icons.outlined.LocalShipping
 import androidx.compose.material.icons.outlined.Payments
 import androidx.compose.material.icons.outlined.Scale
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -27,56 +30,41 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.sabrina.gooline.core.components.CargoInfo
 
 @Composable
-fun SpecsGrid(
-    modifier: Modifier = Modifier,
-    cargoType: String = "Mebel",
-    paymentType: String = "Naqd pul",
-    weight: String = "2.5 Ton",
-    transportType: String = "Tent (Kichik)"
-){
-    Column(
-        modifier = modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
-    ) {
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            SpecItemCard(title = "Yuk turi", value = cargoType, icon = Icons.Outlined.Inventory2, iconColor = Color(0xFFF59E0B), modifier = Modifier.weight(1f))
-            SpecItemCard(title = "To'lov turi", value = paymentType, icon = Icons.Outlined.Payments, iconColor = Color(0xFF10B981), modifier = Modifier.weight(1f))
+fun SpecsGrid(cargo: CargoInfo) {
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
+            SpecBox(modifier = Modifier.weight(1f), title = "Yuk turi", value = "Mebel", iconColor = Color(0xFFF59E0B))
+            SpecBox(modifier = Modifier.weight(1f), title = "To'lov turi", value = "Naqd pul", iconColor = Color(0xFF10B981))
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            SpecItemCard(title = "Og'irlik", value = weight, icon = Icons.Outlined.Scale, iconColor = Color(0xFF3B82F6), modifier = Modifier.weight(1f))
-            SpecItemCard(title = "Transport", value = transportType, icon = Icons.Outlined.LocalShipping, iconColor = Color(0xFFA855F7), modifier = Modifier.weight(1f))
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
+            SpecBox(modifier = Modifier.weight(1f), title = "Og'irlik", value = cargo.weight, iconColor = Color(0xFF3B82F6))
+            SpecBox(modifier = Modifier.weight(1f), title = "Transport", value = cargo.transportType, iconColor = Color(0xFF8B5CF6))
         }
     }
 }
 
 @Composable
-fun SpecItemCard(
-    title: String,
-    value: String,
-    icon: ImageVector,
-    iconColor: Color,
-    modifier: Modifier = Modifier
-){
-    Column(
+fun SpecBox(modifier: Modifier, title: String, value: String, iconColor: Color) {
+    Card(
+        colors = CardDefaults.cardColors(containerColor = Color(0xFF151F32)),
+        shape = RoundedCornerShape(18.dp),
         modifier = modifier
-            .clip(RoundedCornerShape(20.dp))
-            .background(Color(0xFF131C2E))
-            .padding(16.dp)
     ) {
-        Box(
-            modifier = Modifier
-                .size(36.dp)
-                .clip(RoundedCornerShape(10.dp))
-                .background(iconColor.copy(alpha = 0.15f)),
-            contentAlignment = Alignment.Center
-        ){
-            Icon(imageVector = icon, contentDescription = null, tint = iconColor, modifier = Modifier.size(18.dp))
+        Column(modifier = Modifier.padding(16.dp)) {
+            Box(
+                modifier = Modifier
+                    .size(32.dp)
+                    .background(iconColor.copy(alpha = 0.15f), RoundedCornerShape(8.dp)),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(Icons.Default.LocalShipping, contentDescription = null, tint = iconColor, modifier = Modifier.size(16.dp))
+            }
+            Spacer(modifier = Modifier.height(12.dp))
+            Text(title, fontSize = 11.sp, color = Color.Gray)
+            Text(value, fontSize = 15.sp, color = Color.White, fontWeight = FontWeight.Bold)
         }
-        Spacer(modifier = Modifier.height(12.dp))
-        Text(text = title, color = Color(0xFF94A3B8), fontSize = 12.sp)
-        Spacer(modifier = Modifier.height(2.dp))
-        Text(text = value, color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.Bold)
     }
 }

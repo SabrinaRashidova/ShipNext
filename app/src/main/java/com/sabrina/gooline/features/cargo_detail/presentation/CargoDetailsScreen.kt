@@ -56,26 +56,32 @@ fun CargoDetailsScreen(
                     modifier = Modifier
                         .fillMaxSize()
                         .padding(paddingValues)
-                        .padding(horizontal = 20.dp)
-                        .verticalScroll(rememberScrollState()),
-                    verticalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
-                    Spacer(modifier = Modifier.height(16.dp))
+                    DetailsHeader(cargoId = cargoId.take(6), onBackClick = onBackClick)
 
-                    SpecsGrid(
-                        cargoType = cargo.transportType,
-                        weight = cargo.weight,
-                    )
+                    Column(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(horizontal = 20.dp)
+                            .verticalScroll(rememberScrollState()),
+                        verticalArrangement = Arrangement.spacedBy(16.dp)
+                    ) {
+                        RouteTimelineVisual(fromCity = cargo.fromCity, toCity = cargo.toCity)
 
-                    CompanyCard()
+                        MainRouteCard(cargo = cargo)
 
-                    AdditionalNotesCard()
+                        SpecsGrid(cargo = cargo)
 
-                    Spacer(modifier = Modifier.height(12.dp))
+                        CompanyCard()
 
-                    AcceptCargoButton(onClick = { })
+                        AdditionalNotesCard()
 
-                    Spacer(modifier = Modifier.height(24.dp))
+                        Spacer(modifier = Modifier.height(12.dp))
+
+                        AcceptCargoButton(onClick = {  })
+
+                        Spacer(modifier = Modifier.height(24.dp))
+                    }
                 }
             }
         }
