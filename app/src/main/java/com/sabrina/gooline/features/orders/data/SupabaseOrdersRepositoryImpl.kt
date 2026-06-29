@@ -29,7 +29,9 @@ class SupabaseOrdersRepositoryImpl @Inject constructor(
                 weight = "${dto.weight} Ton",
                 volume = "${dto.volume} m³",
                 transportType = dto.transportType,
-                price = String.format("%,.0f UZS", dto.price)
+                price = String.format("%,.0f UZS", dto.price),
+                cargoType = dto.cargoType,
+                paymentType = dto.paymentType
             )
         }
     }

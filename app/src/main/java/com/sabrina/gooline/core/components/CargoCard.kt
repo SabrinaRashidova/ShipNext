@@ -37,7 +37,9 @@ data class CargoInfo(
     val transportType: String,
     val weight: String,
     val volume: String,
-    val price: String
+    val price: String,
+    val cargoType: String,
+    val paymentType: String
 )
 
 fun CargoDto.toCargoInfo(): CargoInfo {
@@ -51,7 +53,9 @@ fun CargoDto.toCargoInfo(): CargoInfo {
         weight = if (this.weight != null) "${this.weight} Ton" else "-",
         volume = if (this.volume != null) "${this.volume} m³" else "-",
         transportType = this.transportType ?: "Oddiy",
-        price = String.format("%,.0f UZS", this.price)
+        price = String.format("%,.0f UZS", this.price),
+        cargoType = this.cargoType,
+        paymentType = this.paymentType
     )
 }
 
@@ -240,7 +244,9 @@ fun PreviewCargoCard() {
                 weight = "22 Ton",
                 volume = "86 m³",
                 transportType = "Tent",
-                price = "4,200,000 UZS"
+                price = "4,200,000 UZS",
+                cargoType = "",
+                paymentType = ""
             ),
             onDetailClick = {}
         )

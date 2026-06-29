@@ -36,8 +36,8 @@ import com.sabrina.gooline.core.components.CargoInfo
 fun SpecsGrid(cargo: CargoInfo) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
-            SpecBox(modifier = Modifier.weight(1f), title = "Yuk turi", value = "Mebel", iconColor = Color(0xFFF59E0B))
-            SpecBox(modifier = Modifier.weight(1f), title = "To'lov turi", value = "Naqd pul", iconColor = Color(0xFF10B981))
+            SpecBox(modifier = Modifier.weight(1f), title = "Yuk turi", value = cargo.cargoType, iconColor = Color(0xFFF59E0B))
+            SpecBox(modifier = Modifier.weight(1f), title = "To'lov turi", value = cargo.paymentType, iconColor = Color(0xFF10B981))
         }
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
             SpecBox(modifier = Modifier.weight(1f), title = "Og'irlik", value = cargo.weight, iconColor = Color(0xFF3B82F6))

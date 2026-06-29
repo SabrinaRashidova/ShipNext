@@ -15,5 +15,7 @@ data class CargoDto(
     @SerialName("transport_type") val transportType: String,
     @SerialName("weight") val weight: Double,
     @SerialName("volume") val volume: Double,
-    @SerialName("price") val price: Double
+    @SerialName("price") val price: Double,
+    @SerialName("cargo_type") val cargoType: String,
+    @SerialName("payment_type") val paymentType: String
 )
