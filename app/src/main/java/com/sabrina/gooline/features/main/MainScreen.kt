@@ -18,6 +18,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
@@ -46,11 +47,7 @@ fun MainScreen(
         BottomNavItem.Profile
     )
 
-    val ordersViewModel: OrdersViewModel = viewModel {
-        OrdersViewModel(
-            repository = SupabaseOrdersRepositoryImpl(supabaseClient = SupabaseModule.client)
-        )
-    }
+    val ordersViewModel: OrdersViewModel = hiltViewModel()
 
     Scaffold(
         bottomBar = {

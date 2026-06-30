@@ -1,5 +1,7 @@
 package com.sabrina.gooline.di
 
+import com.sabrina.gooline.features.auth.data.AuthRepositoryImpl
+import com.sabrina.gooline.features.auth.domain.AuthRepository
 import com.sabrina.gooline.features.orders.data.SupabaseOrdersRepositoryImpl
 import com.sabrina.gooline.features.orders.domain.OrdersRepository
 import dagger.Binds
@@ -17,4 +19,10 @@ abstract class RepositoryModule {
     abstract fun bindOrdersRepository(
         ordersRepositoryImpl: SupabaseOrdersRepositoryImpl
     ): OrdersRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindAuthRepository(
+        authRepositoryImpl: AuthRepositoryImpl
+    ): AuthRepository
 }

@@ -2,6 +2,7 @@ package com.sabrina.gooline.features.auth
 
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
@@ -20,13 +21,12 @@ sealed class AuthScreen(val route: String) {
 
 fun NavGraphBuilder.authNavGraph(
     navController: NavHostController,
-    loginViewModel: LoginViewModel,
-    registerViewModel: RegisterViewModel,
     onAuthSuccess: () -> Unit
 ){
     navigation(startDestination = AuthScreen.Login.route, route = "auth_graph"){
 
         composable(route = AuthScreen.Login.route) {
+            val loginViewModel: LoginViewModel = hiltViewModel()
             LoginScreen(
                 viewModel = loginViewModel,
                 onLoginSuccess = onAuthSuccess,
@@ -37,6 +37,7 @@ fun NavGraphBuilder.authNavGraph(
         }
 
         composable(route = AuthScreen.Register.route) {
+            val registerViewModel: RegisterViewModel = hiltViewModel()
             val state by registerViewModel.state.collectAsStateWithLifecycle()
 
             LaunchedEffect(Unit) {
