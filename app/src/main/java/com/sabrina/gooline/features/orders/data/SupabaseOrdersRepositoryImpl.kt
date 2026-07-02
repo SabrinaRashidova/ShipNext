@@ -50,6 +50,22 @@ class SupabaseOrdersRepositoryImpl @Inject constructor(
             null
         }
     }
+
+    override suspend fun acceptCargo(id: String): Boolean {
+        return try {
+            supabaseClient.from("cargos").update({
+                set("status", "accepted")
+            }) {
+                filter {
+                    eq("id",id)
+                }
+            }
+            true
+        } catch (e: Exception) {
+            e.printStackTrace()
+            false
+        }
+    }
 }
 
 

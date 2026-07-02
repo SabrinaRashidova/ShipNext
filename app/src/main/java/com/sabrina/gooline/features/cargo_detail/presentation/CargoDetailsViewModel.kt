@@ -20,6 +20,7 @@ class CargoDetailsViewModel @Inject constructor(
     fun handleIntent(intent: CargoDetailsIntent){
         when (intent){
             is CargoDetailsIntent.LoadCargoDetails -> fetchCargoDetails(intent.id)
+            is CargoDetailsIntent.AcceptCargo -> acceptCurrentCargo()
         }
     }
 
@@ -38,6 +39,25 @@ class CargoDetailsViewModel @Inject constructor(
                 _state.value = CargoDetailsState(
                     isLoading = false,
                     error = "Yuk ma'lumotlarini yuklashda xatolik yuz berdi"
+                )
+            }
+        }
+    }
+
+    private fun acceptCurrentCargo(){
+        val currentCargoId = _state.value.cargo?.id ?: return
+
+        viewModelScope.launch {
+            _state.value = _state.value.copy(isAccepting = true, error = null)
+
+            val isSuccess = repository.acceptCargo(currentCargoId)
+
+            if (isSuccess){
+                _state.value = _state.value.copy(isAccepting = false, isAcceptedSuccess = true)
+            }else{
+                _state.value = _state.value.copy(
+                    isAccepting = false,
+                    error = "Yukni qabul qilishda xatolik yuz berdi. Tarmoqni tekshiring."
                 )
             }
         }

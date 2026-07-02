@@ -5,5 +5,7 @@ import com.sabrina.gooline.core.components.CargoInfo
 data class CargoDetailsState(
     val isLoading: Boolean = false,
     val cargo: CargoInfo? = null,
-    val error: String? = null
+    val error: String? = null,
+    val isAccepting: Boolean = false,
+    val isAcceptedSuccess: Boolean = false
 )

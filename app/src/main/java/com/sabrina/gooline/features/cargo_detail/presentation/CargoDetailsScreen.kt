@@ -30,6 +30,12 @@ fun CargoDetailsScreen(
 
     val state by viewModel.state.collectAsState()
 
+    LaunchedEffect(state.isAcceptedSuccess) {
+        if (state.isAcceptedSuccess) {
+            onBackClick()
+        }
+    }
+
     LaunchedEffect(cargoId) {
         viewModel.handleIntent(CargoDetailsIntent.LoadCargoDetails(cargoId))
     }
@@ -78,7 +84,11 @@ fun CargoDetailsScreen(
 
                         Spacer(modifier = Modifier.height(12.dp))
 
-                        AcceptCargoButton(onClick = {  })
+                        AcceptCargoButton(onClick = {
+                            if (!state.isAccepting){
+                                viewModel.handleIntent(CargoDetailsIntent.AcceptCargo)
+                            }
+                        })
 
                         Spacer(modifier = Modifier.height(24.dp))
                     }
