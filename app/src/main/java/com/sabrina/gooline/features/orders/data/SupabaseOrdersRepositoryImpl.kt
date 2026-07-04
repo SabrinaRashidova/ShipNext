@@ -4,6 +4,7 @@ import com.sabrina.gooline.core.components.CargoInfo
 import com.sabrina.gooline.core.components.toCargoInfo
 import com.sabrina.gooline.features.orders.domain.OrdersRepository
 import io.github.jan.supabase.SupabaseClient
+import io.github.jan.supabase.auth.auth
 import io.github.jan.supabase.postgrest.from
 import io.github.jan.supabase.postgrest.postgrest
 import kotlinx.coroutines.Dispatchers
@@ -53,16 +54,21 @@ class SupabaseOrdersRepositoryImpl @Inject constructor(
 
     override suspend fun acceptCargo(id: String): Boolean {
         return try {
-            supabaseClient.from("cargos").update({
-                set("status", "accepted")
-            }) {
+            val currentUserId = supabaseClient.auth.currentSessionOrNull()?.user?.id
+
+            supabaseClient.from("cargos").update(
+                value = mapOf(
+                    "status" to  "accepted",
+                    "accepted_by" to currentUserId
+                )
+            ) {
                 filter {
                     eq("id",id)
                 }
             }
             true
         } catch (e: Exception) {
-            e.printStackTrace()
+            android.util.Log.e("SupabaseDebug", "Yukni biriktirishda xatolik", e)
             false
         }
     }
