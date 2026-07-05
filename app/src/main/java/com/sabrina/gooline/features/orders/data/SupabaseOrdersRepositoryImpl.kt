@@ -72,6 +72,42 @@ class SupabaseOrdersRepositoryImpl @Inject constructor(
             false
         }
     }
+
+    override suspend fun getActiveCargos(): List<CargoInfo> = withContext(Dispatchers.IO) {
+        try {
+            val currentUserId = supabaseClient.auth.currentSessionOrNull()?.user?.id
+                ?: return@withContext emptyList()
+
+            val response = supabaseClient.postgrest["cargos"]
+                .select {
+                    filter {
+                        eq("status", "accepted")
+                        eq("accepted_by", currentUserId)
+                    }
+                }
+                .decodeList<CargoDto>()
+
+            response.map { dto ->
+                CargoInfo(
+                    id = dto.id,
+                    fromCity = dto.fromCity,
+                    fromDate = dto.fromDate,
+                    toCity = dto.toCity,
+                    toDate = dto.toDate,
+                    distance = "${dto.distance} km",
+                    weight = "${dto.weight} Ton",
+                    volume = "${dto.volume} m³",
+                    transportType = dto.transportType,
+                    price = String.format("%,.0f UZS", dto.price),
+                    cargoType = dto.cargoType,
+                    paymentType = dto.paymentType
+                )
+            }
+        } catch (e: Exception) {
+            e.printStackTrace()
+            emptyList()
+        }
+    }
 }
 
 
