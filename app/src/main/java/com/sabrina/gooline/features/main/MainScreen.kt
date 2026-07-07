@@ -30,6 +30,7 @@ import com.sabrina.gooline.core.SupabaseModule
 import com.sabrina.gooline.core.theme.GooLineSecondary
 import com.sabrina.gooline.core.theme.TextPrimary
 import com.sabrina.gooline.core.theme.TextSecondary
+import com.sabrina.gooline.features.active_orders.presentation.ActiveOrdersScreen
 import com.sabrina.gooline.features.orders.data.SupabaseOrdersRepositoryImpl
 import com.sabrina.gooline.features.orders.presenation.OrdersViewModel
 import com.sabrina.gooline.features.orders.presentation.OrdersScreen
@@ -114,7 +115,11 @@ fun MainScreen(
                 )
             }
             composable(BottomNavItem.Process.route) {
-                PlaceholderScreen(title = "Process Ekrani (Yaqinda)")
+                ActiveOrdersScreen(
+                    onCargoClick = {cargoId->
+                        rootNavController.navigate("cargo_details/$cargoId")
+                    }
+                )
             }
             composable(BottomNavItem.Wallet.route) {
                 PlaceholderScreen(title = "Wallet Ekrani (Yaqinda)")
