@@ -3,9 +3,17 @@ package com.sabrina.gooline
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.compose.NavHost
@@ -19,9 +27,15 @@ import com.sabrina.gooline.features.cargo_detail.presentation.CargoDetailsViewMo
 import com.sabrina.gooline.features.main.MainScreen
 import com.sabrina.gooline.navigation.CargoDetailsRoute
 import dagger.hilt.android.AndroidEntryPoint
+import io.github.jan.supabase.SupabaseClient
+import io.github.jan.supabase.auth.auth
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
+
+    @Inject lateinit var supabaseClient: SupabaseClient
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -33,34 +47,47 @@ class MainActivity : ComponentActivity() {
                 ) {
                     val rootNavController = rememberNavController()
 
-                    NavHost(
-                        navController = rootNavController,
-                        startDestination = "main_screen"
-                    ) {
+                    var startRoute by remember { mutableStateOf<String?>(null) }
 
-                        authNavGraph(
-                            navController = rootNavController,
-                            onAuthSuccess = {
-                                rootNavController.navigate("main_screen") {
-                                    popUpTo("auth_graph") { inclusive = true }
-                                }
-                            }
-                        )
+                    LaunchedEffect(Unit) {
+                        val session = supabaseClient.auth.currentSessionOrNull()
+                        startRoute = if (session != null) "main_screen" else "auth_graph"
+                    }
 
-                        composable("main_screen") {
-                            MainScreen(rootNavController = rootNavController)
+                    if (startRoute == null) {
+                        Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                            CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
                         }
-                        composable<CargoDetailsRoute> { backStackEntry->
-                            val route: CargoDetailsRoute = backStackEntry.toRoute()
-                            val detailsViewModel: CargoDetailsViewModel = hiltViewModel()
+                    }else{
+                        NavHost(
+                            navController = rootNavController,
+                            startDestination = "auth_graph"
+                        ) {
 
-                            CargoDetailsScreen(
-                                cargoId = route.cargoId,
-                                viewModel = detailsViewModel,
-                                onBackClick = {
-                                    rootNavController.popBackStack()
+                            authNavGraph(
+                                navController = rootNavController,
+                                onAuthSuccess = {
+                                    rootNavController.navigate("main_screen") {
+                                        popUpTo("auth_graph") { inclusive = true }
+                                    }
                                 }
                             )
+
+                            composable("main_screen") {
+                                MainScreen(rootNavController = rootNavController)
+                            }
+                            composable<CargoDetailsRoute> { backStackEntry->
+                                val route: CargoDetailsRoute = backStackEntry.toRoute()
+                                val detailsViewModel: CargoDetailsViewModel = hiltViewModel()
+
+                                CargoDetailsScreen(
+                                    cargoId = route.cargoId,
+                                    viewModel = detailsViewModel,
+                                    onBackClick = {
+                                        rootNavController.popBackStack()
+                                    }
+                                )
+                            }
                         }
                     }
                 }

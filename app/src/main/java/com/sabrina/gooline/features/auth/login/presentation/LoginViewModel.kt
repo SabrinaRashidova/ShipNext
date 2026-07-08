@@ -66,10 +66,6 @@ class LoginViewModel @Inject constructor(
             }.onFailure { error ->
                 _state.value = _state.value.copy(errorMessage = error.localizedMessage ?: "Noma'lum xatolik yuz berdi")
             }
-
-            _state.value = _state.value.copy(isLoading = false)
-
-            _effect.send(LoginEffect.NavigateToHome)
         }
     }
 
