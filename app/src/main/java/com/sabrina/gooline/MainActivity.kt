@@ -61,7 +61,7 @@ class MainActivity : ComponentActivity() {
                     }else{
                         NavHost(
                             navController = rootNavController,
-                            startDestination = "auth_graph"
+                            startDestination = startRoute!!
                         ) {
 
                             authNavGraph(
