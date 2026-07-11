@@ -29,6 +29,7 @@ import com.sabrina.gooline.navigation.CargoDetailsRoute
 import dagger.hilt.android.AndroidEntryPoint
 import io.github.jan.supabase.SupabaseClient
 import io.github.jan.supabase.auth.auth
+import io.github.jan.supabase.auth.status.SessionStatus
 import javax.inject.Inject
 
 @AndroidEntryPoint
@@ -50,8 +51,22 @@ class MainActivity : ComponentActivity() {
                     var startRoute by remember { mutableStateOf<String?>(null) }
 
                     LaunchedEffect(Unit) {
-                        val session = supabaseClient.auth.currentSessionOrNull()
-                        startRoute = if (session != null) "main_screen" else "auth_graph"
+                        supabaseClient.auth.sessionStatus.collect { status ->
+                            when (status){
+                                is SessionStatus.Initializing -> {
+                                    startRoute = null
+                                }
+                                is SessionStatus.Authenticated -> {
+                                    startRoute = "main_screen"
+                                }
+                                is SessionStatus.NotAuthenticated -> {
+                                    startRoute = "auth_graph"
+                                }
+                                else -> {
+                                    startRoute = "auth_graph"
+                                }
+                            }
+                        }
                     }
 
                     if (startRoute == null) {
