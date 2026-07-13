@@ -54,6 +54,7 @@ import com.sabrina.gooline.R
 import com.sabrina.gooline.core.theme.GooLineSecondary
 import com.sabrina.gooline.core.theme.TextPrimary
 import com.sabrina.gooline.core.theme.TextSecondary
+import java.util.Locale
 
 @Composable
 fun ActiveOrdersScreen(
@@ -237,7 +238,7 @@ fun ActiveOrdersScreen(
                                     Column {
                                         Text("NARX", color = TextSecondary, fontSize = 10.sp)
                                         Text(
-                                            "${activeCargo.price} UZS",
+                                            "${formatShortPrice(activeCargo.price)}",
                                             color = TextPrimary,
                                             fontSize = 13.sp,
                                             fontWeight = FontWeight.Bold
@@ -465,6 +466,27 @@ fun TimelineItem(
             }
             Spacer(modifier = Modifier.height(16.dp))
         }
+    }
+}
+
+
+fun formatShortPrice(priceValue: Any?): String {
+    val price = when (priceValue) {
+        is Number -> priceValue.toDouble()
+        is String -> priceValue.toDoubleOrNull() ?: 0.0
+        else -> 0.0
+    }
+
+    return when {
+        price >= 1_000_000 -> {
+            val millions = price / 1_000_000.0
+            if (millions % 1.0 == 0.0) {
+                "${millions.toInt()}M"
+            } else {
+                String.format(Locale.US, "%.1fM", millions)
+            }
+        }
+        else -> String.format(Locale.US, "%,.0f", price)
     }
 }
 
