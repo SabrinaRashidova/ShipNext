@@ -7,6 +7,7 @@ import io.github.jan.supabase.SupabaseClient
 import io.github.jan.supabase.auth.auth
 import io.github.jan.supabase.postgrest.from
 import io.github.jan.supabase.postgrest.postgrest
+import io.github.jan.supabase.postgrest.query.Columns
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
@@ -15,25 +16,15 @@ class SupabaseOrdersRepositoryImpl @Inject constructor(
     private val supabaseClient: SupabaseClient
 ) : OrdersRepository{
     override suspend fun getAvailableCargos(): List<CargoInfo> = withContext(Dispatchers.IO){
-        val response = supabaseClient.postgrest["cargos"]
-            .select()
-            .decodeList<CargoDto>()
+        try {
+            val response = supabaseClient.postgrest["cargos"]
+                .select(columns = Columns.raw("*, profiles(*)"))
+                .decodeList<CargoDto>()
 
-        response.map { dto ->
-            CargoInfo(
-                id = dto.id,
-                fromCity = dto.fromCity,
-                fromDate = dto.fromDate,
-                toCity = dto.toCity,
-                toDate = dto.toDate,
-                distance = "${dto.distance} km",
-                weight = "${dto.weight} Ton",
-                volume = "${dto.volume} m³",
-                transportType = dto.transportType,
-                price = String.format("%,.0f UZS", dto.price),
-                cargoType = dto.cargoType,
-                paymentType = dto.paymentType
-            )
+            response.map { it.toCargoInfo() }
+        } catch (e: Exception) {
+            e.printStackTrace()
+            emptyList()
         }
     }
 
@@ -41,8 +32,8 @@ class SupabaseOrdersRepositoryImpl @Inject constructor(
         return try {
             val cargoDto = supabaseClient
                 .from("cargos")
-                .select {
-                    filter { eq("id",id) }
+                .select(columns = Columns.raw("*, profiles(*)")) {
+                    filter { eq("id", id) }
                 }
                 .decodeSingleOrNull<CargoDto>()
             cargoDto?.toCargoInfo()
@@ -79,7 +70,7 @@ class SupabaseOrdersRepositoryImpl @Inject constructor(
                 ?: return@withContext emptyList()
 
             val response = supabaseClient.postgrest["cargos"]
-                .select {
+                .select(columns = Columns.raw("*, profiles(*)")) {
                     filter {
                         eq("status", "accepted")
                         eq("accepted_by", currentUserId)
@@ -87,22 +78,7 @@ class SupabaseOrdersRepositoryImpl @Inject constructor(
                 }
                 .decodeList<CargoDto>()
 
-            response.map { dto ->
-                CargoInfo(
-                    id = dto.id,
-                    fromCity = dto.fromCity,
-                    fromDate = dto.fromDate,
-                    toCity = dto.toCity,
-                    toDate = dto.toDate,
-                    distance = "${dto.distance} km",
-                    weight = "${dto.weight} Ton",
-                    volume = "${dto.volume} m³",
-                    transportType = dto.transportType,
-                    price = String.format("%,.0f UZS", dto.price),
-                    cargoType = dto.cargoType,
-                    paymentType = dto.paymentType
-                )
-            }
+            response.map { it.toCargoInfo() }
         } catch (e: Exception) {
             e.printStackTrace()
             emptyList()

@@ -39,7 +39,11 @@ data class CargoInfo(
     val volume: String,
     val price: String,
     val cargoType: String,
-    val paymentType: String
+    val paymentType: String,
+    val clientName: String? = null,
+    val clientRating: Double? = null,
+    val clientTrips: Int? = null,
+    val clientPhone: String? = null
 )
 
 fun CargoDto.toCargoInfo(): CargoInfo {
@@ -55,9 +59,15 @@ fun CargoDto.toCargoInfo(): CargoInfo {
         transportType = this.transportType ?: "Oddiy",
         price = String.format("%,.0f UZS", this.price),
         cargoType = this.cargoType,
-        paymentType = this.paymentType
+        paymentType = this.paymentType,
+        clientName = this.profiles?.name ?: "Noma'lum Buyurtmachi",
+        clientRating = this.profiles?.rating ?: 5.0,
+        clientTrips = this.profiles?.trips ?: 0,
+        clientPhone = this.profiles?.phone
     )
 }
+
+
 
 @Composable
 fun CargoCard(

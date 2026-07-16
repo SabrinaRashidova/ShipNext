@@ -17,5 +17,17 @@ data class CargoDto(
     @SerialName("volume") val volume: Double,
     @SerialName("price") val price: Double,
     @SerialName("cargo_type") val cargoType: String,
-    @SerialName("payment_type") val paymentType: String
+    @SerialName("payment_type") val paymentType: String,
+    @SerialName("client_id") val clientId: String? = null,
+
+    val profiles: ClientProfileDto? = null
+)
+
+
+@Serializable
+data class ClientProfileDto(
+    val name: String? = null,
+    val rating: Double? = null,
+    val trips: Int? = null,
+    val phone: String? = null
 )

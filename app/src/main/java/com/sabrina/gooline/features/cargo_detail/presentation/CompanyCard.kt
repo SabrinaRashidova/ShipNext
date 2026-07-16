@@ -21,9 +21,9 @@ import androidx.compose.ui.unit.sp
 
 @Composable
 fun CompanyCard(
-    companyName: String = "Azizbek Transport MChJ",
-    rating: String = "4.9",
-    trips: String = "124 yuk",
+    companyName: String = "",
+    rating: String = "",
+    trips: String = "",
     onCallClick: () -> Unit = {}
 ){
     Row(

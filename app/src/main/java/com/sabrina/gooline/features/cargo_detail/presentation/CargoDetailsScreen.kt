@@ -78,7 +78,14 @@ fun CargoDetailsScreen(
 
                         SpecsGrid(cargo = cargo)
 
-                        CompanyCard()
+                        CompanyCard(
+                            companyName = cargo.clientName ?: "Noma'lum Buyurtmachi",
+                            rating = String.format(java.util.Locale.US, "%.1f", cargo.clientRating ?: 5.0),
+                            trips = "${cargo.clientTrips ?: 0} yuk",
+                            onCallClick = {
+
+                            }
+                        )
 
                         AdditionalNotesCard()
 
