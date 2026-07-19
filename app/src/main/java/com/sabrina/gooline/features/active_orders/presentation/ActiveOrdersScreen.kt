@@ -124,7 +124,9 @@ fun ActiveOrdersScreen(
                         }
 
                         IconButton(
-                            onClick = {},
+                            onClick = {
+                                activeCargo.clientPhone?.let {  }
+                            },
                             modifier = Modifier
                                 .background(Color(0xFF1E293B), CircleShape)
                                 .size(44.dp)
@@ -165,7 +167,7 @@ fun ActiveOrdersScreen(
                                     Text("Yakunlandi", color = Color(0xFF10B981), fontSize = 13.sp)
                                 }
                                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                    Text("548km", color = TextSecondary, fontSize = 11.sp)
+                                    Text(activeCargo.distance, color = TextSecondary, fontSize = 11.sp)
                                     Text("---- 🚚", color = GooLineSecondary, fontSize = 14.sp)
                                 }
                                 Column(horizontalAlignment = Alignment.End) {
@@ -181,7 +183,7 @@ fun ActiveOrdersScreen(
                                         fontSize = 18.sp,
                                         fontWeight = FontWeight.Bold
                                     )
-                                    Text("Ertaga, 09:00", color = TextSecondary, fontSize = 13.sp)
+                                    Text(activeCargo.toDate, color = TextSecondary, fontSize = 13.sp)
                                 }
                             }
 
@@ -209,7 +211,7 @@ fun ActiveOrdersScreen(
                                     Column {
                                         Text("YUK TURI", color = TextSecondary, fontSize = 10.sp)
                                         Text(
-                                            "Tent, 22t",
+                                            "${activeCargo.transportType}, ${activeCargo.weight}",
                                             color = TextPrimary,
                                             fontSize = 13.sp,
                                             fontWeight = FontWeight.Bold
@@ -288,7 +290,7 @@ fun ActiveOrdersScreen(
                             )
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(
-                                text = "Jizzax yaqinida",
+                                text = "${activeCargo.toCity} yo'nalishida",
                                 color = TextPrimary,
                                 fontSize = 13.sp,
                                 fontWeight = FontWeight.Medium
@@ -315,8 +317,8 @@ fun ActiveOrdersScreen(
 
                             TimelineItem(
                                 title = "Yuklash yakunlandi",
-                                description = "Sergeli tumani, Toshkent",
-                                timeText = "14:30 | Bugun",
+                                description = activeCargo.fromCity,
+                                timeText = activeCargo.fromDate,
                                 isCompleted = true,
                                 isActive = false,
                                 showProgress = false
@@ -324,7 +326,7 @@ fun ActiveOrdersScreen(
 
                             TimelineItem(
                                 title = "Yo'lda (Harakatda)",
-                                description = "Jizzax viloyatidan o'tmoqda",
+                                description = "${activeCargo.toCity} tomonga yo'l olingan",
                                 timeText = "45% bosib o'tildi",
                                 isCompleted = false,
                                 isActive = true,
@@ -333,8 +335,8 @@ fun ActiveOrdersScreen(
 
                             TimelineItem(
                                 title = "Tushirish manzili",
-                                description = "Sanoat zonasi, Buxoro",
-                                timeText = "Kutilmoqda",
+                                description = activeCargo.toCity,
+                                timeText = activeCargo.toDate,
                                 isCompleted = false,
                                 isActive = false,
                                 showProgress = false,
