@@ -20,9 +20,12 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Call
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Navigation
 import androidx.compose.material.icons.filled.WarningAmber
+import androidx.compose.material.icons.outlined.LocalShipping
+import androidx.compose.material.icons.outlined.LocationOn
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -44,6 +47,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
@@ -94,6 +98,7 @@ fun ActiveOrdersScreen(
 
             else -> {
                 val activeCargo = state.activeCargos.first()
+                val cargoStatus = activeCargo.status.ifEmpty { "in_transit" }
 
                 Column(
                     modifier = Modifier
@@ -315,31 +320,47 @@ fun ActiveOrdersScreen(
                             )
                             Spacer(modifier = Modifier.height(16.dp))
 
+                            val cargoStatus = activeCargo.status.lowercase(Locale.ROOT).trim()
+
+                            val step1State = when (cargoStatus) {
+                                "accepted", "loading", "in_transit", "delivered", "completed" -> StepState.COMPLETED
+                                else -> StepState.PENDING
+                            }
+
+                            val step2State = when (cargoStatus) {
+                                "accepted", "loading" -> StepState.PENDING
+                                "in_transit" -> StepState.ACTIVE
+                                "delivered", "completed" -> StepState.COMPLETED
+                                else -> StepState.PENDING
+                            }
+
+                            val step3State = when (cargoStatus) {
+                                "delivered", "completed" -> StepState.COMPLETED
+                                else -> StepState.PENDING
+                            }
+
                             TimelineItem(
                                 title = "Yuklash yakunlandi",
                                 description = activeCargo.fromCity,
                                 timeText = activeCargo.fromDate,
-                                isCompleted = true,
-                                isActive = false,
-                                showProgress = false
+                                stepState = step1State,
+                                icon = Icons.Outlined.LocalShipping
                             )
 
                             TimelineItem(
                                 title = "Yo'lda (Harakatda)",
-                                description = "${activeCargo.toCity} tomonga yo'l olingan",
+                                description = if (step2State == StepState.ACTIVE) "${activeCargo.toCity} tomonga yo'l olingan" else "Jizzax viloyatidan o'tmoqda",
                                 timeText = "45% bosib o'tildi",
-                                isCompleted = false,
-                                isActive = true,
-                                showProgress = true
+                                stepState = step2State,
+                                icon = Icons.Outlined.LocalShipping
                             )
 
                             TimelineItem(
                                 title = "Tushirish manzili",
                                 description = activeCargo.toCity,
-                                timeText = activeCargo.toDate,
-                                isCompleted = false,
-                                isActive = false,
-                                showProgress = false,
+                                timeText = "Kutilmoqda",
+                                stepState = step3State,
+                                icon = Icons.Outlined.LocationOn,
                                 isLast = true
                             )
                         }
@@ -395,82 +416,146 @@ fun TimelineItem(
     title: String,
     description: String,
     timeText: String,
-    isCompleted: Boolean,
-    isActive: Boolean,
-    showProgress: Boolean,
+    stepState: StepState,
+    icon: ImageVector,
     isLast: Boolean = false
-){
+) {
     Row(modifier = Modifier.fillMaxWidth()) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Box(
                 modifier = Modifier
-                    .size(36.dp)
-                    .background(
-                        when {
-                            isCompleted -> Color(0xFF10B981).copy(alpha = 0.15f)
-                            isActive -> Color(0xFFFF7A00).copy(alpha = 0.15f)
-                            else -> Color(0xFF1E293B)
-                        },
-                        CircleShape
-                    ),
+                    .size(40.dp)
+                    .let { baseModifier ->
+                        when (stepState) {
+                            StepState.COMPLETED -> {
+                                baseModifier
+                                    .background(Color(0xFF10B981).copy(alpha = 0.04f), CircleShape)
+                                    .border(1.dp, Color(0xFF10B981).copy(alpha = 0.15f), CircleShape)
+                            }
+                            StepState.ACTIVE -> {
+                                baseModifier
+                                    .background(Color(0xFFFF7A00).copy(alpha = 0.1f), CircleShape)
+                                    .border(4.dp, Color(0xFFFF7A00).copy(alpha = 0.2f), CircleShape)
+                            }
+                            StepState.PENDING -> {
+                                baseModifier.background(Color(0xFF1E293B), CircleShape)
+                            }
+                        }
+                    },
                 contentAlignment = Alignment.Center
-            ){
-                when{
-                    isCompleted -> Icon(Icons.Default.CheckCircle, contentDescription = null, tint = Color(0xFF10B981), modifier = Modifier.size(20.dp))
-                    isActive -> Text("🚚", fontSize = 14.sp)
-                    else -> Box(modifier = Modifier.size(8.dp).background(TextSecondary, CircleShape))
+            ) {
+                when (stepState) {
+                    StepState.COMPLETED -> {
+                        Box(
+                            modifier = Modifier
+                                .size(28.dp)
+                                .background(Color(0xFF10B981).copy(alpha = 0.08f), CircleShape)
+                                .border(1.2.dp, Color(0xFF10B981), CircleShape),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Check,
+                                contentDescription = null,
+                                tint = Color(0xFF10B981),
+                                modifier = Modifier.size(16.dp)
+                            )
+                        }
+                    }
+                    StepState.ACTIVE -> {
+                        Icon(
+                            imageVector = icon,
+                            contentDescription = null,
+                            tint = Color(0xFF0B121F),
+                            modifier = Modifier.size(18.dp)
+                        )
+                    }
+                    StepState.PENDING -> {
+                        Icon(
+                            imageVector = icon,
+                            contentDescription = null,
+                            tint = TextSecondary.copy(alpha = 0.35f),
+                            modifier = Modifier.size(18.dp)
+                        )
+                    }
                 }
             }
-            if (!isLast){
+
+            if (!isLast) {
                 Box(
                     modifier = Modifier
                         .width(2.dp)
-                        .height(if (showProgress) 75.dp else 45.dp)
-                        .background(if (isCompleted) Color(0xFF10B981) else Color(0xFF1E293B))
+                        .height(if (stepState == StepState.ACTIVE) 75.dp else 50.dp)
+                        .background(
+                            if (stepState == StepState.COMPLETED) Color(0xFF10B981)
+                            else Color(0xFF1E293B).copy(alpha = 0.7f)
+                        )
                 )
             }
         }
 
-        Spacer(modifier = Modifier.width(14.dp))
+        Spacer(modifier = Modifier.width(16.dp))
 
         Column(modifier = Modifier.weight(1f).padding(top = 2.dp)) {
             Text(
                 text = title,
-                color = if (isActive) Color(0xFFFF7A00) else TextPrimary,
-                fontSize = 15.sp,
+                color = when (stepState) {
+                    StepState.ACTIVE -> Color(0xFFFF7A00)
+                    StepState.COMPLETED -> Color.White
+                    StepState.PENDING -> TextPrimary.copy(alpha = 0.4f)
+                },
+                fontSize = 16.sp,
                 fontWeight = FontWeight.Bold
             )
-            Text(text = description, color = TextSecondary, fontSize = 12.sp)
 
-            Spacer(modifier = Modifier.height(4.dp))
+            Spacer(modifier = Modifier.height(3.dp))
 
-            if (showProgress) {
+            Text(
+                text = description,
+                color = if (stepState == StepState.PENDING) TextSecondary.copy(alpha = 0.4f) else TextSecondary,
+                fontSize = 13.sp
+            )
+
+            Spacer(modifier = Modifier.height(8.dp))
+
+            if (stepState == StepState.ACTIVE) {
                 LinearProgressIndicator(
                     progress = 0.45f,
                     modifier = Modifier
-                        .fillMaxWidth(0.7f)
-                        .height(6.dp)
+                        .fillMaxWidth(0.65f)
+                        .height(5.dp)
                         .clip(CircleShape),
                     color = Color(0xFFFF7A00),
                     trackColor = Color(0xFF1E293B)
                 )
-                Spacer(modifier = Modifier.height(4.dp))
+                Spacer(modifier = Modifier.height(6.dp))
                 Text(text = timeText, color = TextSecondary, fontSize = 11.sp)
             } else {
-                Text(
-                    text = timeText,
-                    color = if (isCompleted) Color(0xFF10B981) else TextSecondary,
-                    fontSize = 11.sp,
-                    modifier = if (isCompleted) Modifier
-                        .background(Color(0xFF10B981).copy(alpha = 0.1f), RoundedCornerShape(4.dp))
-                        .padding(horizontal = 6.dp, vertical = 2.dp) else Modifier
-                )
+                Box(
+                    modifier = Modifier
+                        .background(
+                            color = when (stepState) {
+                                StepState.COMPLETED -> Color(0xFF10B981).copy(alpha = 0.08f)
+                                else -> Color(0xFF1E293B).copy(alpha = 0.4f)
+                            },
+                            shape = RoundedCornerShape(6.dp)
+                        )
+                        .padding(horizontal = 10.dp, vertical = 5.dp)
+                ) {
+                    Text(
+                        text = timeText,
+                        color = when (stepState) {
+                            StepState.COMPLETED -> Color(0xFF10B981)
+                            else -> TextSecondary.copy(alpha = 0.5f)
+                        },
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                }
             }
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(14.dp))
         }
     }
 }
-
 
 fun formatShortPrice(priceValue: Any?): String {
     val price = when (priceValue) {

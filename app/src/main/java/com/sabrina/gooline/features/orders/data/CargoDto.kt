@@ -19,6 +19,7 @@ data class CargoDto(
     @SerialName("cargo_type") val cargoType: String,
     @SerialName("payment_type") val paymentType: String,
     @SerialName("client_id") val clientId: String? = null,
+    val status: String = "",
 
     val profiles: ClientProfileDto? = null
 )

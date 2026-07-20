@@ -43,7 +43,8 @@ data class CargoInfo(
     val clientName: String? = null,
     val clientRating: Double? = null,
     val clientTrips: Int? = null,
-    val clientPhone: String? = null
+    val clientPhone: String? = null,
+    val status: String = "in_transit"
 )
 
 fun CargoDto.toCargoInfo(): CargoInfo {
@@ -63,7 +64,8 @@ fun CargoDto.toCargoInfo(): CargoInfo {
         clientName = this.profiles?.name ?: "Noma'lum Buyurtmachi",
         clientRating = this.profiles?.rating ?: 5.0,
         clientTrips = this.profiles?.trips ?: 0,
-        clientPhone = this.profiles?.phone
+        clientPhone = this.profiles?.phone,
+        status = this.status
     )
 }
 
