@@ -1,8 +1,12 @@
 package com.sabrina.gooline.features.active_orders.presentation
 
+import android.content.Context
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -21,6 +25,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Call
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Navigation
 import androidx.compose.material.icons.filled.WarningAmber
 import androidx.compose.material.icons.outlined.LocalShipping
@@ -31,16 +36,23 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Divider
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.RadioButton
+import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -48,6 +60,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -59,12 +72,16 @@ import com.sabrina.gooline.core.theme.TextPrimary
 import com.sabrina.gooline.core.theme.TextSecondary
 import java.util.Locale
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ActiveOrdersScreen(
     viewModel: ActiveOrdersViewModel = hiltViewModel(),
     onCargoClick: (String) -> Unit
 ) {
     val state by viewModel.state.collectAsState()
+    val context = LocalContext.current
+
+    var showProblemSheet by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
         viewModel.handleIntent(ActiveOrdersIntent.LoadActiveCargos)
@@ -97,7 +114,6 @@ fun ActiveOrdersScreen(
 
             else -> {
                 val activeCargo = state.activeCargos.first()
-                val cargoStatus = activeCargo.status.ifEmpty { "in_transit" }
 
                 Column(
                     modifier = Modifier
@@ -129,7 +145,9 @@ fun ActiveOrdersScreen(
 
                         IconButton(
                             onClick = {
-                                activeCargo.clientPhone?.let {  }
+                                activeCargo.clientPhone?.let { phone->
+                                    launchPhoneDialer(context,phone)
+                                }
                             },
                             modifier = Modifier
                                 .background(Color(0xFF1E293B), CircleShape)
@@ -137,7 +155,7 @@ fun ActiveOrdersScreen(
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Call,
-                                contentDescription = "Call",
+                                contentDescription = "Call Client",
                                 tint = TextPrimary
                             )
                         }
@@ -369,7 +387,7 @@ fun ActiveOrdersScreen(
 
                     Row(modifier = Modifier.fillMaxWidth()) {
                         Button(
-                            onClick = {},
+                            onClick = { launchNavigation(context,activeCargo.toCity)},
                             modifier = Modifier
                                 .weight(1.1f)
                                 .height(54.dp),
@@ -387,7 +405,7 @@ fun ActiveOrdersScreen(
                         Spacer(modifier = Modifier.width(12.dp))
 
                         OutlinedButton(
-                            onClick = { },
+                            onClick = { showProblemSheet = true },
                             modifier = Modifier
                                 .weight(0.9f)
                                 .height(54.dp)
@@ -407,7 +425,125 @@ fun ActiveOrdersScreen(
             }
         }
     }
+
+    if (showProblemSheet) {
+        ModalBottomSheet(
+            onDismissRequest = { showProblemSheet = false},
+            containerColor = Color(0xFF0E1726),
+            scrimColor = Color.Black.copy(alpha = 0.6f)
+        ) {
+            ReportProblemContent(
+                onDismiss = { showProblemSheet = false },
+                onSubmitIssue = { reason ->
+                    showProblemSheet = false
+                    // TODO: Handle intent dispatch to ViewModel (e.g., ActiveOrdersIntent.ReportIssue(reason))
+                }
+            )
+        }
+    }
 }
+
+
+private fun launchPhoneDialer(context: Context, phoneNumber: String){
+    val intent = Intent(Intent.ACTION_DIAL, Uri.parse("tel:$phoneNumber"))
+    context.startActivity(intent)
+}
+
+private fun launchNavigation(context: Context,destinationCity: String){
+    val uri = Uri.parse("geo:0,0?q=${Uri.encode(destinationCity)}")
+    val mapIntent = Intent(Intent.ACTION_VIEW,uri)
+    try {
+        context.startActivity(mapIntent)
+    }catch (e: Exception){
+        e.printStackTrace()
+    }
+}
+
+
+
+@Composable
+private fun ReportProblemContent(
+    onDismiss: () -> Unit,
+    onSubmitIssue: (String) -> Unit
+){
+    var selectedReason by remember { mutableStateOf<String?>(null) }
+    val issueReasons = listOf(
+        "Mashina buzildi (Nosozlik)",
+        "Tirbandlik / Yo'l yopiq",
+        "Yuklashda muammo bo'ldi",
+        "Manzil noto'g'ri ko'rsatilgan",
+        "Mijoz bilan bog'lanib bo'lmadi"
+    )
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 20.dp, vertical = 10.dp)
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = "Muammo haqida xabar berish",
+                color = TextPrimary,
+                fontSize = 18.sp,
+                fontWeight = FontWeight.Bold
+            )
+            IconButton(onClick = onDismiss) {
+                Icon(Icons.Default.Close, contentDescription = "Close", tint = TextSecondary)
+            }
+        }
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        issueReasons.forEach { reason->
+            val isSelected = selectedReason == reason
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(vertical = 4.dp)
+                    .clip(RoundedCornerShape(10.dp))
+                    .background(if (isSelected) Color(0xFF1E293B) else Color.Transparent)
+                    .clickable { selectedReason = reason }
+                    .padding(14.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                RadioButton(
+                    selected = isSelected,
+                    onClick = { selectedReason = reason },
+                    colors = RadioButtonDefaults.colors(selectedColor = Color(0xFFEF4444))
+                )
+                Spacer(modifier = Modifier.width(10.dp))
+                Text(text = reason, color = TextPrimary, fontSize = 14.sp)
+            }
+        }
+
+        Spacer(modifier = Modifier.height(20.dp))
+
+        Button(
+            onClick = {
+                selectedReason?.let { onSubmitIssue(it) }
+            },
+            enabled = selectedReason != null,
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(50.dp),
+            colors = ButtonDefaults.buttonColors(
+                containerColor = Color(0xFFEF4444),
+                disabledContainerColor = Color(0xFF1E293B)
+            ),
+            shape = RoundedCornerShape(12.dp)
+        ) {
+            Text("Yuborish", color = Color.White, fontWeight = FontWeight.Bold)
+        }
+        Spacer(modifier = Modifier.height(20.dp))
+    }
+}
+
+
+
 
 
 @Composable
