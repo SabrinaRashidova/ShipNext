@@ -6,6 +6,7 @@ import com.sabrina.gooline.features.orders.domain.OrdersRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -19,6 +20,15 @@ class ActiveOrdersViewModel @Inject constructor(
     fun handleIntent(intent: ActiveOrdersIntent){
         when (intent) {
             is ActiveOrdersIntent.LoadActiveCargos -> fetchActiveCargos()
+            is ActiveOrdersIntent.ReportIssue -> reportIssue(intent.cargoId,intent.reason)
+            ActiveOrdersIntent.ResetReportState -> {
+                _state.update {
+                    it.copy(
+                        isIssueReportedSuccess = false,
+                        issueReportError = null
+                    )
+                }
+            }
         }
     }
 
@@ -37,6 +47,30 @@ class ActiveOrdersViewModel @Inject constructor(
                     error = "Hozircha faol yuklar yo'q"
                 )
             }
+        }
+    }
+
+    private fun reportIssue(cargoId: String, reason: String) {
+        viewModelScope.launch {
+            _state.update { it.copy(isReportingIssue = true, issueReportError = null) }
+
+            repository.reportCargoIssue(cargoId = cargoId, reason = reason)
+                .onSuccess {
+                    _state.update {
+                        it.copy(
+                            isReportingIssue = false,
+                            isIssueReportedSuccess = true
+                        )
+                    }
+                }
+                .onFailure { error ->
+                    _state.update {
+                        it.copy(
+                            isReportingIssue = false,
+                            issueReportError = error.localizedMessage ?: "Xatolik yuz berdi"
+                        )
+                    }
+                }
         }
     }
 }

@@ -3,6 +3,7 @@ package com.sabrina.gooline.features.active_orders.presentation
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.widget.Toast
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -83,8 +84,24 @@ fun ActiveOrdersScreen(
 
     var showProblemSheet by remember { mutableStateOf(false) }
 
+    val activeCargo = state.activeCargos.firstOrNull()
+
     LaunchedEffect(Unit) {
         viewModel.handleIntent(ActiveOrdersIntent.LoadActiveCargos)
+    }
+
+    LaunchedEffect(state.isIssueReportedSuccess) {
+        if (state.isIssueReportedSuccess) {
+            Toast.makeText(context, "Muammo muvaffaqiyatli yuborildi", Toast.LENGTH_LONG).show()
+            viewModel.handleIntent(ActiveOrdersIntent.ResetReportState)
+        }
+    }
+
+    LaunchedEffect(state.issueReportError) {
+        state.issueReportError?.let { err ->
+            Toast.makeText(context, err, Toast.LENGTH_LONG).show()
+            viewModel.handleIntent(ActiveOrdersIntent.ResetReportState)
+        }
     }
 
     Box(
@@ -426,7 +443,7 @@ fun ActiveOrdersScreen(
         }
     }
 
-    if (showProblemSheet) {
+    if (showProblemSheet && activeCargo != null) {
         ModalBottomSheet(
             onDismissRequest = { showProblemSheet = false},
             containerColor = Color(0xFF0E1726),
@@ -436,7 +453,12 @@ fun ActiveOrdersScreen(
                 onDismiss = { showProblemSheet = false },
                 onSubmitIssue = { reason ->
                     showProblemSheet = false
-                    // TODO: Handle intent dispatch to ViewModel (e.g., ActiveOrdersIntent.ReportIssue(reason))
+                    viewModel.handleIntent(
+                        ActiveOrdersIntent.ReportIssue(
+                            cargoId = activeCargo.id,
+                            reason = reason
+                        )
+                    )
                 }
             )
         }

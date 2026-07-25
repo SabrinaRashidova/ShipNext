@@ -2,6 +2,7 @@ package com.sabrina.gooline.features.orders.data
 
 import com.sabrina.gooline.core.components.CargoInfo
 import com.sabrina.gooline.core.components.toCargoInfo
+import com.sabrina.gooline.features.active_orders.data.CargoIssueDto
 import com.sabrina.gooline.features.orders.domain.OrdersRepository
 import io.github.jan.supabase.SupabaseClient
 import io.github.jan.supabase.auth.auth
@@ -83,6 +84,23 @@ class SupabaseOrdersRepositoryImpl @Inject constructor(
             e.printStackTrace()
             emptyList()
         }
+    }
+
+    override suspend fun reportCargoIssue(
+        cargoId: String,
+        reason: String,
+        description: String?,
+    ): Result<Unit> = runCatching {
+        val currentUserId = supabaseClient.auth.currentUserOrNull()?.id
+
+        val issueDto = CargoIssueDto(
+            cargoId = cargoId,
+            driverId = currentUserId,
+            reason = reason,
+            description = description
+        )
+
+        supabaseClient.postgrest.from("cargo_issues").insert(issueDto)
     }
 }
 
