@@ -91,7 +91,7 @@ class SupabaseOrdersRepositoryImpl @Inject constructor(
         reason: String,
         description: String?,
     ): Result<Unit> = runCatching {
-        val currentUserId = supabaseClient.auth.currentUserOrNull()?.id
+        val currentUserId = supabaseClient.auth.currentUserOrNull()?.id ?: supabaseClient.auth.retrieveUserForCurrentSession().id
 
         val issueDto = CargoIssueDto(
             cargoId = cargoId,
