@@ -9,7 +9,16 @@ import io.github.jan.supabase.auth.auth
 import io.github.jan.supabase.postgrest.from
 import io.github.jan.supabase.postgrest.postgrest
 import io.github.jan.supabase.postgrest.query.Columns
+import io.github.jan.supabase.realtime.PostgresAction
+import io.github.jan.supabase.realtime.channel
+import io.github.jan.supabase.realtime.postgresChangeFlow
+import io.github.jan.supabase.realtime.realtime
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.channels.awaitClose
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.channelFlow
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
@@ -73,7 +82,7 @@ class SupabaseOrdersRepositoryImpl @Inject constructor(
             val response = supabaseClient.postgrest["cargos"]
                 .select(columns = Columns.raw("*, profiles(*)")) {
                     filter {
-                        eq("status", "accepted")
+                        isIn("status", listOf("accepted", "loading", "in_transit"))
                         eq("accepted_by", currentUserId)
                     }
                 }
@@ -101,6 +110,32 @@ class SupabaseOrdersRepositoryImpl @Inject constructor(
         )
 
         supabaseClient.postgrest.from("cargo_issues").insert(issueDto)
+    }
+
+    override fun observeActiveCargosStream(): Flow<List<CargoInfo>> = channelFlow {
+        val initialCargos = getActiveCargos()
+        send(initialCargos)
+
+        val channel = supabaseClient.realtime.channel("active-cargos-realtime")
+        val changeFlow = channel.postgresChangeFlow<PostgresAction.Update>(schema = "public") {
+            table = "cargos"
+        }
+
+        channel.subscribe()
+
+        val job = launch {
+            changeFlow.collectLatest {
+                val updatedCargos = getActiveCargos()
+                send(updatedCargos)
+            }
+        }
+
+        awaitClose {
+            job.cancel()
+            launch {
+                supabaseClient.realtime.removeChannel(channel)
+            }
+        }
     }
 }
 

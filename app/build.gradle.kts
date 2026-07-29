@@ -99,4 +99,7 @@ dependencies {
     kapt("com.google.dagger:hilt-android-compiler:2.57.1")
     implementation("androidx.hilt:hilt-navigation-compose:1.2.0")
 
+    implementation("io.github.jan-tennert.supabase:realtime-kt:3.0.1")
+    implementation("io.ktor:ktor-client-okhttp:3.2.3")
+
 }

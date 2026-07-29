@@ -6,6 +6,7 @@ import com.sabrina.gooline.features.orders.domain.OrdersRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -13,14 +14,15 @@ import javax.inject.Inject
 @HiltViewModel
 class ActiveOrdersViewModel @Inject constructor(
     private val repository: OrdersRepository
-) : ViewModel(){
+) : ViewModel() {
+
     private val _state = MutableStateFlow(ActiveOrdersState())
     val state = _state.asStateFlow()
 
-    fun handleIntent(intent: ActiveOrdersIntent){
+    fun handleIntent(intent: ActiveOrdersIntent) {
         when (intent) {
             is ActiveOrdersIntent.LoadActiveCargos -> fetchActiveCargos()
-            is ActiveOrdersIntent.ReportIssue -> reportIssue(intent.cargoId,intent.reason)
+            is ActiveOrdersIntent.ReportIssue -> reportIssue(intent.cargoId, intent.reason)
             ActiveOrdersIntent.ResetReportState -> {
                 _state.update {
                     it.copy(
@@ -32,21 +34,28 @@ class ActiveOrdersViewModel @Inject constructor(
         }
     }
 
-
-    private fun fetchActiveCargos(){
+    private fun fetchActiveCargos() {
         viewModelScope.launch {
-            _state.value = ActiveOrdersState(isLoading = true)
+            _state.update { it.copy(isLoading = true, error = null) }
 
-            val cargos = repository.getActiveCargos()
-
-            if (cargos.isNotEmpty()) {
-                _state.value = ActiveOrdersState(isLoading = false, activeCargos = cargos)
-            }else{
-                _state.value = ActiveOrdersState(
-                    isLoading = false,
-                    error = "Hozircha faol yuklar yo'q"
-                )
-            }
+            repository.observeActiveCargosStream()
+                .catch { error ->
+                    _state.update {
+                        it.copy(
+                            isLoading = false,
+                            error = error.localizedMessage ?: "Ulanishda xatolik yuz berdi"
+                        )
+                    }
+                }
+                .collect { cargos ->
+                    _state.update {
+                        it.copy(
+                            isLoading = false,
+                            activeCargos = cargos,
+                            error = if (cargos.isEmpty()) "Hozircha faol yuklar yo'q" else null
+                        )
+                    }
+                }
         }
     }
 
