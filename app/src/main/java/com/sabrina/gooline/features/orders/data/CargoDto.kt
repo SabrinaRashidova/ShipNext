@@ -1,5 +1,6 @@
 package com.sabrina.gooline.features.orders.data
 
+import com.sabrina.gooline.core.components.CargoInfo
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
@@ -32,3 +33,25 @@ data class ClientProfileDto(
     val trips: Int? = null,
     val phone: String? = null
 )
+
+fun CargoDto.toCargoInfo(): CargoInfo {
+    return CargoInfo(
+        id = this.id ?: "",
+        fromCity = this.fromCity ?: "Noma'lum",
+        fromDate = this.fromDate ?: "-",
+        toCity = this.toCity ?: "Noma'lum",
+        toDate = this.toDate ?: "-",
+        distance = if (this.distance != null) "${this.distance} km" else "-",
+        weight = if (this.weight != null) "${this.weight} Ton" else "-",
+        volume = if (this.volume != null) "${this.volume} m³" else "-",
+        transportType = this.transportType ?: "Oddiy",
+        price = String.format("%,.0f UZS", this.price),
+        cargoType = this.cargoType,
+        paymentType = this.paymentType,
+        clientName = this.profiles?.name ?: "Noma'lum Buyurtmachi",
+        clientRating = this.profiles?.rating ?: 5.0,
+        clientTrips = this.profiles?.trips ?: 0,
+        clientPhone = this.profiles?.phone,
+        status = this.status
+    )
+}

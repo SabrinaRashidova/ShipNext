@@ -21,8 +21,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.sabrina.gooline.core.components.CargoCard
 import com.sabrina.gooline.core.components.CargoInfo
-import com.sabrina.gooline.features.orders.presenation.OrdersIntent
-import com.sabrina.gooline.features.orders.presenation.OrdersState
 
 @Composable
 fun OrdersScreen(
