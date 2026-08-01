@@ -1,4 +1,4 @@
-package com.sabrina.gooline.features.cargo_detail.presentation
+package com.sabrina.gooline.features.cargo_detail.presentation.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -21,7 +21,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sabrina.gooline.core.components.cargo.CargoInfo
+import com.sabrina.gooline.domain.model.CargoInfo
 
 @Composable
 fun MainRouteCard(cargo: CargoInfo) {

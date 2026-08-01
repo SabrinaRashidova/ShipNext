@@ -1,4 +1,4 @@
-package com.sabrina.gooline.features.active_orders.presentation.components
+package com.sabrina.gooline.features.active_orders.presentation
 
 import android.content.Context
 import android.content.Intent
@@ -29,7 +29,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Call
-import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Navigation
 import androidx.compose.material.icons.filled.WarningAmber
 import androidx.compose.material.icons.outlined.LocalShipping
@@ -46,8 +45,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.RadioButton
-import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
@@ -62,7 +59,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -75,8 +71,8 @@ import com.sabrina.gooline.core.theme.GooLineSecondary
 import com.sabrina.gooline.core.theme.TextPrimary
 import com.sabrina.gooline.core.theme.TextSecondary
 import com.sabrina.gooline.domain.model.StepState
-import com.sabrina.gooline.features.active_orders.presentation.ActiveOrdersIntent
-import com.sabrina.gooline.features.active_orders.presentation.ActiveOrdersViewModel
+import com.sabrina.gooline.features.active_orders.presentation.components.ReportProblemContent
+import com.sabrina.gooline.features.active_orders.presentation.components.TimelineItem
 import java.util.Locale
 
 

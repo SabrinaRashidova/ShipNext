@@ -20,6 +20,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import com.sabrina.gooline.features.cargo_detail.presentation.components.AcceptCargoButton
+import com.sabrina.gooline.features.cargo_detail.presentation.components.AdditionalNotesCard
+import com.sabrina.gooline.features.cargo_detail.presentation.components.CompanyCard
+import com.sabrina.gooline.features.cargo_detail.presentation.components.DetailsHeader
+import com.sabrina.gooline.features.cargo_detail.presentation.components.MainRouteCard
+import com.sabrina.gooline.features.cargo_detail.presentation.components.RouteTimelineVisual
+import com.sabrina.gooline.features.cargo_detail.presentation.components.SpecsGrid
+import java.util.Locale
 
 @Composable
 fun CargoDetailsScreen(
@@ -80,7 +88,7 @@ fun CargoDetailsScreen(
 
                         CompanyCard(
                             companyName = cargo.clientName ?: "Noma'lum Buyurtmachi",
-                            rating = String.format(java.util.Locale.US, "%.1f", cargo.clientRating ?: 5.0),
+                            rating = String.format(Locale.US, "%.1f", cargo.clientRating ?: 5.0),
                             trips = "${cargo.clientTrips ?: 0} yuk",
                             onCallClick = {
 
@@ -92,7 +100,7 @@ fun CargoDetailsScreen(
                         Spacer(modifier = Modifier.height(12.dp))
 
                         AcceptCargoButton(onClick = {
-                            if (!state.isAccepting){
+                            if (!state.isAccepting) {
                                 viewModel.handleIntent(CargoDetailsIntent.AcceptCargo)
                             }
                         })

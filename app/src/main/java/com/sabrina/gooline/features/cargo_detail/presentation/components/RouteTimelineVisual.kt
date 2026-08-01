@@ -1,4 +1,4 @@
-package com.sabrina.gooline.features.cargo_detail.presentation
+package com.sabrina.gooline.features.cargo_detail.presentation.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
