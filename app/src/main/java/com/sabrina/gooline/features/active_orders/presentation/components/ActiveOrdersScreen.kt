@@ -1,4 +1,4 @@
-package com.sabrina.gooline.features.active_orders.presentation
+package com.sabrina.gooline.features.active_orders.presentation.components
 
 import android.content.Context
 import android.content.Intent
@@ -10,7 +10,6 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -76,6 +75,8 @@ import com.sabrina.gooline.core.theme.GooLineSecondary
 import com.sabrina.gooline.core.theme.TextPrimary
 import com.sabrina.gooline.core.theme.TextSecondary
 import com.sabrina.gooline.domain.model.StepState
+import com.sabrina.gooline.features.active_orders.presentation.ActiveOrdersIntent
+import com.sabrina.gooline.features.active_orders.presentation.ActiveOrdersViewModel
 import java.util.Locale
 
 
@@ -500,7 +501,6 @@ fun ActiveOrdersScreen(
                         }
                     }
 
-                    // 💡 Correctly placed outside HorizontalPager and safely bound to currentActiveCargo
                     if (showProblemSheet && currentActiveCargo != null) {
                         ModalBottomSheet(
                             onDismissRequest = { showProblemSheet = false },
@@ -543,179 +543,5 @@ private fun launchNavigation(context: Context, destinationCity: String) {
         context.startActivity(mapIntent)
     } catch (e: Exception) {
         e.printStackTrace()
-    }
-}
-
-@Composable
-private fun ReportProblemContent(
-    onDismiss: () -> Unit,
-    onSubmitIssue: (String) -> Unit
-) {
-    var selectedReason by remember { mutableStateOf<String?>(null) }
-    val issueReasons = listOf(
-        "Mashina buzildi (Nosozlik)",
-        "Tirbandlik / Yo'l yopiq",
-        "Yuklashda muammo bo'ldi",
-        "Manzil noto'g'ri ko'rsatilgan",
-        "Mijoz bilan bog'lanib bo'lmadi"
-    )
-
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 20.dp, vertical = 10.dp)
-    ) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Text(
-                text = "Muammo haqida xabar berish",
-                color = TextPrimary,
-                fontSize = 18.sp,
-                fontWeight = FontWeight.Bold
-            )
-            IconButton(onClick = onDismiss) {
-                Icon(Icons.Default.Close, contentDescription = "Close", tint = TextSecondary)
-            }
-        }
-
-        Spacer(modifier = Modifier.height(12.dp))
-
-        issueReasons.forEach { reason ->
-            val isSelected = selectedReason == reason
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(vertical = 4.dp)
-                    .clip(RoundedCornerShape(10.dp))
-                    .background(if (isSelected) Color(0xFF1E293B) else Color.Transparent)
-                    .clickable { selectedReason = reason }
-                    .padding(14.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                RadioButton(
-                    selected = isSelected,
-                    onClick = { selectedReason = reason },
-                    colors = RadioButtonDefaults.colors(selectedColor = Color(0xFFEF4444))
-                )
-                Spacer(modifier = Modifier.width(10.dp))
-                Text(text = reason, color = TextPrimary, fontSize = 14.sp)
-            }
-        }
-
-        Spacer(modifier = Modifier.height(20.dp))
-
-        Button(
-            onClick = {
-                selectedReason?.let { onSubmitIssue(it) }
-            },
-            enabled = selectedReason != null,
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(50.dp),
-            colors = ButtonDefaults.buttonColors(
-                containerColor = Color(0xFFEF4444),
-                disabledContainerColor = Color(0xFF1E293B)
-            ),
-            shape = RoundedCornerShape(12.dp)
-        ) {
-            Text("Yuborish", color = Color.White, fontWeight = FontWeight.Bold)
-        }
-        Spacer(modifier = Modifier.height(20.dp))
-    }
-}
-
-@Composable
-fun TimelineItem(
-    title: String,
-    description: String,
-    timeText: String,
-    stepState: StepState,
-    icon: ImageVector,
-    isLast: Boolean = false
-) {
-    Row(modifier = Modifier.fillMaxWidth()) {
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Box(
-                modifier = Modifier
-                    .size(40.dp)
-                    .let { baseModifier ->
-                        when (stepState) {
-                            StepState.COMPLETED -> {
-                                baseModifier
-                                    .background(Color(0xFF10B981).copy(alpha = 0.04f), CircleShape)
-                                    .border(1.dp, Color(0xFF10B981).copy(alpha = 0.15f), CircleShape)
-                            }
-                            StepState.ACTIVE -> {
-                                baseModifier
-                                    .background(Color(0xFFFF7A00).copy(alpha = 0.1f), CircleShape)
-                                    .border(4.dp, Color(0xFFFF7A00).copy(alpha = 0.2f), CircleShape)
-                            }
-                            StepState.PENDING -> {
-                                baseModifier
-                                    .background(Color(0xFF1E293B), CircleShape)
-                                    .border(1.dp, Color.White.copy(alpha = 0.1f), CircleShape)
-                            }
-                        }
-                    },
-                contentAlignment = Alignment.Center
-            ) {
-                val iconTint = when (stepState) {
-                    StepState.COMPLETED -> Color(0xFF10B981)
-                    StepState.ACTIVE -> Color(0xFFFF7A00)
-                    StepState.PENDING -> Color(0xFF64748B)
-                }
-                Icon(
-                    imageVector = icon,
-                    contentDescription = null,
-                    tint = iconTint,
-                    modifier = Modifier.size(20.dp)
-                )
-            }
-
-            if (!isLast) {
-                Spacer(
-                    modifier = Modifier
-                        .width(2.dp)
-                        .height(36.dp)
-                        .background(
-                            if (stepState == StepState.COMPLETED) Color(0xFF10B981).copy(alpha = 0.4f)
-                            else Color.White.copy(alpha = 0.1f)
-                        )
-                )
-            }
-        }
-
-        Spacer(modifier = Modifier.width(14.dp))
-
-        Column(modifier = Modifier.weight(1f)) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = title,
-                    color = if (stepState == StepState.PENDING) TextSecondary else TextPrimary,
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.Bold
-                )
-                Text(
-                    text = timeText,
-                    color = if (stepState == StepState.ACTIVE) Color(0xFFFF7A00) else TextSecondary,
-                    fontSize = 11.sp,
-                    fontWeight = if (stepState == StepState.ACTIVE) FontWeight.Bold else FontWeight.Normal
-                )
-            }
-            Spacer(modifier = Modifier.height(2.dp))
-            Text(
-                text = description,
-                color = TextSecondary,
-                fontSize = 12.sp
-            )
-            Spacer(modifier = Modifier.height(16.dp))
-        }
     }
 }
