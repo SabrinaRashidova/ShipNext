@@ -1,8 +1,5 @@
-package com.sabrina.gooline.features.main
+package com.sabrina.gooline.features.main.presentation
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -14,11 +11,12 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.navigation.NavDestination.Companion.hasRoute
+import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
@@ -32,6 +30,10 @@ import com.sabrina.gooline.features.active_orders.presentation.ActiveOrdersScree
 import com.sabrina.gooline.features.orders.presentation.OrdersViewModel
 import com.sabrina.gooline.features.orders.presentation.OrdersScreen
 import com.sabrina.gooline.navigation.CargoDetailsRoute
+import com.sabrina.gooline.navigation.OrdersRoute
+import com.sabrina.gooline.navigation.ProcessRoute
+import com.sabrina.gooline.navigation.ProfileRoute
+import com.sabrina.gooline.navigation.WalletRoute
 
 @Composable
 fun MainScreen(
@@ -54,10 +56,10 @@ fun MainScreen(
                 tonalElevation = 8.dp
             ) {
                 val navBackStackEntry by bottomNavController.currentBackStackEntryAsState()
-                val currentRoute = navBackStackEntry?.destination?.route
+                val currentDestination = navBackStackEntry?.destination
 
                 items.forEach { item ->
-                    val isSelected = currentRoute == item.route
+                    val isSelected = currentDestination?.hierarchy?.any{ it.hasRoute(item.route::class)} == true
 
                     NavigationBarItem(
                         icon = {
@@ -79,7 +81,6 @@ fun MainScreen(
                             indicatorColor = Color(0xFF1E293B)
                         ),
                         onClick = {
-                            if (currentRoute != item.route){
                                 bottomNavController.navigate(item.route) {
                                     popUpTo(bottomNavController.graph.findStartDestination().id){
                                         saveState = true
@@ -87,7 +88,6 @@ fun MainScreen(
                                     launchSingleTop = true
                                     restoreState = true
                                 }
-                            }
                         }
                     )
                 }
@@ -99,7 +99,7 @@ fun MainScreen(
             startDestination = BottomNavItem.Orders.route,
             modifier = Modifier.padding(innerPadding)
         ){
-            composable(BottomNavItem.Orders.route) {
+            composable<OrdersRoute> {
                 val state by ordersViewModel.state.collectAsState()
                 OrdersScreen(
                     state = state,
@@ -111,17 +111,17 @@ fun MainScreen(
                     }
                 )
             }
-            composable(BottomNavItem.Process.route) {
+            composable<ProcessRoute> {
                 ActiveOrdersScreen(
                     onCargoClick = {cargoId->
                         rootNavController.navigate("cargo_details/$cargoId")
                     }
                 )
             }
-            composable(BottomNavItem.Wallet.route) {
+            composable<WalletRoute> {
                 PlaceholderScreen(title = "Wallet Ekrani (Yaqinda)")
             }
-            composable(BottomNavItem.Profile.route) {
+            composable<ProfileRoute>{
                 PlaceholderScreen(title = "Profil Ekrani (Yaqinda)")
             }
         }
@@ -129,16 +129,3 @@ fun MainScreen(
 }
 
 
-@Composable
-fun PlaceholderScreen(title: String){
-    Box(
-        modifier = Modifier.fillMaxSize().background(Color(0xFF0B121F)),
-        contentAlignment = Alignment.Center
-    ){
-        Text(
-            text = title,
-            color = TextPrimary,
-            style = MaterialTheme.typography.titleLarge
-        )
-    }
-}

@@ -21,10 +21,10 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.sabrina.gooline.core.theme.GooLineTheme
-import com.sabrina.gooline.features.auth.authNavGraph
+import com.sabrina.gooline.features.auth.navigation.authNavGraph
 import com.sabrina.gooline.features.cargo_detail.presentation.CargoDetailsScreen
 import com.sabrina.gooline.features.cargo_detail.presentation.CargoDetailsViewModel
-import com.sabrina.gooline.features.main.MainScreen
+import com.sabrina.gooline.features.main.presentation.MainScreen
 import com.sabrina.gooline.navigation.CargoDetailsRoute
 import dagger.hilt.android.AndroidEntryPoint
 import io.github.jan.supabase.SupabaseClient

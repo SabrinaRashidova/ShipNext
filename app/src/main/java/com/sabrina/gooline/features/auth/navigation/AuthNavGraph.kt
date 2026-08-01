@@ -1,4 +1,4 @@
-package com.sabrina.gooline.features.auth
+package com.sabrina.gooline.features.auth.navigation
 
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -13,30 +13,28 @@ import com.sabrina.gooline.features.auth.login.presentation.LoginViewModel
 import com.sabrina.gooline.features.auth.register.presentation.RegisterEffect
 import com.sabrina.gooline.features.auth.register.presentation.RegisterScreen
 import com.sabrina.gooline.features.auth.register.presentation.RegisterViewModel
-
-sealed class AuthScreen(val route: String) {
-    object Login : AuthScreen("login")
-    object Register : AuthScreen("register")
-}
+import com.sabrina.gooline.navigation.AuthGraph
+import com.sabrina.gooline.navigation.LoginRoute
+import com.sabrina.gooline.navigation.RegisterRoute
 
 fun NavGraphBuilder.authNavGraph(
     navController: NavHostController,
     onAuthSuccess: () -> Unit
 ){
-    navigation(startDestination = AuthScreen.Login.route, route = "auth_graph"){
+    navigation<AuthGraph>(startDestination = LoginRoute){
 
-        composable(route = AuthScreen.Login.route) {
+        composable<LoginRoute> {
             val loginViewModel: LoginViewModel = hiltViewModel()
             LoginScreen(
                 viewModel = loginViewModel,
                 onLoginSuccess = onAuthSuccess,
                 onRegisterClick = {
-                    navController.navigate(AuthScreen.Register.route)
+                    navController.navigate(RegisterRoute)
                 }
             )
         }
 
-        composable(route = AuthScreen.Register.route) {
+        composable<RegisterRoute> {
             val registerViewModel: RegisterViewModel = hiltViewModel()
             val state by registerViewModel.state.collectAsStateWithLifecycle()
 
