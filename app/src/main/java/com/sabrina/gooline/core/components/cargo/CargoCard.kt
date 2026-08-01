@@ -1,4 +1,4 @@
-package com.sabrina.gooline.core.components
+package com.sabrina.gooline.core.components.cargo
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -18,34 +18,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.sabrina.gooline.core.theme.TextPrimary
 import com.sabrina.gooline.core.theme.TextSecondary
-import com.sabrina.gooline.features.orders.data.CargoDto
-
-data class CargoInfo(
-    val id: String,
-    val fromCity: String,
-    val fromDate: String,
-    val toCity: String,
-    val toDate: String,
-    val distance: String,
-    val transportType: String,
-    val weight: String,
-    val volume: String,
-    val price: String,
-    val cargoType: String,
-    val paymentType: String,
-    val clientName: String? = null,
-    val clientRating: Double? = null,
-    val clientTrips: Int? = null,
-    val clientPhone: String? = null,
-    val status: String = "in_transit"
-)
 
 
 @Composable
@@ -184,36 +162,6 @@ fun CargoCard(
                 )
             }
         }
-    }
-}
-
-@Composable
-fun CargoParamBadge(
-    icon: ImageVector,
-    text: String,
-    modifier: Modifier = Modifier
-) {
-    Column(
-        modifier = modifier
-            .clip(RoundedCornerShape(16.dp))
-            .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f))
-            .padding(vertical = 14.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
-    ) {
-        Icon(
-            imageVector = icon,
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.primary,
-            modifier = Modifier.size(20.dp)
-        )
-        Spacer(modifier = Modifier.height(8.dp))
-        Text(
-            text = text,
-            color = TextPrimary,
-            fontSize = 14.sp,
-            fontWeight = FontWeight.Bold
-        )
     }
 }
 

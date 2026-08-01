@@ -1,6 +1,6 @@
 package com.sabrina.gooline.features.orders.data
 
-import com.sabrina.gooline.core.components.CargoInfo
+import com.sabrina.gooline.core.components.cargo.CargoInfo
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 

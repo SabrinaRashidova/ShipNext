@@ -1,6 +1,7 @@
 package com.sabrina.gooline.features.orders.domain
 
-import com.sabrina.gooline.core.components.CargoInfo
+import com.sabrina.gooline.core.components.cargo.CargoInfo
+import com.sabrina.gooline.domain.model.CargoInfo
 import kotlinx.coroutines.flow.Flow
 
 interface OrdersRepository {

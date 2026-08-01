@@ -1,6 +1,6 @@
 package com.sabrina.gooline.features.orders.data
 
-import com.sabrina.gooline.core.components.CargoInfo
+import com.sabrina.gooline.domain.model.CargoInfo
 import com.sabrina.gooline.features.active_orders.data.CargoIssueDto
 import com.sabrina.gooline.features.orders.domain.OrdersRepository
 import io.github.jan.supabase.SupabaseClient

@@ -1,6 +1,6 @@
 package com.sabrina.gooline.features.orders.presentation
 
-import com.sabrina.gooline.core.components.CargoInfo
+import com.sabrina.gooline.core.components.cargo.CargoInfo
 
 data class OrdersState(
     val isLoading: Boolean = false,

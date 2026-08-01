@@ -19,8 +19,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sabrina.gooline.core.components.CargoCard
-import com.sabrina.gooline.core.components.CargoInfo
+import com.sabrina.gooline.core.components.cargo.CargoCard
+import com.sabrina.gooline.core.components.cargo.CargoInfo
 
 @Composable
 fun OrdersScreen(
