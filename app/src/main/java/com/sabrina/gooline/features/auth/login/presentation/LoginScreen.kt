@@ -21,9 +21,9 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -98,7 +98,7 @@ fun LoginContent(
                 horizontalArrangement = Arrangement.End
             ) {
                 Text(
-                    text = "O'zbekcha ",
+                    text = stringResource(R.string.login_language_default),
                     color = TextPrimary,
                     fontSize = 14.sp,
                     modifier = Modifier
@@ -112,7 +112,7 @@ fun LoginContent(
             Spacer(modifier = Modifier.height(40.dp))
 
             Text(
-                text = "XUSH KELIBSIZ",
+                text = stringResource(R.string.login_welcome_tag),
                 color = GooLineSecondary,
                 fontSize = 12.sp,
                 fontWeight = FontWeight.Bold,
@@ -120,7 +120,7 @@ fun LoginContent(
             )
 
             Text(
-                text = "Tizimga kirish",
+                text = stringResource(R.string.login_title),
                 color = TextPrimary,
                 fontSize = 32.sp,
                 fontWeight = FontWeight.Bold,
@@ -128,7 +128,7 @@ fun LoginContent(
             )
 
             Text(
-                text = "Yuk tashuvchilar uchun professional logistika platformasi",
+                text = stringResource(R.string.login_subtitle),
                 color = TextSecondary,
                 fontSize = 15.sp,
                 lineHeight = 20.sp
@@ -146,11 +146,11 @@ fun LoginContent(
                 GooLineTextField(
                     value = state.phone,
                     onValueChange = { onIntent(LoginIntent.OnPhoneChanged(it)) },
-                    label = "TELEFON RAQAMI",
-                    placeholder = "90 123 45 67",
+                    label = stringResource(R.string.login_phone_label),
+                    placeholder = stringResource(R.string.login_phone_placeholder),
                     leadingIcon = {
                         Text(
-                            text = "+998",
+                            text = stringResource(R.string.login_phone_country_code),
                             color = TextPrimary,
                             fontWeight = FontWeight.Medium,
                             modifier = Modifier.padding(start = 16.dp, end = 8.dp)
@@ -164,8 +164,8 @@ fun LoginContent(
                 GooLineTextField(
                     value = state.password,
                     onValueChange = { onIntent(LoginIntent.OnPasswordChanged(it)) },
-                    label = "MAXFIY KALIT",
-                    placeholder = "••••••••",
+                    label = stringResource(R.string.login_password_label),
+                    placeholder = stringResource(R.string.login_password_placeholder),
                     isPassword = true,
                     isPasswordVisible = state.isPasswordVisible,
                     onPasswordToggle = { onIntent(LoginIntent.OnTogglePasswordVisibility) },
@@ -187,11 +187,11 @@ fun LoginContent(
                             onCheckedChange = { onIntent(LoginIntent.OnToggleRememberMe(it)) },
                             colors = CheckboxDefaults.colors(checkedColor = GooLineSecondary)
                         )
-                        Text(text = "Eslab qolish", color = TextSecondary, fontSize = 14.sp)
+                        Text(text = stringResource(R.string.login_remember_me), color = TextSecondary, fontSize = 14.sp)
                     }
 
                     Text(
-                        text = "Parolni unutdingizmi?",
+                        text = stringResource(R.string.login_forgot_password),
                         color = GooLineSecondary,
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Medium,
@@ -202,7 +202,7 @@ fun LoginContent(
                 Spacer(modifier = Modifier.height(24.dp))
 
                 GooLineButton(
-                    text = "Kirish",
+                    text = stringResource(R.string.login_button_text),
                     isLoading = state.isLoading,
                     onClick = { onIntent(LoginIntent.OnLoginClicked) },
                     trailingIcon = Icons.Default.ArrowForward
@@ -211,7 +211,7 @@ fun LoginContent(
                 Spacer(modifier = Modifier.height(24.dp))
 
                 Text(
-                    text = "YOKI",
+                    text = stringResource(R.string.login_or_divider),
                     color = TextSecondary,
                     fontSize = 12.sp,
                     modifier = Modifier.fillMaxWidth(),
@@ -229,7 +229,7 @@ fun LoginContent(
                     shape = RoundedCornerShape(12.dp)
                 ) {
                     Text(
-                        text = "Yangi haydovchi sifatida ro'yxatdan o'tish",
+                        text = stringResource(R.string.login_register_button),
                         color = TextPrimary,
                         fontSize = 14.sp
                     )
@@ -240,7 +240,7 @@ fun LoginContent(
             Spacer(modifier = Modifier.height(24.dp))
 
             Text(
-                text = "Tizimga kirish orqali siz bizning Foydalanish shartlari va Maxfiylik siyosatimizga rozilik bildirasiz.",
+                text = stringResource(R.string.login_terms_disclaimer),
                 color = TextSecondary.copy(alpha = 0.7f),
                 fontSize = 11.sp,
                 textAlign = TextAlign.Center,

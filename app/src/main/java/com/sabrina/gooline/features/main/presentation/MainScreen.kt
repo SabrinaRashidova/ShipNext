@@ -13,6 +13,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavDestination.Companion.hasRoute
@@ -23,6 +24,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.sabrina.gooline.R
 import com.sabrina.gooline.core.theme.GooLineSecondary
 import com.sabrina.gooline.core.theme.TextPrimary
 import com.sabrina.gooline.core.theme.TextSecondary
@@ -65,13 +67,13 @@ fun MainScreen(
                         icon = {
                             Icon(
                                 imageVector = item.icon,
-                                contentDescription = item.title,
+                                contentDescription = stringResource(item.titleRes),
                                 tint = if (isSelected) GooLineSecondary else TextSecondary
                             )
                         },
                         label = {
                             Text(
-                                text = item.title,
+                                text = stringResource(item.titleRes),
                                 color = if (isSelected) TextPrimary else TextSecondary,
                                 style = MaterialTheme.typography.labelMedium
                             )
@@ -119,10 +121,10 @@ fun MainScreen(
                 )
             }
             composable<WalletRoute> {
-                PlaceholderScreen(title = "Wallet Ekrani (Yaqinda)")
+                PlaceholderScreen(title = stringResource(R.string.placeholder_wallet))
             }
             composable<ProfileRoute>{
-                PlaceholderScreen(title = "Profil Ekrani (Yaqinda)")
+                PlaceholderScreen(title = stringResource(R.string.placeholder_profile))
             }
         }
     }

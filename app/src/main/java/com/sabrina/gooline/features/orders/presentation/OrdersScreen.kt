@@ -16,10 +16,16 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.sabrina.gooline.R
 import com.sabrina.gooline.core.components.cargo.CargoCard
+import com.sabrina.gooline.core.theme.GooLineBackground
+import com.sabrina.gooline.core.theme.GooLineBackgroundDarker
+import com.sabrina.gooline.core.theme.GooLineSecondary
+import com.sabrina.gooline.core.theme.TextSecondary
 import com.sabrina.gooline.domain.model.CargoInfo
 
 @Composable
@@ -28,13 +34,22 @@ fun OrdersScreen(
     onIntent: (OrdersIntent) -> Unit,
     onCargoClick: (CargoInfo) -> Unit
 ) {
-    val categories = listOf("Hammasi", "Tent", "Refrijerator", "Bort")
-    var selectedCategory by remember { mutableStateOf("Hammasi") }
+    val defaultCategory = stringResource(R.string.orders_category_all)
+    val categories = listOf(defaultCategory, "Tent", "Refrijerator", "Bort")
+    var selectedCategory by remember { mutableStateOf(defaultCategory) }
+
+    val filteredCargos = remember(state.cargos, selectedCategory) {
+        if (selectedCategory == defaultCategory) {
+            state.cargos
+        } else {
+            state.cargos.filter { it.cargoType.equals(selectedCategory, ignoreCase = true) }
+        }
+    }
 
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFF0B121F))
+            .background(GooLineBackground)
             .padding(top = 24.dp)
     ) {
         Row(
@@ -46,14 +61,14 @@ fun OrdersScreen(
         ) {
             Column {
                 Text(
-                    text = "LOGISTIKA",
+                    text = stringResource(R.string.orders_heading_tag),
                     color = Color(0xFFF59E0B),
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Bold
                 )
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
-                    text = "Mavjud Yuklar",
+                    text = stringResource(R.string.orders_heading_title),
                     color = Color.White,
                     fontSize = 26.sp,
                     fontWeight = FontWeight.ExtraBold
@@ -64,13 +79,13 @@ fun OrdersScreen(
                 modifier = Modifier
                     .size(44.dp)
                     .clip(CircleShape)
-                    .background(Color(0xFF1E293B))
+                    .background(GooLineBackgroundDarker)
                     .clickable {  },
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
                     imageVector = Icons.Default.Tune,
-                    contentDescription = "Filtr",
+                    contentDescription = stringResource(R.string.orders_filter_desc),
                     tint = Color.White,
                     modifier = Modifier.size(20.dp)
                 )
@@ -89,7 +104,7 @@ fun OrdersScreen(
                 Box(
                     modifier = Modifier
                         .clip(RoundedCornerShape(14.dp))
-                        .background(if (isSelected) Color(0xFFF59E0B) else Color(0xFF1E293B))
+                        .background(if (isSelected) GooLineSecondary else GooLineBackgroundDarker)
                         .clickable { selectedCategory = category }
                         .padding(horizontal = 20.dp, vertical = 12.dp)
                 ) {
@@ -105,16 +120,42 @@ fun OrdersScreen(
 
         Spacer(modifier = Modifier.height(20.dp))
 
-        LazyColumn(
+        Box(
             modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(horizontal = 20.dp, vertical = 10.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
+            contentAlignment = Alignment.Center
         ) {
-            items(state.cargos) { cargo ->
-                CargoCard(
-                    cargo = cargo,
-                    onDetailClick = { onCargoClick(cargo) }
-                )
+            when {
+                state.isLoading -> {
+                    CircularProgressIndicator(color = GooLineSecondary)
+                }
+                state.error != null -> {
+                    Text(
+                        text = state.error,
+                        color = MaterialTheme.colorScheme.error,
+                        fontSize = 14.sp
+                    )
+                }
+                filteredCargos.isEmpty() -> {
+                    Text(
+                        text = stringResource(R.string.orders_empty_list),
+                        color = TextSecondary,
+                        fontSize = 14.sp
+                    )
+                }
+                else -> {
+                    LazyColumn(
+                        modifier = Modifier.fillMaxSize(),
+                        contentPadding = PaddingValues(horizontal = 20.dp, vertical = 10.dp),
+                        verticalArrangement = Arrangement.spacedBy(16.dp)
+                    ) {
+                        items(filteredCargos) { cargo ->
+                            CargoCard(
+                                cargo = cargo,
+                                onDetailClick = { onCargoClick(cargo) }
+                            )
+                        }
+                    }
+                }
             }
         }
     }

@@ -49,4 +49,38 @@
     <string name="placeholder_wallet">Wallet Ekrani (Yaqinda)</string>
     <string name="placeholder_profile">Profil Ekrani (Yaqinda)</string>
 
+    <string name="orders_category_all">Hammasi</string>
+    <string name="orders_heading_tag">LOGISTIKA</string>
+    <string name="orders_heading_title">Mavjud Yuklar</string>
+    <string name="orders_filter_desc">Filtr</string>
+    <string name="orders_empty_list">Ayni vaqtda mavjud yuklar topilmadi</string>
+    <string name="error_unknown">Xatolik yuz berdi</string>
+
+    <!-- Login Screen -->
+    <string name="login_language_default">O\'zbekcha</string>
+    <string name="login_welcome_tag">XUSH KELIBSIZ</string>
+    <string name="login_title">Tizimga kirish</string>
+    <string name="login_subtitle">Yuk tashuvchilar uchun professional logistika platformasi</string>
+    <string name="login_phone_label">TELEFON RAQAMI</string>
+    <string name="login_phone_placeholder">90 123 45 67</string>
+    <string name="login_phone_country_code">+998</string>
+    <string name="login_password_label">MAXFIY KALIT</string>
+    <string name="login_password_placeholder">••••••••</string>
+    <string name="login_remember_me">Eslab qolish</string>
+    <string name="login_forgot_password">Parolni unutdingizmi?</string>
+    <string name="login_button_text">Kirish</string>
+    <string name="login_or_divider">YOKI</string>
+    <string name="login_register_button">Yangi haydovchi sifatida ro\'yxatdan o\'tish</string>
+    <string name="login_terms_disclaimer">Tizimga kirish orqali siz bizning Foydalanish shartlari va Maxfiylik siyosatimizga rozilik bildirasiz.</string>
+
+    <!-- Register Screen -->
+    <string name="register_welcome_tag">RO\'YXATDAN O\'TISH</string>
+    <string name="register_title">Yangi hisob yaratish</string>
+    <string name="register_subtitle">Platformamizga qo\'shiling va yuk tashiydigan buyurtmalarni oling</string>
+    <string name="register_name_label">ISM VA FAMILIYA</string>
+    <string name="register_name_placeholder">John Doe</string>
+    <string name="register_confirm_password_label">MAXFIY KALITNI TASDIQLASH</string>
+    <string name="register_button_text">Ro\'yxatdan o\'tish</string>
+    <string name="register_already_have_account">Akkountingiz bormi? Tizimga kirish</string>
+
 </resources>

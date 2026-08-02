@@ -71,7 +71,7 @@ import com.sabrina.gooline.core.theme.GooLineSecondary
 import com.sabrina.gooline.core.theme.TextPrimary
 import com.sabrina.gooline.core.theme.TextSecondary
 import com.sabrina.gooline.domain.model.StepState
-import com.sabrina.gooline.features.active_orders.presentation.components.ReportProblemContent
+import com.sabrina.gooline.features.active_orders.presentation.components.ReportProblemBottomSheet
 import com.sabrina.gooline.features.active_orders.presentation.components.TimelineItem
 import java.util.Locale
 
@@ -503,7 +503,7 @@ fun ActiveOrdersScreen(
                             containerColor = Color(0xFF0E1726),
                             scrimColor = Color.Black.copy(alpha = 0.6f)
                         ) {
-                            ReportProblemContent(
+                            ReportProblemBottomSheet(
                                 onDismiss = { showProblemSheet = false },
                                 onSubmitIssue = { reason ->
                                     showProblemSheet = false

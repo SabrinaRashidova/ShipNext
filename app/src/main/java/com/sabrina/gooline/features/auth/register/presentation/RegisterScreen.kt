@@ -19,6 +19,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -67,7 +68,7 @@ fun RegisterScreen(
             Spacer(modifier = Modifier.height(56.dp))
 
             Text(
-                text = "RO'YXATDAN O'TISH",
+                text = stringResource(R.string.register_welcome_tag),
                 color = GooLineSecondary,
                 fontSize = 12.sp,
                 fontWeight = FontWeight.Bold,
@@ -75,7 +76,7 @@ fun RegisterScreen(
             )
 
             Text(
-                text = "Yangi hisob yaratish",
+                text = stringResource(R.string.register_title),
                 color = TextPrimary,
                 fontSize = 32.sp,
                 fontWeight = FontWeight.Bold,
@@ -83,7 +84,7 @@ fun RegisterScreen(
             )
 
             Text(
-                text = "Platformamizga qo'shiling va yuk tashiydigan buyurtmalarni oling",
+                text = stringResource(R.string.register_subtitle),
                 color = TextSecondary,
                 fontSize = 15.sp,
                 lineHeight = 20.sp
@@ -101,8 +102,8 @@ fun RegisterScreen(
                 GooLineTextField(
                     value = state.name,
                     onValueChange = { onIntent(RegisterIntent.OnNameChanged(it)) },
-                    label = "ISM VA FAMILIYA",
-                    placeholder = "John Doe",
+                    label = stringResource(R.string.register_name_label),
+                    placeholder = stringResource(R.string.register_name_placeholder),
                     leadingIcon = {
                         Icon(Icons.Default.Person, contentDescription = null, tint = TextSecondary)
                     }
@@ -113,11 +114,11 @@ fun RegisterScreen(
                 GooLineTextField(
                     value = state.phone,
                     onValueChange = { onIntent(RegisterIntent.OnPhoneChanged(it)) },
-                    label = "TELEFON RAQAMI",
-                    placeholder = "90 123 45 67",
+                    label = stringResource(R.string.login_phone_label),
+                    placeholder = stringResource(R.string.login_phone_placeholder),
                     leadingIcon = {
                         Text(
-                            text = "+998",
+                            text = stringResource(R.string.login_phone_country_code),
                             color = TextPrimary,
                             fontWeight = FontWeight.Medium,
                             modifier = Modifier.padding(start = 16.dp, end = 8.dp)
@@ -130,8 +131,8 @@ fun RegisterScreen(
                 GooLineTextField(
                     value = state.password,
                     onValueChange = { onIntent(RegisterIntent.OnPasswordChanged(it)) },
-                    label = "MAXFIY KALIT",
-                    placeholder = "••••••••",
+                    label = stringResource(R.string.login_password_label),
+                    placeholder = stringResource(R.string.login_password_placeholder),
                     isPassword = true,
                     isPasswordVisible = state.isPasswordVisible,
                     onPasswordToggle = { onIntent(RegisterIntent.OnTogglePasswordVisibility) },
@@ -145,8 +146,8 @@ fun RegisterScreen(
                 GooLineTextField(
                     value = state.confirmPassword,
                     onValueChange = { onIntent(RegisterIntent.OnConfirmPasswordChanged(it)) },
-                    label = "MAXFIY KALITNI TASDIQLASH",
-                    placeholder = "••••••••",
+                    label = stringResource(R.string.register_confirm_password_label),
+                    placeholder = stringResource(R.string.login_password_placeholder),
                     isPassword = true,
                     isPasswordVisible = state.isConfirmPasswordVisible,
                     onPasswordToggle = { onIntent(RegisterIntent.OnToggleConfirmPasswordVisibility) },
@@ -167,7 +168,7 @@ fun RegisterScreen(
                 Spacer(modifier = Modifier.height(28.dp))
 
                 GooLineButton(
-                    text = "Ro'yxatdan o'tish",
+                    text = stringResource(R.string.register_button_text),
                     isLoading = state.isLoading,
                     onClick = { onIntent(RegisterIntent.OnRegisterClicked) },
                     trailingIcon = Icons.Default.ArrowForward
@@ -180,7 +181,7 @@ fun RegisterScreen(
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Text(
-                        text = "Akkountingiz bormi? Tizimga kirish",
+                        text = stringResource(R.string.register_already_have_account),
                         color = GooLineSecondary,
                         fontSize = 14.sp,
                         fontWeight = FontWeight.Medium

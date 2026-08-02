@@ -22,3 +22,4 @@ val GooLineError = Color(0xFFEF4444)
 
 val TextPrimary = Color(0xFFFFFFFF)
 val TextSecondary = Color(0xFF8A99AD)
+val GooLineBackgroundDarker = Color(0xFF1E293B)
