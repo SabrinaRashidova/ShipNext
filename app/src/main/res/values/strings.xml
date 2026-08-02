@@ -1,3 +1,52 @@
 <resources>
     <string name="app_name">GooLine</string>
+
+    <!-- App Navigation -->
+    <string name="nav_orders">Yuklar</string>
+    <string name="nav_process">Jarayon</string>
+    <string name="nav_wallet">Hamyon</string>
+    <string name="nav_profile">Profil</string>
+
+    <!-- Active Orders Screen -->
+    <string name="active_orders_pager_format">Faol yuklar: %1$d / %2$d</string>
+    <string name="issue_reported_success">Muammo muvaffaqiyatli yuborildi</string>
+    <string name="no_active_orders">Faol jarayonlar mavjud emas</string>
+    <string name="order_id_format">BUYURTMA #%1$s</string>
+    <string name="active_process_title">Faol Jarayon</string>
+    <string name="loading_label">YUKLASH</string>
+    <string name="completed_status">Yakunlandi</string>
+    <string name="unloading_label">TUSHIRISH</string>
+    <string name="cargo_type_label">YUK TURI</string>
+    <string name="price_label">NARX</string>
+    <string name="status_history_label">STATUS TARIXI</string>
+    <string name="direction_heading_format">%1$s yo\'nalishida</string>
+
+    <!-- Timeline Items -->
+    <string name="timeline_loading_completed">Yuklash yakunlandi</string>
+    <string name="timeline_in_transit">Yo\'lda (Harakatda)</string>
+    <string name="timeline_en_route_to_format">%1$s tomonga yo\'l olingan</string>
+    <string name="timeline_default_location_note">Jizzax viloyatidan o\'tmoqda</string>
+    <string name="timeline_progress_sample">45% bosib o\'tildi</string>
+    <string name="timeline_unloading_destination">Tushirish manzili</string>
+    <string name="pending_status">Kutilmoqda</string>
+
+    <!-- Buttons & Actions -->
+    <string name="btn_navigator">Navigator</string>
+    <string name="btn_open_map">Xaritani ochish</string>
+    <string name="btn_problem">Muammo</string>
+    <string name="btn_report">Xabar berish</string>
+    <string name="btn_send">Yuborish</string>
+
+    <!-- Report Problem Bottom Sheet -->
+    <string name="report_problem_title">Muammo haqida xabar berish</string>
+    <string name="issue_reason_breakdown">Mashina buzildi (Nosozlik)</string>
+    <string name="issue_reason_traffic">Tirbandlik / Yo\'l yopiq</string>
+    <string name="issue_reason_loading_problem">Yuklashda muammo bo\'ldi</string>
+    <string name="issue_reason_wrong_address">Manzil noto\'g\'ri ko\'rsatilgan</string>
+    <string name="issue_reason_client_unreachable">Mijoz bilan bog\'lanib bo\'lmadi</string>
+
+    <!-- Placeholders -->
+    <string name="placeholder_wallet">Wallet Ekrani (Yaqinda)</string>
+    <string name="placeholder_profile">Profil Ekrani (Yaqinda)</string>
+
 </resources>
