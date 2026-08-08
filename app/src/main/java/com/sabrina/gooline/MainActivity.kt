@@ -25,7 +25,9 @@ import com.sabrina.gooline.features.auth.navigation.authNavGraph
 import com.sabrina.gooline.features.cargo_detail.presentation.CargoDetailsScreen
 import com.sabrina.gooline.features.cargo_detail.presentation.CargoDetailsViewModel
 import com.sabrina.gooline.features.main.presentation.MainScreen
+import com.sabrina.gooline.navigation.AuthGraph
 import com.sabrina.gooline.navigation.CargoDetailsRoute
+import com.sabrina.gooline.navigation.MainGraph
 import dagger.hilt.android.AndroidEntryPoint
 import io.github.jan.supabase.SupabaseClient
 import io.github.jan.supabase.auth.auth
@@ -48,7 +50,7 @@ class MainActivity : ComponentActivity() {
                 ) {
                     val rootNavController = rememberNavController()
 
-                    var startRoute by remember { mutableStateOf<String?>(null) }
+                    var startRoute by remember { mutableStateOf<Any?>(null) }
 
                     LaunchedEffect(Unit) {
                         supabaseClient.auth.sessionStatus.collect { status ->
@@ -57,13 +59,13 @@ class MainActivity : ComponentActivity() {
                                     startRoute = null
                                 }
                                 is SessionStatus.Authenticated -> {
-                                    startRoute = "main_screen"
+                                    startRoute = MainGraph
                                 }
                                 is SessionStatus.NotAuthenticated -> {
-                                    startRoute = "auth_graph"
+                                    startRoute = AuthGraph
                                 }
                                 else -> {
-                                    startRoute = "auth_graph"
+                                    startRoute = AuthGraph
                                 }
                             }
                         }
@@ -82,13 +84,13 @@ class MainActivity : ComponentActivity() {
                             authNavGraph(
                                 navController = rootNavController,
                                 onAuthSuccess = {
-                                    rootNavController.navigate("main_screen") {
-                                        popUpTo("auth_graph") { inclusive = true }
+                                    rootNavController.navigate(MainGraph) {
+                                        popUpTo<AuthGraph> { inclusive = true }
                                     }
                                 }
                             )
 
-                            composable("main_screen") {
+                            composable<MainGraph> {
                                 MainScreen(rootNavController = rootNavController)
                             }
                             composable<CargoDetailsRoute> { backStackEntry->
