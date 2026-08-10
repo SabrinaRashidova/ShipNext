@@ -409,38 +409,21 @@ fun ActiveOrdersScreen(
                                         )
                                         Spacer(modifier = Modifier.height(16.dp))
 
-                                        val cargoStatus = activeCargo.status.lowercase(Locale.ROOT).trim()
-
-                                        val step1State = when (cargoStatus) {
-                                            "accepted", "loading", "in_transit", "delivered", "completed" -> StepState.COMPLETED
-                                            else -> StepState.PENDING
-                                        }
-
-                                        val step2State = when (cargoStatus) {
-                                            "accepted", "loading" -> StepState.PENDING
-                                            "in_transit" -> StepState.ACTIVE
-                                            "delivered", "completed" -> StepState.COMPLETED
-                                            else -> StepState.PENDING
-                                        }
-
-                                        val step3State = when (cargoStatus) {
-                                            "delivered", "completed" -> StepState.COMPLETED
-                                            else -> StepState.PENDING
-                                        }
+                                        val timeLineState = mapStatusToTimelineSteps(activeCargo.status)
 
                                         TimelineItem(
                                             title = "Yuklash yakunlandi",
                                             description = activeCargo.fromCity,
                                             timeText = activeCargo.fromDate,
-                                            stepState = step1State,
+                                            stepState = timeLineState.step1State,
                                             icon = Icons.Outlined.LocalShipping
                                         )
 
                                         TimelineItem(
                                             title = "Yo'lda (Harakatda)",
-                                            description = if (step2State == StepState.ACTIVE) "${activeCargo.toCity} tomonga yo'l olingan" else "Jizzax viloyatidan o'tmoqda",
+                                            description = if (timeLineState.step2State == StepState.ACTIVE) "${activeCargo.toCity} tomonga yo'l olingan" else "Jizzax viloyatidan o'tmoqda",
                                             timeText = "45% bosib o'tildi",
-                                            stepState = step2State,
+                                            stepState = timeLineState.step2State,
                                             icon = Icons.Outlined.LocalShipping
                                         )
 
@@ -448,7 +431,7 @@ fun ActiveOrdersScreen(
                                             title = "Tushirish manzili",
                                             description = activeCargo.toCity,
                                             timeText = "Kutilmoqda",
-                                            stepState = step3State,
+                                            stepState = timeLineState.step3State,
                                             icon = Icons.Outlined.LocationOn,
                                             isLast = true
                                         )
