@@ -10,7 +10,6 @@ class CargoStatusMapperTest {
     @Test
     fun `mapStatusToTimelineSteps when status is accepted sets step1 COMPLETED and step2 PENDING`() {
         val rawStatus = "accepted"
-
         val result = mapStatusToTimelineSteps(rawStatus)
 
         assertEquals(StepState.COMPLETED, result.step1State)
@@ -31,11 +30,56 @@ class CargoStatusMapperTest {
     @Test
     fun `mapStatusToTimelineSteps when status is completed sets all steps to COMPLETED`(){
         val rawStatus = "completed"
-
         val result = mapStatusToTimelineSteps(rawStatus)
 
         assertEquals(StepState.COMPLETED, result.step1State)
         assertEquals(StepState.COMPLETED, result.step2State)
         assertEquals(StepState.COMPLETED, result.step3State)
     }
+
+    @Test
+    fun `mapStatusToTimeLineSteps handles uppercase and whitespace correclty`(){
+        val rawStatus = "IN_TRANSIT "
+        val result = mapStatusToTimelineSteps(rawStatus)
+
+        assertEquals(StepState.COMPLETED, result.step1State)
+        assertEquals(StepState.ACTIVE, result.step2State)
+        assertEquals(StepState.PENDING, result.step3State)
+    }
+
+    @Test
+    fun `mapStatusToTimeLineSteps when status is unknown or empty returns default PENDING states`(){
+        val rawStatus = "CANCELLED_BY_CLIENT"
+        val result = mapStatusToTimelineSteps(rawStatus)
+
+        assertEquals(StepState.PENDING,result.step1State)
+        assertEquals(StepState.PENDING,result.step2State)
+        assertEquals(StepState.PENDING,result.step3State)
+    }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -506,10 +506,6 @@ fun ActiveOrdersScreen(
     }
 }
 
-private fun formatShortPrice(price: Any?): String {
-    return price?.toString() ?: "0 UZS"
-}
-
 private fun launchPhoneDialer(context: Context, phoneNumber: String) {
     val intent = Intent(Intent.ACTION_DIAL, Uri.parse("tel:$phoneNumber"))
     context.startActivity(intent)
