@@ -108,4 +108,6 @@ dependencies {
     testImplementation("io.mockk:mockk:1.13.10")
     testImplementation(kotlin("test"))
 
+    testImplementation("com.squareup.okhttp3:mockwebserver:4.12.0")
+
 }
