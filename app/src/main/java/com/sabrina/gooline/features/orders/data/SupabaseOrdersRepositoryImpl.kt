@@ -1,5 +1,6 @@
 package com.sabrina.gooline.features.orders.data
 
+import android.util.Log
 import com.sabrina.gooline.domain.model.CargoInfo
 import com.sabrina.gooline.features.active_orders.data.CargoIssueDto
 import com.sabrina.gooline.features.orders.domain.OrdersRepository
@@ -26,8 +27,13 @@ class SupabaseOrdersRepositoryImpl @Inject constructor(
 ) : OrdersRepository{
     override suspend fun getAvailableCargos(): List<CargoInfo> = withContext(Dispatchers.IO){
         try {
-            val response = supabaseClient.postgrest["cargos"]
-                .select(columns = Columns.raw("*, profiles(*)"))
+            val response = supabaseClient
+                .from("cargos")
+                .select(columns = Columns.raw("*, profiles(*)")) {
+                    filter {
+                        eq("status", "available")
+                    }
+                }
                 .decodeList<CargoDto>()
 
             response.map { it.toCargoInfo() }
@@ -68,7 +74,7 @@ class SupabaseOrdersRepositoryImpl @Inject constructor(
             }
             true
         } catch (e: Exception) {
-            android.util.Log.e("SupabaseDebug", "Yukni biriktirishda xatolik", e)
+          Log.e("SupabaseDebug", "Yukni biriktirishda xatolik", e)
             false
         }
     }
@@ -134,6 +140,61 @@ class SupabaseOrdersRepositoryImpl @Inject constructor(
             launch {
                 supabaseClient.realtime.removeChannel(channel)
             }
+        }
+    }
+
+    override fun observeAvailableCargoStream(): Flow<List<CargoInfo>> = channelFlow {
+
+        Log.d("CargoRealtime", "FLOW STARTED")
+
+        val initial = getAvailableCargos()
+
+        Log.d(
+            "CargoRealtime",
+            "INITIAL CARGOS: ${initial.size}"
+        )
+
+        send(initial)
+
+        val channel = supabaseClient.channel("available-cargos-realtime")
+
+        val changeFlow =
+            channel.postgresChangeFlow<PostgresAction>(schema = "public") {
+                table = "cargos"
+            }
+
+        Log.d("CargoRealtime", "CHANGE FLOW CREATED")
+
+        val job = launch {
+            changeFlow.collect { action ->
+
+                Log.d(
+                    "CargoRealtime",
+                    "🔥 EVENT RECEIVED: $action"
+                )
+
+                val updatedCargos = getAvailableCargos()
+
+                Log.d(
+                    "CargoRealtime",
+                    "UPDATED CARGOS: ${updatedCargos.size}"
+                )
+
+                send(updatedCargos)
+            }
+        }
+
+        channel.subscribe(blockUntilSubscribed = true)
+
+        Log.d(
+            "CargoRealtime",
+            "🔥 CHANNEL SUBSCRIBED"
+        )
+
+        awaitClose {
+            Log.d("CargoRealtime", "FLOW CLOSED")
+
+            job.cancel()
         }
     }
 }
