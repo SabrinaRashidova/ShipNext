@@ -31,6 +31,8 @@ import com.sabrina.gooline.core.theme.TextSecondary
 import com.sabrina.gooline.features.active_orders.presentation.ActiveOrdersScreen
 import com.sabrina.gooline.features.orders.presentation.OrdersViewModel
 import com.sabrina.gooline.features.orders.presentation.OrdersScreen
+import com.sabrina.gooline.features.wallet.presentation.WalletScreen
+import com.sabrina.gooline.features.wallet.presentation.WalletViewModel
 import com.sabrina.gooline.navigation.CargoDetailsRoute
 import com.sabrina.gooline.navigation.OrdersRoute
 import com.sabrina.gooline.navigation.ProcessRoute
@@ -121,7 +123,15 @@ fun MainScreen(
                 )
             }
             composable<WalletRoute> {
-                PlaceholderScreen(title = stringResource(R.string.placeholder_wallet))
+                val walletViewModel: WalletViewModel = hiltViewModel()
+                val walletState by walletViewModel.state.collectAsState()
+
+                WalletScreen(
+                    state = walletState,
+                    onWithdrawClick = {},
+                    onTopUpClick = {},
+                    onContactOperatorClick = {}
+                )
             }
             composable<ProfileRoute>{
                 PlaceholderScreen(title = stringResource(R.string.placeholder_profile))
@@ -129,5 +139,27 @@ fun MainScreen(
         }
     }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
