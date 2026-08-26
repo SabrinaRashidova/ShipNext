@@ -23,3 +23,43 @@ val GooLineError = Color(0xFFEF4444)
 val TextPrimary = Color(0xFFFFFFFF)
 val TextSecondary = Color(0xFF8A99AD)
 val GooLineBackgroundDarker = Color(0xFF1E293B)
+
+val GooLineBottomSheetContainer = Color(0xFF0E1726)
+val GooLineCardBorder = Color(0xFF243044)
+val GooLineCardIconBackground =  Color(0xFF1E293B)
+val GooLineWarningAmber = Color(0xFFF59E0B)
+val GooLineBadgeBgAmber = Color(0xFF3B2B15)
+val GooLineButtonTextDark = Color(0xFF0B121F)
+val GooLineSupportIconTint = Color(0xFF3A4B64)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

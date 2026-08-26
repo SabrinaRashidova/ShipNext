@@ -27,6 +27,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.sabrina.gooline.core.theme.GooLineBackgroundDarker
+import com.sabrina.gooline.core.theme.GooLineCardBorder
+import com.sabrina.gooline.core.theme.GooLineError
+import com.sabrina.gooline.core.theme.GooLineWarningAmber
 import com.sabrina.gooline.core.theme.TextSecondary
 import com.sabrina.gooline.features.wallet.domain.TransactionInfo
 import com.sabrina.gooline.features.wallet.domain.TransactionType
@@ -41,23 +44,23 @@ fun TransactionItemRow(
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(containerColor = GooLineBackgroundDarker)
     ) {
-        Row (
+        Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(16.dp),
             verticalAlignment = Alignment.CenterVertically
-        ){
+        ) {
             Box(
                 modifier = Modifier
                     .size(44.dp)
                     .clip(CircleShape)
-                    .background(Color(0xFF243044)),
+                    .background(GooLineCardBorder),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
                     imageVector = if (transaction.type == TransactionType.INCOME) Icons.Default.LocalShipping else Icons.Default.Percent,
                     contentDescription = null,
-                    tint = if (transaction.type == TransactionType.INCOME) Color(0xFFF59E0B) else Color(0xFFEF4444),
+                    tint = if (transaction.type == TransactionType.INCOME) GooLineWarningAmber else GooLineError,
                     modifier = Modifier.size(20.dp)
                 )
             }
@@ -85,11 +88,11 @@ fun TransactionItemRow(
                 horizontalAlignment = Alignment.End
             ) {
                 val isPositive = transaction.amount > 0
-                val formattedAmount = (if (isPositive) "+" else "") +  decimalFormatter.format(transaction.amount)
+                val formattedAmount = (if (isPositive) "+" else "") + decimalFormatter.format(transaction.amount)
 
                 Text(
                     text = formattedAmount,
-                    color = if (isPositive) Color(0xFFF59E0B) else Color(0xFFEF4444),
+                    color = if (isPositive) GooLineWarningAmber else GooLineError,
                     fontSize = 15.sp,
                     fontWeight = FontWeight.Bold
                 )
@@ -103,30 +106,3 @@ fun TransactionItemRow(
         }
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

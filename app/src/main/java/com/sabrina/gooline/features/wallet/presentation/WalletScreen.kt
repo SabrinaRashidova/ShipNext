@@ -42,14 +42,19 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.sabrina.gooline.R
 import com.sabrina.gooline.core.theme.GooLineBackground
 import com.sabrina.gooline.core.theme.GooLineBackgroundDarker
+import com.sabrina.gooline.core.theme.GooLineBadgeBgAmber
+import com.sabrina.gooline.core.theme.GooLineButtonTextDark
+import com.sabrina.gooline.core.theme.GooLineCardBorder
 import com.sabrina.gooline.core.theme.GooLineSecondary
-import com.sabrina.gooline.core.theme.GooLineTheme
+import com.sabrina.gooline.core.theme.GooLineSupportIconTint
+import com.sabrina.gooline.core.theme.GooLineWarningAmber
 import com.sabrina.gooline.core.theme.TextSecondary
 import com.sabrina.gooline.features.wallet.domain.TransactionInfo
 import com.sabrina.gooline.features.wallet.domain.TransactionType
@@ -82,21 +87,21 @@ fun WalletScreen(
     ) {
         // Header Section
         item {
-            Row (
+            Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
-            ){
+            ) {
                 Column {
                     Text(
-                        text = "MOLIYA",
-                        color = Color(0xFFF59E0B),
+                        text = stringResource(id = R.string.finance_label),
+                        color = GooLineWarningAmber,
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = "Hamyon",
+                        text = stringResource(id = R.string.wallet_title),
                         color = Color.White,
                         fontSize = 15.sp,
                         fontWeight = FontWeight.ExtraBold
@@ -110,7 +115,7 @@ fun WalletScreen(
                         .background(GooLineBackgroundDarker)
                         .clickable {},
                     contentAlignment = Alignment.Center
-                ){
+                ) {
                     Icon(
                         imageVector = Icons.Default.Description,
                         contentDescription = "Statement",
@@ -121,15 +126,15 @@ fun WalletScreen(
             }
         }
 
-        //  Tab Selector
+        // Tab Selector
         item {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                TabButton(title = "Asosiy", isSelected = true, modifier = Modifier.weight(1f))
-                TabButton(title = "Tarix", isSelected = false, modifier = Modifier.weight(1f))
-                TabButton(title = "Kartalarim", isSelected = false, modifier = Modifier.weight(1f))
+                TabButton(title = stringResource(id = R.string.tab_main), isSelected = true, modifier = Modifier.weight(1f))
+                TabButton(title = stringResource(id = R.string.tab_history), isSelected = false, modifier = Modifier.weight(1f))
+                TabButton(title = stringResource(id = R.string.tab_cards), isSelected = false, modifier = Modifier.weight(1f))
             }
         }
 
@@ -144,7 +149,7 @@ fun WalletScreen(
                     modifier = Modifier.padding(20.dp)
                 ) {
                     Text(
-                        text = "UMUMIY BALANS",
+                        text = stringResource(id = R.string.total_balance_title),
                         color = TextSecondary,
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold
@@ -170,14 +175,15 @@ fun WalletScreen(
 
                     Spacer(modifier = Modifier.height(20.dp))
 
-                    Row (
+                    Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(12.dp)
-                    ){
+                    ) {
                         Button(
                             onClick = {
                                 showWithdrawSheet = true
-                                onWithdrawClick },
+                                onWithdrawClick()
+                            },
                             modifier = Modifier
                                 .weight(1f)
                                 .height(48.dp),
@@ -187,13 +193,13 @@ fun WalletScreen(
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.CallMade,
                                 contentDescription = null,
-                                tint = Color(0xFF0B121F),
+                                tint = GooLineButtonTextDark,
                                 modifier = Modifier.size(18.dp)
                             )
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
-                                text = "Yechib olish",
-                                color = Color(0xFF0B121F),
+                                text = stringResource(id = R.string.withdraw_button),
+                                color = GooLineButtonTextDark,
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 14.sp
                             )
@@ -203,10 +209,10 @@ fun WalletScreen(
                             modifier = Modifier
                                 .size(48.dp)
                                 .clip(RoundedCornerShape(16.dp))
-                                .background(Color(0xFF243044))
+                                .background(GooLineCardBorder)
                                 .clickable { onTopUpClick() },
                             contentAlignment = Alignment.Center
-                        ){
+                        ) {
                             Icon(
                                 imageVector = Icons.Default.Add,
                                 contentDescription = "Add",
@@ -219,7 +225,7 @@ fun WalletScreen(
             }
         }
 
-        //  Weekly Earnings Section
+        // Weekly Earnings Section
         item {
             Card(
                 modifier = Modifier.fillMaxWidth(),
@@ -233,7 +239,7 @@ fun WalletScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "Haftalik daromad",
+                            text = stringResource(id = R.string.weekly_earnings),
                             color = Color.White,
                             fontSize = 16.sp,
                             fontWeight = FontWeight.Bold
@@ -241,12 +247,12 @@ fun WalletScreen(
                         Box(
                             modifier = Modifier
                                 .clip(RoundedCornerShape(8.dp))
-                                .background(Color(0xFF3B2B15))
+                                .background(GooLineBadgeBgAmber)
                                 .padding(horizontal = 8.dp, vertical = 4.dp)
-                        ){
+                        ) {
                             Text(
                                 text = "+${state.weeklyGrowthPercentage}%",
-                                color = Color(0xFFF59E0B),
+                                color = GooLineWarningAmber,
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.Bold
                             )
@@ -261,11 +267,11 @@ fun WalletScreen(
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         val days = listOf("Du", "Se", "Ch", "Pa", "Ju", "Sha", "Ya")
-                        days.forEach { day->
+                        days.forEach { day ->
                             val isSelected = day == "Ch"
                             Text(
                                 text = day,
-                                color = if (isSelected) Color(0xFFF59E0B) else TextSecondary,
+                                color = if (isSelected) GooLineWarningAmber else TextSecondary,
                                 fontSize = 12.sp,
                                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal
                             )
@@ -275,10 +281,10 @@ fun WalletScreen(
             }
         }
 
-        //  Recent Transactions Header
+        // Recent Transactions Header
         item {
             Text(
-                text = "So'nggi operatsiyalar",
+                text = stringResource(id = R.string.recent_transactions),
                 color = Color.White,
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Bold,
@@ -286,17 +292,10 @@ fun WalletScreen(
             )
         }
 
-        //  Sample Transactions List
+        // Sample Transactions List
         val sampleTransactions = listOf(
             TransactionInfo("1", "Toshkent \u2192 Buxoro", "Bugun, 14:20", 4200000.0, TransactionType.INCOME, "Muvaffaqiyatli"),
-            TransactionInfo(
-                "2",
-                "Xizmat haqi",
-                "Kecha, 09:15",
-                -210000.0,
-                TransactionType.FEE,
-                "Komissiya"
-            ),
+            TransactionInfo("2", "Xizmat haqi", "Kecha, 09:15", -210000.0, TransactionType.FEE, "Komissiya"),
             TransactionInfo("3", "Namangan \u2192 Toshkent", "22 Okt, 18:45", 2800000.0, TransactionType.INCOME, "Muvaffaqiyatli")
         )
 
@@ -320,14 +319,14 @@ fun WalletScreen(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "Yordam kerakmi?",
+                            text = stringResource(id = R.string.support_needed_title),
                             color = Color.White,
                             fontSize = 16.sp,
                             fontWeight = FontWeight.Bold
                         )
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
-                            text = "To'lovlar bo'yicha savollaringiz bo'lsa bizga yozing.",
+                            text = stringResource(id = R.string.support_needed_subtitle),
                             color = TextSecondary,
                             fontSize = 13.sp
                         )
@@ -335,10 +334,10 @@ fun WalletScreen(
                         Button(
                             onClick = onContactOperatorClick,
                             shape = RoundedCornerShape(12.dp),
-                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF243044))
+                            colors = ButtonDefaults.buttonColors(containerColor = GooLineCardBorder)
                         ) {
                             Text(
-                                text = "Operator bilan bog'lanish",
+                                text = stringResource(id = R.string.contact_operator),
                                 color = Color.White,
                                 fontSize = 13.sp,
                                 fontWeight = FontWeight.Bold
@@ -349,7 +348,7 @@ fun WalletScreen(
                     Icon(
                         imageVector = Icons.Default.ChatBubbleOutline,
                         contentDescription = null,
-                        tint = Color(0xFF3A4B64),
+                        tint = GooLineSupportIconTint,
                         modifier = Modifier.size(54.dp)
                     )
                 }
@@ -362,53 +361,10 @@ fun WalletScreen(
             sheetState = sheetState,
             currentBalance = state.balance,
             currency = state.currency,
-            onDismiss = { showWithdrawSheet = false},
-            onConfirmWithdraw = { amount, cardNumber ->
+            onDismiss = { showWithdrawSheet = false },
+            onConfirmWithdraw = { _, _ ->
                 showWithdrawSheet = false
             }
         )
     }
 }
-
-
-@Preview(showBackground = true)
-@Composable
-fun PreviewWalletScreen(){
-    GooLineTheme {
-        WalletScreen(
-            state = WalletState()
-        )
-    }
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

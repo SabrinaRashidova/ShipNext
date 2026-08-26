@@ -83,4 +83,51 @@
     <string name="register_button_text">Ro\'yxatdan o\'tish</string>
     <string name="register_already_have_account">Akkountingiz bormi? Tizimga kirish</string>
 
+    <!-- Wallet Screen -->
+    <string name="finance_label">MOLIYA</string>
+    <string name="wallet_title">Hamyon</string>
+    <string name="tab_main">Asosiy</string>
+    <string name="tab_history">Tarix</string>
+    <string name="tab_cards">Kartalarim</string>
+    <string name="total_balance_title">UMUMIY BALANS</string>
+    <string name="withdraw_button">Yechib olish</string>
+    <string name="weekly_earnings">Haftalik daromad</string>
+    <string name="recent_transactions">So\'nggi operatsiyalar</string>
+    <string name="support_needed_title">Yordam kerakmi?</string>
+    <string name="support_needed_subtitle">To\'lovlar bo\'yicha savollaringiz bo\'lsa bizga yozing.</string>
+    <string name="contact_operator">Operator bilan bog\'lanish</string>
+
+    <!-- Withdraw Bottom Sheet Strings -->
+    <string name="withdraw_title">Pul yechib olish</string>
+    <string name="withdraw_available_balance">Mavjud balans: %1$s %2$s</string>
+    <string name="card_type_default">Uzcard / Humo</string>
+    <string name="enter_amount_label">Summani kiriting</string>
+    <string name="insufficient_funds">Mablag\' yetarli emas</string>
+    <string name="preset_max">Maksimal</string>
+    <string name="preset_thousand_format">%1$dk</string>
+    <string name="confirm_and_transfer">Tasdiqlash va o\'tkazish</string>
+
+
 </resources>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
