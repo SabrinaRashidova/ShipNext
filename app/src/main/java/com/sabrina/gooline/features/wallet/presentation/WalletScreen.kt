@@ -38,11 +38,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.sabrina.gooline.core.theme.GooLineBackground
 import com.sabrina.gooline.core.theme.GooLineBackgroundDarker
 import com.sabrina.gooline.core.theme.GooLineSecondary
+import com.sabrina.gooline.core.theme.GooLineTheme
 import com.sabrina.gooline.core.theme.TextSecondary
 import com.sabrina.gooline.features.wallet.domain.TransactionInfo
 import com.sabrina.gooline.features.wallet.domain.TransactionType
@@ -342,6 +344,17 @@ fun WalletScreen(
             }
         }
 
+    }
+}
+
+
+@Preview(showBackground = true)
+@Composable
+fun PreviewWalletScreen(){
+    GooLineTheme {
+        WalletScreen(
+            state = WalletState()
+        )
     }
 }
 
