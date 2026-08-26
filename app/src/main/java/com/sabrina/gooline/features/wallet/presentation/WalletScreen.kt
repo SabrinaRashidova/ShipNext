@@ -29,10 +29,15 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -50,7 +55,9 @@ import com.sabrina.gooline.features.wallet.domain.TransactionInfo
 import com.sabrina.gooline.features.wallet.domain.TransactionType
 import com.sabrina.gooline.features.wallet.presentation.components.TabButton
 import com.sabrina.gooline.features.wallet.presentation.components.TransactionItemRow
+import com.sabrina.gooline.features.wallet.presentation.components.WithdrawBottomSheet
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun WalletScreen(
     state: WalletState,
@@ -61,6 +68,9 @@ fun WalletScreen(
     val decimalFormatter = remember {
         DecimalFormat("#,###", DecimalFormatSymbols().apply { groupingSeparator = ',' })
     }
+
+    var showWithdrawSheet by remember { mutableStateOf(false) }
+    val sheetState = rememberModalBottomSheetState()
 
     LazyColumn(
         modifier = Modifier
@@ -98,7 +108,7 @@ fun WalletScreen(
                         .size(44.dp)
                         .clip(CircleShape)
                         .background(GooLineBackgroundDarker)
-                        .clickable{},
+                        .clickable {},
                     contentAlignment = Alignment.Center
                 ){
                     Icon(
@@ -165,12 +175,14 @@ fun WalletScreen(
                         horizontalArrangement = Arrangement.spacedBy(12.dp)
                     ){
                         Button(
-                            onClick = onWithdrawClick,
+                            onClick = {
+                                showWithdrawSheet = true
+                                onWithdrawClick },
                             modifier = Modifier
                                 .weight(1f)
                                 .height(48.dp),
                             shape = RoundedCornerShape(16.dp),
-                            colors = ButtonDefaults.buttonColors(contentColor = GooLineSecondary)
+                            colors = ButtonDefaults.buttonColors(containerColor = GooLineSecondary)
                         ) {
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.CallMade,
@@ -343,7 +355,18 @@ fun WalletScreen(
                 }
             }
         }
+    }
 
+    if (showWithdrawSheet) {
+        WithdrawBottomSheet(
+            sheetState = sheetState,
+            currentBalance = state.balance,
+            currency = state.currency,
+            onDismiss = { showWithdrawSheet = false},
+            onConfirmWithdraw = { amount, cardNumber ->
+                showWithdrawSheet = false
+            }
+        )
     }
 }
 
