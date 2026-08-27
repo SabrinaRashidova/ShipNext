@@ -16,6 +16,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
@@ -32,6 +33,7 @@ import com.sabrina.gooline.features.active_orders.presentation.ActiveOrdersScree
 import com.sabrina.gooline.features.orders.presentation.OrdersViewModel
 import com.sabrina.gooline.features.orders.presentation.OrdersScreen
 import com.sabrina.gooline.features.wallet.presentation.WalletScreen
+import com.sabrina.gooline.features.wallet.presentation.WalletScreenRoot
 import com.sabrina.gooline.features.wallet.presentation.WalletViewModel
 import com.sabrina.gooline.navigation.CargoDetailsRoute
 import com.sabrina.gooline.navigation.OrdersRoute
@@ -104,7 +106,7 @@ fun MainScreen(
             modifier = Modifier.padding(innerPadding)
         ){
             composable<OrdersRoute> {
-                val state by ordersViewModel.state.collectAsState()
+                val state by ordersViewModel.state.collectAsStateWithLifecycle()
                 OrdersScreen(
                     state = state,
                     onIntent = { intent -> ordersViewModel.handleIntent(intent)},
@@ -118,19 +120,17 @@ fun MainScreen(
             composable<ProcessRoute> {
                 ActiveOrdersScreen(
                     onCargoClick = {cargoId->
-                        rootNavController.navigate("cargo_details/$cargoId")
+                        rootNavController.navigate(CargoDetailsRoute(cargoId = cargoId))
                     }
                 )
             }
             composable<WalletRoute> {
-                val walletViewModel: WalletViewModel = hiltViewModel()
-                val walletState by walletViewModel.state.collectAsState()
+                WalletScreenRoot(
+                    onTopUpClick = {
 
-                WalletScreen(
-                    state = walletState,
-                    onWithdrawClick = {},
-                    onTopUpClick = {},
-                    onContactOperatorClick = {}
+                    },
+                    onContactOperatorClick = {
+                    }
                 )
             }
             composable<ProfileRoute>{

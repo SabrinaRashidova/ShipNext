@@ -2,6 +2,7 @@ package com.sabrina.gooline.features.wallet.presentation
 
 import android.icu.text.DecimalFormat
 import android.icu.text.DecimalFormatSymbols
+import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -18,6 +19,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -29,11 +31,14 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -42,10 +47,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sabrina.gooline.R
 import com.sabrina.gooline.core.theme.GooLineBackground
 import com.sabrina.gooline.core.theme.GooLineBackgroundDarker
@@ -56,28 +64,88 @@ import com.sabrina.gooline.core.theme.GooLineSecondary
 import com.sabrina.gooline.core.theme.GooLineSupportIconTint
 import com.sabrina.gooline.core.theme.GooLineWarningAmber
 import com.sabrina.gooline.core.theme.TextSecondary
-import com.sabrina.gooline.features.wallet.domain.TransactionInfo
-import com.sabrina.gooline.features.wallet.domain.TransactionType
 import com.sabrina.gooline.features.wallet.presentation.components.TabButton
 import com.sabrina.gooline.features.wallet.presentation.components.TransactionItemRow
 import com.sabrina.gooline.features.wallet.presentation.components.WithdrawBottomSheet
+
+
+@Composable
+fun WalletScreenRoot(
+    viewModel: WalletViewModel = hiltViewModel(),
+    onContactOperatorClick: () -> Unit = {},
+    onTopUpClick: () -> Unit = {}
+){
+    val state by viewModel.state.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+
+    LaunchedEffect(Unit) {
+        viewModel.events.collect { event ->
+            when(event){
+                is WalletEvent.WithdrawSuccess -> {
+                    Toast.makeText(context, "Mablag' muvaffaqiyatli yechib olindi", Toast.LENGTH_SHORT).show()
+                }
+                is WalletEvent.ShowError -> {
+                    Toast.makeText(context,event.message, Toast.LENGTH_LONG).show()
+                }
+            }
+        }
+    }
+
+    if (state.isLoading){
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(GooLineBackground),
+            contentAlignment = Alignment.Center
+        ){
+            CircularProgressIndicator(color = GooLineSecondary)
+        }
+    } else{
+        WalletScreen(
+            state = state,
+            onIntent = viewModel::onIntent,
+            onTopUpClick = onTopUpClick,
+            onContactOperatorClick = onContactOperatorClick
+        )
+    }
+}
+
+
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun WalletScreen(
     state: WalletState,
-    onWithdrawClick: () -> Unit = {},
+    onIntent: (WalletIntent) -> Unit,
     onTopUpClick: () -> Unit = {},
     onContactOperatorClick: () -> Unit = {}
 ) {
+
+
     val decimalFormatter = remember {
         DecimalFormat("#,###", DecimalFormatSymbols().apply { groupingSeparator = ',' })
     }
 
     var showWithdrawSheet by remember { mutableStateOf(false) }
     val sheetState = rememberModalBottomSheetState()
+    val listState = rememberLazyListState()
+
+    val shouldLoadMore = remember {
+        derivedStateOf {
+            val totalItems = listState.layoutInfo.totalItemsCount
+            val lastVisibleItem = listState.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: 0
+            totalItems > 0 && lastVisibleItem >= totalItems - 2
+        }
+    }
+
+    LaunchedEffect(shouldLoadMore.value) {
+        if (shouldLoadMore.value && !state.isLoadingMoreTransactions && !state.isEndReached){
+            onIntent(WalletIntent.LoadMoreTransactions)
+        }
+    }
 
     LazyColumn(
+        state = listState,
         modifier = Modifier
             .fillMaxSize()
             .background(GooLineBackground)
@@ -132,9 +200,9 @@ fun WalletScreen(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                TabButton(title = stringResource(id = R.string.tab_main), isSelected = true, modifier = Modifier.weight(1f))
-                TabButton(title = stringResource(id = R.string.tab_history), isSelected = false, modifier = Modifier.weight(1f))
-                TabButton(title = stringResource(id = R.string.tab_cards), isSelected = false, modifier = Modifier.weight(1f))
+                TabButton(title = stringResource(id = R.string.tab_main), isSelected = state.selectionTab == WalletTab.MAIN, modifier = Modifier.weight(1f))
+                TabButton(title = stringResource(id = R.string.tab_history), isSelected = state.selectionTab == WalletTab.HISTORY, modifier = Modifier.weight(1f))
+                TabButton(title = stringResource(id = R.string.tab_cards), isSelected = state.selectionTab == WalletTab.CARSD, modifier = Modifier.weight(1f))
             }
         }
 
@@ -182,7 +250,6 @@ fun WalletScreen(
                         Button(
                             onClick = {
                                 showWithdrawSheet = true
-                                onWithdrawClick()
                             },
                             modifier = Modifier
                                 .weight(1f)
@@ -292,15 +359,25 @@ fun WalletScreen(
             )
         }
 
-        // Sample Transactions List
-        val sampleTransactions = listOf(
-            TransactionInfo("1", "Toshkent \u2192 Buxoro", "Bugun, 14:20", 4200000.0, TransactionType.INCOME, "Muvaffaqiyatli"),
-            TransactionInfo("2", "Xizmat haqi", "Kecha, 09:15", -210000.0, TransactionType.FEE, "Komissiya"),
-            TransactionInfo("3", "Namangan \u2192 Toshkent", "22 Okt, 18:45", 2800000.0, TransactionType.INCOME, "Muvaffaqiyatli")
-        )
-
-        items(sampleTransactions) { item ->
+        items(state.transactions, key = {it.id}) { item ->
             TransactionItemRow(transaction = item, decimalFormatter = decimalFormatter)
+        }
+
+        if (state.isLoadingMoreTransactions){
+            item {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = 12.dp),
+                    contentAlignment = Alignment.Center
+                ){
+                    CircularProgressIndicator(
+                        color = GooLineSecondary,
+                        modifier = Modifier.size(24.dp),
+                        strokeWidth = 2.dp
+                    )
+                }
+            }
         }
 
         // Support Card
@@ -362,7 +439,8 @@ fun WalletScreen(
             currentBalance = state.balance,
             currency = state.currency,
             onDismiss = { showWithdrawSheet = false },
-            onConfirmWithdraw = { _, _ ->
+            onConfirmWithdraw = { amount,cardNumber ->
+                onIntent(WalletIntent.Withdraw(amount,cardNumber))
                 showWithdrawSheet = false
             }
         )

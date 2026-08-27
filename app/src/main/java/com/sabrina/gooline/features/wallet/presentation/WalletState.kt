@@ -5,9 +5,12 @@ import com.sabrina.gooline.features.wallet.domain.TransactionInfo
 data class WalletState(
     val balance: Double = 12400000.0,
     val currency: String = "UZS",
-    val weeklyGrowthPercentage: Int = 12,
+    val weeklyGrowthPercentage: Int = 0,
     val selectionTab: WalletTab = WalletTab.MAIN,
     val transactions: List<TransactionInfo> =  emptyList(),
     val isLoading: Boolean = false,
+    val isWithdrawLoading: Boolean = false,
+    val isLoadingMoreTransactions: Boolean = false,
+    val isEndReached: Boolean = false,
     val error: String? = null
 )
