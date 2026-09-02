@@ -39,6 +39,7 @@ import com.sabrina.gooline.navigation.CargoDetailsRoute
 import com.sabrina.gooline.navigation.OrdersRoute
 import com.sabrina.gooline.navigation.ProcessRoute
 import com.sabrina.gooline.navigation.ProfileRoute
+import com.sabrina.gooline.navigation.TopUpRoute
 import com.sabrina.gooline.navigation.WalletRoute
 
 @Composable
@@ -127,7 +128,7 @@ fun MainScreen(
             composable<WalletRoute> {
                 WalletScreenRoot(
                     onTopUpClick = {
-
+                        rootNavController.navigate(TopUpRoute)
                     },
                     onContactOperatorClick = {
                     }

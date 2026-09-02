@@ -25,9 +25,11 @@ import com.sabrina.gooline.features.auth.navigation.authNavGraph
 import com.sabrina.gooline.features.cargo_detail.presentation.CargoDetailsScreen
 import com.sabrina.gooline.features.cargo_detail.presentation.CargoDetailsViewModel
 import com.sabrina.gooline.features.main.presentation.MainScreen
+import com.sabrina.gooline.features.wallet.presentation.TopUpScreen
 import com.sabrina.gooline.navigation.AuthGraph
 import com.sabrina.gooline.navigation.CargoDetailsRoute
 import com.sabrina.gooline.navigation.MainGraph
+import com.sabrina.gooline.navigation.TopUpRoute
 import dagger.hilt.android.AndroidEntryPoint
 import io.github.jan.supabase.SupabaseClient
 import io.github.jan.supabase.auth.auth
@@ -100,6 +102,13 @@ class MainActivity : ComponentActivity() {
                                 CargoDetailsScreen(
                                     cargoId = route.cargoId,
                                     viewModel = detailsViewModel,
+                                    onBackClick = {
+                                        rootNavController.popBackStack()
+                                    }
+                                )
+                            }
+                            composable<TopUpRoute> {
+                                TopUpScreen(
                                     onBackClick = {
                                         rootNavController.popBackStack()
                                     }

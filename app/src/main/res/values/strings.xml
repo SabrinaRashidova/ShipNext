@@ -107,6 +107,12 @@
     <string name="preset_thousand_format">%1$dk</string>
     <string name="confirm_and_transfer">Tasdiqlash va o\'tkazish</string>
 
+    <!-- Top-Up Screen Strings -->
+    <string name="top_up_title">Balansni to‘ldirish</string>
+    <string name="select_payment_method">To‘lov tizimini tanlang</string>
+    <string name="enter_amount">Summani kiriting</string>
+    <string name="pay_button">To‘lash</string>
+
 
 </resources>
 

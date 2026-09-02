@@ -29,3 +29,18 @@ object ProfileRoute
 
 @Serializable
 data class CargoDetailsRoute(val cargoId: String)
+
+@Serializable
+object TopUpRoute
+
+
+
+
+
+
+
+
+
+
+
+
