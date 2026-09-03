@@ -1,5 +1,7 @@
 package com.sabrina.gooline
 
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -25,7 +27,8 @@ import com.sabrina.gooline.features.auth.navigation.authNavGraph
 import com.sabrina.gooline.features.cargo_detail.presentation.CargoDetailsScreen
 import com.sabrina.gooline.features.cargo_detail.presentation.CargoDetailsViewModel
 import com.sabrina.gooline.features.main.presentation.MainScreen
-import com.sabrina.gooline.features.wallet.presentation.TopUpScreen
+import com.sabrina.gooline.features.wallet.presentation.topup.TopUpScreen
+import com.sabrina.gooline.features.wallet.presentation.topup.TopUpScreenRoot
 import com.sabrina.gooline.navigation.AuthGraph
 import com.sabrina.gooline.navigation.CargoDetailsRoute
 import com.sabrina.gooline.navigation.MainGraph
@@ -108,9 +111,11 @@ class MainActivity : ComponentActivity() {
                                 )
                             }
                             composable<TopUpRoute> {
-                                TopUpScreen(
-                                    onBackClick = {
-                                        rootNavController.popBackStack()
+                                TopUpScreenRoot(
+                                    onBackClick = {rootNavController.popBackStack()},
+                                    onNavigateToWebCheckout = { url ->
+                                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+                                        this@MainActivity.startActivity(intent)
                                     }
                                 )
                             }

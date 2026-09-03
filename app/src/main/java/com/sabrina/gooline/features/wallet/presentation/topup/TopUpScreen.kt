@@ -1,4 +1,4 @@
-package com.sabrina.gooline.features.wallet.presentation
+package com.sabrina.gooline.features.wallet.presentation.topup
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -24,6 +24,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -61,18 +62,14 @@ import java.text.DecimalFormatSymbols
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TopUpScreen(
+    state: TopUpState,
+    onIntent: (TopUpIntent) -> Unit = {},
     onBackClick: () -> Unit = {}
 ) {
-    var selectedProvider by remember { mutableStateOf(PaymentProvider.CLICK) }
-    var amountText by remember { mutableStateOf("") }
-
     val presetAmounts = remember { listOf(50000L, 100000L, 200000L, 500000L) }
     val decimalFormatter = remember {
         DecimalFormat("#,###", DecimalFormatSymbols().apply { groupingSeparator = ' ' })
     }
-
-    val parsedAmount = amountText.toLongOrNull() ?: 0L
-    val isValidAmount = parsedAmount >= 5000L
 
     Scaffold(
         topBar = {
@@ -119,12 +116,12 @@ fun TopUpScreen(
 
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     PaymentProvider.entries.forEach { provider ->
-                        val isSelected = provider == selectedProvider
+                        val isSelected = provider == state.selectedProvider
                         Card(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .clip(RoundedCornerShape(16.dp))
-                                .clickable{ selectedProvider = provider }
+                                .clickable{ onIntent(TopUpIntent.SelectProvider(provider))}
                                 .border(
                                     width = if (isSelected) 1.5.dp else 1.dp,
                                     color = if (isSelected) GooLineSecondary else GooLineCardBorder,
@@ -191,12 +188,9 @@ fun TopUpScreen(
                 )
 
                 OutlinedTextField(
-                    value = amountText,
+                    value = state.amountText,
                     onValueChange = { input ->
-                        val digitsOnly = input.filter { it.isDigit() }
-                        if (digitsOnly.length <= 9){
-                            amountText = digitsOnly
-                        }
+                        onIntent(TopUpIntent.OnAmountChanged(input))
                     },
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(16.dp),
@@ -232,7 +226,7 @@ fun TopUpScreen(
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     presetAmounts.forEach { amount ->
-                        val isPresetSelected = parsedAmount == amount
+                        val isPresetSelected = state.parsedAmount == amount
                         Box(
                             modifier = Modifier
                                 .weight(1f)
@@ -245,7 +239,7 @@ fun TopUpScreen(
                                     color = if (isPresetSelected) GooLineSecondary else GooLineCardBorder,
                                     shape = RoundedCornerShape(12.dp)
                                 )
-                                .clickable{ amountText = amount.toString()}
+                                .clickable{ onIntent(TopUpIntent.SelectPresetAmount(amount))}
                                 .padding(vertical = 10.dp),
                             contentAlignment = Alignment.Center
                         ){
@@ -263,9 +257,9 @@ fun TopUpScreen(
             // continue button at the bottom
             Button(
                 onClick = {
-
+                    onIntent(TopUpIntent.InitiatePayment)
                 },
-                enabled = isValidAmount,
+                enabled = state.isValidAmount && !state.isLoading,
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(54.dp),
@@ -275,16 +269,24 @@ fun TopUpScreen(
                     disabledContainerColor = GooLineCardBorder
                 )
             ) {
-                Text(
-                    text = if (parsedAmount > 0){
-                        "${stringResource(id = R.string.pay_button)} ${decimalFormatter.format(parsedAmount)} UZS"
-                    } else {
-                        stringResource(id = R.string.pay_button)
-                    },
-                    color = if (isValidAmount) GooLineButtonTextDark else TextSecondary,
-                    fontSize = 15.sp,
-                    fontWeight = FontWeight.Bold
-                )
+                if (state.isLoading) {
+                    CircularProgressIndicator(
+                        color = GooLineButtonTextDark,
+                        modifier = Modifier.size(24.dp),
+                        strokeWidth = 2.dp
+                    )
+                } else{
+                    Text(
+                        text = if (state.parsedAmount > 0) {
+                            "${stringResource(id = R.string.pay_button)} ${decimalFormatter.format(state.parsedAmount)} UZS"
+                        } else {
+                            stringResource(id = R.string.pay_button)
+                        },
+                        color = if (state.isValidAmount) GooLineButtonTextDark else TextSecondary,
+                        fontSize = 15.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
             }
         }
     }
