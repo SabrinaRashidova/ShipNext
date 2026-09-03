@@ -76,4 +76,8 @@ class FakeOrdersRepository: OrdersRepository {
     override fun observeActiveCargosStream(): Flow<List<CargoInfo>> {
         return activeCargosStateFlow.asStateFlow()
     }
+
+    override fun observeAvailableCargoStream(): Flow<List<CargoInfo>> {
+        return activeCargosStateFlow.asStateFlow()
+    }
 }

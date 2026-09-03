@@ -106,8 +106,11 @@ dependencies {
     implementation("io.github.jan-tennert.supabase:realtime-kt:3.0.1")
     implementation("io.ktor:ktor-client-okhttp:3.2.3")
 
+
+    // test
     testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.8.0")
     testImplementation("io.mockk:mockk:1.13.10")
+    testImplementation("app.cash.turbine:turbine:1.2.0")
     testImplementation(kotlin("test"))
 
     testImplementation("com.squareup.okhttp3:mockwebserver:4.12.0")
