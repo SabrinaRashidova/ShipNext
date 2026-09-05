@@ -4,6 +4,8 @@ import com.sabrina.gooline.features.auth.data.AuthRepositoryImpl
 import com.sabrina.gooline.features.auth.domain.AuthRepository
 import com.sabrina.gooline.features.orders.data.SupabaseOrdersRepositoryImpl
 import com.sabrina.gooline.features.orders.domain.OrdersRepository
+import com.sabrina.gooline.features.wallet.data.repository.WalletRepositoryImpl
+import com.sabrina.gooline.features.wallet.domain.repository.WalletRepository
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -25,4 +27,13 @@ abstract class RepositoryModule {
     abstract fun bindAuthRepository(
         authRepositoryImpl: AuthRepositoryImpl
     ): AuthRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindWalletRepository(
+        walletRepositoryImpl: WalletRepositoryImpl
+    ): WalletRepository
 }
+
+
+
