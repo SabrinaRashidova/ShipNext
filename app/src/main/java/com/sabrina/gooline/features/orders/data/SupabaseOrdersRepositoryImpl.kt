@@ -16,6 +16,9 @@ import io.github.jan.supabase.realtime.realtime
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.channelFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
@@ -31,7 +34,7 @@ class SupabaseOrdersRepositoryImpl @Inject constructor(
                 .from("cargos")
                 .select(columns = Columns.raw("*, profiles(*)")) {
                     filter {
-                        eq("status", "available")
+                        ilike("status", "available")
                     }
                 }
                 .decodeList<CargoDto>()
@@ -58,6 +61,9 @@ class SupabaseOrdersRepositoryImpl @Inject constructor(
         }
     }
 
+    private val _cargoAcceptedEvent = MutableSharedFlow<String>(extraBufferCapacity = 1)
+    override val cargoAcceptedEvent: SharedFlow<String> = _cargoAcceptedEvent.asSharedFlow() // <-- Add override
+
     override suspend fun acceptCargo(id: String): Boolean {
         return try {
             val currentUserId = supabaseClient.auth.currentSessionOrNull()?.user?.id
@@ -72,6 +78,7 @@ class SupabaseOrdersRepositoryImpl @Inject constructor(
                     eq("id",id)
                 }
             }
+            _cargoAcceptedEvent.tryEmit(id)
             true
         } catch (e: Exception) {
           Log.e("SupabaseDebug", "Yukni biriktirishda xatolik", e)

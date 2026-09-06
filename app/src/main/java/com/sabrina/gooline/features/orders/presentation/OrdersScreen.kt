@@ -47,6 +47,10 @@ fun OrdersScreen(
         }
     }
 
+    LaunchedEffect(Unit) {
+        onIntent(OrdersIntent.RefreshCargos)
+    }
+
     Column(
         modifier = Modifier
             .fillMaxSize()

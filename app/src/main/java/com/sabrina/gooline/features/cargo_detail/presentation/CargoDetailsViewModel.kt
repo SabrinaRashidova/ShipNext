@@ -63,3 +63,16 @@ class CargoDetailsViewModel @Inject constructor(
         }
     }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -25,6 +25,16 @@ class OrdersViewModel @Inject constructor(
 
     init {
         handleIntent(OrdersIntent.LoadCargos)
+
+        viewModelScope.launch {
+            repository.cargoAcceptedEvent.collect { acceptedId ->
+                _state.update { currentState ->
+                    currentState.copy(
+                        cargos = currentState.cargos.filterNot { it.id == acceptedId }
+                    )
+                }
+            }
+        }
     }
 
     fun handleIntent(intent: OrdersIntent) {

@@ -9,6 +9,7 @@ import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -17,6 +18,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
@@ -30,6 +32,7 @@ import com.sabrina.gooline.core.theme.GooLineSecondary
 import com.sabrina.gooline.core.theme.TextPrimary
 import com.sabrina.gooline.core.theme.TextSecondary
 import com.sabrina.gooline.features.active_orders.presentation.ActiveOrdersScreen
+import com.sabrina.gooline.features.orders.presentation.OrdersIntent
 import com.sabrina.gooline.features.orders.presentation.OrdersViewModel
 import com.sabrina.gooline.features.orders.presentation.OrdersScreen
 import com.sabrina.gooline.features.wallet.presentation.WalletScreen
@@ -106,8 +109,11 @@ fun MainScreen(
             startDestination = BottomNavItem.Orders.route,
             modifier = Modifier.padding(innerPadding)
         ){
-            composable<OrdersRoute> {
+            composable<OrdersRoute> {backStackEntry ->
                 val state by ordersViewModel.state.collectAsStateWithLifecycle()
+                LaunchedEffect(Unit) {
+                    ordersViewModel.handleIntent(OrdersIntent.RefreshCargos)
+                }
                 OrdersScreen(
                     state = state,
                     onIntent = { intent -> ordersViewModel.handleIntent(intent)},

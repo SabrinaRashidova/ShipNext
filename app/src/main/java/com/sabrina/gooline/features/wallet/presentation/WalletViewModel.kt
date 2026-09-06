@@ -1,5 +1,6 @@
 package com.sabrina.gooline.features.wallet.presentation
 
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.sabrina.gooline.features.wallet.data.mapper.toDomain
@@ -7,6 +8,8 @@ import com.sabrina.gooline.features.wallet.domain.TransactionInfo
 import com.sabrina.gooline.features.wallet.domain.TransactionType
 import com.sabrina.gooline.features.wallet.domain.repository.WalletRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
+import io.github.jan.supabase.SupabaseClient
+import io.github.jan.supabase.auth.auth
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -19,7 +22,8 @@ import javax.inject.Inject
 
 @HiltViewModel
 class WalletViewModel @Inject constructor(
-    private val repository: WalletRepository
+    private val repository: WalletRepository,
+    private val supabaseClient: SupabaseClient
 ): ViewModel() {
 
     private val _state = MutableStateFlow(WalletState())
@@ -53,13 +57,19 @@ class WalletViewModel @Inject constructor(
     private fun loadWalletData() {
         viewModelScope.launch {
             _state.update { it.copy(isLoading = true, error = null) }
+
+            val currentUserId = supabaseClient.auth.currentUserOrNull()?.id
+            Log.d("GooLineAuth", "Current Active User ID: $currentUserId")
+
             currentPage = 1
             val walletResult = repository.fetchWallet()
             val transactionResult = repository.fetchTransactions(page = currentPage, pageSize = pageSize)
 
-            if (walletResult.isSuccess && transactionResult.isSuccess){
+            if (walletResult.isSuccess && transactionResult.isSuccess) {
                 val wallet = walletResult.getOrThrow()
                 val initialTransactions = transactionResult.getOrThrow().map { it.toDomain() }
+
+                Log.d("GooLineAuth", "Fetched balance: ${wallet.balance}, Transactions count: ${initialTransactions.size}")
 
                 _state.update {
                     it.copy(
@@ -72,10 +82,16 @@ class WalletViewModel @Inject constructor(
                     )
                 }
             } else {
-                val errorMessage = walletResult.exceptionOrNull()?.localizedMessage
-                    ?: transactionResult.exceptionOrNull()?.localizedMessage
-                    ?: "Ma'lumotlarni yuklashda xatolik yuz berdi"
-                _state.update { it.copy(isLoading = false, error =  errorMessage) }
+                val walletErr = walletResult.exceptionOrNull()?.message
+                val txErr = transactionResult.exceptionOrNull()?.message
+                Log.e("GooLineAuth", "Wallet Error: $walletErr | Tx Error: $txErr")
+
+                _state.update {
+                    it.copy(
+                        isLoading = false,
+                        error = walletErr ?: txErr ?: "Ma'lumotlarni yuklashda xatolik yuz berdi"
+                    )
+                }
             }
         }
     }
