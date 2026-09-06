@@ -11,6 +11,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material3.*
+import androidx.compose.material3.pulltorefresh.PullToRefreshBox
+import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -51,117 +53,128 @@ fun OrdersScreen(
         onIntent(OrdersIntent.RefreshCargos)
     }
 
-    Column(
+    val pullToRefreshState = rememberPullToRefreshState()
+
+    PullToRefreshBox(
+        isRefreshing = state.isLoading,
+        onRefresh = { onIntent(OrdersIntent.RefreshCargos)},
+        state = pullToRefreshState,
         modifier = Modifier
             .fillMaxSize()
             .background(GooLineBackground)
-            .padding(top = 24.dp)
     ) {
-        Row(
+        Column(
             modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 20.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
+                .fillMaxSize()
+                .background(GooLineBackground)
+                .padding(top = 24.dp)
         ) {
-            Column {
-                Text(
-                    text = stringResource(R.string.orders_heading_tag),
-                    color = Color(0xFFF59E0B),
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.Bold
-                )
-                Spacer(modifier = Modifier.height(4.dp))
-                Text(
-                    text = stringResource(R.string.orders_heading_title),
-                    color = Color.White,
-                    fontSize = 26.sp,
-                    fontWeight = FontWeight.ExtraBold
-                )
-            }
-
-            Box(
+            Row(
                 modifier = Modifier
-                    .size(44.dp)
-                    .clip(CircleShape)
-                    .background(GooLineBackgroundDarker)
-                    .clickable {  },
-                contentAlignment = Alignment.Center
+                    .fillMaxWidth()
+                    .padding(horizontal = 20.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                Icon(
-                    imageVector = Icons.Default.Tune,
-                    contentDescription = stringResource(R.string.orders_filter_desc),
-                    tint = Color.White,
-                    modifier = Modifier.size(20.dp)
-                )
-            }
-        }
+                Column {
+                    Text(
+                        text = stringResource(R.string.orders_heading_tag),
+                        color = Color(0xFFF59E0B),
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Text(
+                        text = stringResource(R.string.orders_heading_title),
+                        color = Color.White,
+                        fontSize = 26.sp,
+                        fontWeight = FontWeight.ExtraBold
+                    )
+                }
 
-        Spacer(modifier = Modifier.height(20.dp))
-
-        LazyRow(
-            contentPadding = PaddingValues(horizontal = 20.dp),
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            items(categories) { category ->
-                val isSelected = category == selectedCategory
                 Box(
                     modifier = Modifier
-                        .clip(RoundedCornerShape(14.dp))
-                        .background(if (isSelected) GooLineSecondary else GooLineBackgroundDarker)
-                        .clickable { selectedCategory = category }
-                        .padding(horizontal = 20.dp, vertical = 12.dp)
+                        .size(44.dp)
+                        .clip(CircleShape)
+                        .background(GooLineBackgroundDarker)
+                        .clickable {  },
+                    contentAlignment = Alignment.Center
                 ) {
-                    Text(
-                        text = category,
-                        color = if (isSelected) Color(0xFF0B121F) else Color.White,
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 14.sp
+                    Icon(
+                        imageVector = Icons.Default.Tune,
+                        contentDescription = stringResource(R.string.orders_filter_desc),
+                        tint = Color.White,
+                        modifier = Modifier.size(20.dp)
                     )
                 }
             }
-        }
 
-        Spacer(modifier = Modifier.height(20.dp))
+            Spacer(modifier = Modifier.height(20.dp))
 
-        Box(
-            modifier = Modifier.fillMaxSize(),
-            contentAlignment = Alignment.Center
-        ) {
-            when {
-                state.isLoading -> {
-                    CircularProgressIndicator(
-                        color = GooLineSecondary,
-                        modifier = Modifier.testTag("loading_indicator")
-                        )
-                }
-                state.error != null -> {
-                    Text(
-                        text = state.error,
-                        color = MaterialTheme.colorScheme.error,
-                        fontSize = 14.sp,
-                        modifier = Modifier.testTag("error_text")
-                    )
-                }
-                filteredCargos.isEmpty() -> {
-                    Text(
-                        text = stringResource(R.string.orders_empty_list),
-                        color = TextSecondary,
-                        fontSize = 14.sp
-                    )
-                }
-                else -> {
-                    LazyColumn(
-                        modifier = Modifier.fillMaxSize(),
-                        contentPadding = PaddingValues(horizontal = 20.dp, vertical = 10.dp),
-                        verticalArrangement = Arrangement.spacedBy(16.dp)
+            LazyRow(
+                contentPadding = PaddingValues(horizontal = 20.dp),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                items(categories) { category ->
+                    val isSelected = category == selectedCategory
+                    Box(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(14.dp))
+                            .background(if (isSelected) GooLineSecondary else GooLineBackgroundDarker)
+                            .clickable { selectedCategory = category }
+                            .padding(horizontal = 20.dp, vertical = 12.dp)
                     ) {
-                        items(filteredCargos) { cargo ->
-                            CargoCard(
-                                cargo = cargo,
-                                onDetailClick = { onCargoClick(cargo) }
-                            )
+                        Text(
+                            text = category,
+                            color = if (isSelected) Color(0xFF0B121F) else Color.White,
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 14.sp
+                        )
+                    }
+                }
+            }
+
+            Spacer(modifier = Modifier.height(20.dp))
+
+            Box(
+                modifier = Modifier.fillMaxSize(),
+                contentAlignment = Alignment.Center
+            ) {
+                when {
+                    state.isLoading -> {
+                        CircularProgressIndicator(
+                            color = GooLineSecondary,
+                            modifier = Modifier.testTag("loading_indicator")
+                        )
+                    }
+                    state.error != null -> {
+                        Text(
+                            text = state.error,
+                            color = MaterialTheme.colorScheme.error,
+                            fontSize = 14.sp,
+                            modifier = Modifier.testTag("error_text")
+                        )
+                    }
+                    filteredCargos.isEmpty() -> {
+                        Text(
+                            text = stringResource(R.string.orders_empty_list),
+                            color = TextSecondary,
+                            fontSize = 14.sp
+                        )
+                    }
+                    else -> {
+                        LazyColumn(
+                            modifier = Modifier.fillMaxSize(),
+                            contentPadding = PaddingValues(horizontal = 20.dp, vertical = 10.dp),
+                            verticalArrangement = Arrangement.spacedBy(16.dp)
+                        ) {
+                            items(filteredCargos) { cargo ->
+                                CargoCard(
+                                    cargo = cargo,
+                                    onDetailClick = { onCargoClick(cargo) }
+                                )
+                            }
                         }
                     }
                 }
