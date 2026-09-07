@@ -204,6 +204,22 @@ class SupabaseOrdersRepositoryImpl @Inject constructor(
             job.cancel()
         }
     }
+
+    override suspend fun updateCargoStatus(
+        cargoId: String,
+        newStatus: String,
+    ): Result<Unit> {
+        return runCatching {
+            supabaseClient.from("cargos")
+                .update({
+                    set("status",newStatus)
+                }){
+                    filter {
+                        eq("id",cargoId)
+                    }
+                }
+        }
+    }
 }
 
 

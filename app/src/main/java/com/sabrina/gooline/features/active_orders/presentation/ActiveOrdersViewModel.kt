@@ -31,6 +31,27 @@ class ActiveOrdersViewModel @Inject constructor(
                     )
                 }
             }
+
+            is ActiveOrdersIntent.AdvanceOrderStatus -> advanceOrderStatus(intent.cargoId,intent.nextStatus)
+        }
+    }
+
+    private fun advanceOrderStatus(cargoId: String, nextStatus: String){
+        viewModelScope.launch {
+            _state.update { it.copy(isUpdatingStatus = true) }
+
+            repository.updateCargoStatus(cargoId = cargoId, newStatus = nextStatus)
+                .onSuccess {
+                    _state.update { it.copy(isUpdatingStatus = false) }
+                }
+                .onFailure {error->
+                    _state.update {
+                        it.copy(
+                            isUpdatingStatus = false,
+                            issueReportError = error.localizedMessage ?: "Statusni o'zgartirishda xatolik"
+                        )
+                    }
+                }
         }
     }
 

@@ -10,5 +10,6 @@ data class ActiveOrdersState(
 
     val isReportingIssue: Boolean = false,
     val isIssueReportedSuccess: Boolean = false,
-    val issueReportError: String? = null
+    val issueReportError: String? = null,
+    val isUpdatingStatus: Boolean = false
 )

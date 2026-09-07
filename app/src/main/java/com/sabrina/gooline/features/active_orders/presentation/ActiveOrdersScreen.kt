@@ -73,7 +73,6 @@ import com.sabrina.gooline.core.theme.TextSecondary
 import com.sabrina.gooline.domain.model.StepState
 import com.sabrina.gooline.features.active_orders.presentation.components.ReportProblemBottomSheet
 import com.sabrina.gooline.features.active_orders.presentation.components.TimelineItem
-import java.util.Locale
 
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -334,7 +333,7 @@ fun ActiveOrdersScreen(
                                                 Column {
                                                     Text("NARX", color = TextSecondary, fontSize = 10.sp)
                                                     Text(
-                                                        formatShortPrice(activeCargo.price),
+                                                        "${activeCargo.price}",
                                                         color = TextPrimary,
                                                         fontSize = 13.sp,
                                                         fontWeight = FontWeight.Bold
@@ -409,21 +408,19 @@ fun ActiveOrdersScreen(
                                         )
                                         Spacer(modifier = Modifier.height(16.dp))
 
-                                        val timeLineState = mapStatusToTimelineSteps(activeCargo.status)
-
                                         TimelineItem(
                                             title = "Yuklash yakunlandi",
                                             description = activeCargo.fromCity,
                                             timeText = activeCargo.fromDate,
-                                            stepState = timeLineState.step1State,
+                                            stepState = StepState.COMPLETED,
                                             icon = Icons.Outlined.LocalShipping
                                         )
 
                                         TimelineItem(
                                             title = "Yo'lda (Harakatda)",
-                                            description = if (timeLineState.step2State == StepState.ACTIVE) "${activeCargo.toCity} tomonga yo'l olingan" else "Jizzax viloyatidan o'tmoqda",
+                                            description = "${activeCargo.toCity} tomonga yo'l olingan",
                                             timeText = "45% bosib o'tildi",
-                                            stepState = timeLineState.step2State,
+                                            stepState = StepState.ACTIVE,
                                             icon = Icons.Outlined.LocalShipping
                                         )
 
@@ -431,7 +428,7 @@ fun ActiveOrdersScreen(
                                             title = "Tushirish manzili",
                                             description = activeCargo.toCity,
                                             timeText = "Kutilmoqda",
-                                            stepState = timeLineState.step3State,
+                                            stepState = StepState.PENDING,
                                             icon = Icons.Outlined.LocationOn,
                                             isLast = true
                                         )
@@ -476,6 +473,48 @@ fun ActiveOrdersScreen(
                                         }
                                     }
                                 }
+
+                                val (buttonLabel, nextStatus) = when (activeCargo.status.uppercase()) {
+                                    "ACCEPTED" -> "Yuklashni boshlash (Loading)" to "LOADING"
+                                    "LOADING" -> "Yo'lga chiqish (In Transit)" to "IN_TRANSIT"
+                                    "IN_TRANSIT" -> "Yetkazib berildi (Completed)" to "COMPLETED"
+                                    else -> null to null
+                                }
+
+                                if (buttonLabel != null && nextStatus != null) {
+                                    Spacer(modifier = Modifier.height(12.dp))
+                                    Button(
+                                        onClick = {
+                                            viewModel.handleIntent(
+                                                ActiveOrdersIntent.AdvanceOrderStatus(
+                                                    cargoId = activeCargo.id,
+                                                    nextStatus = nextStatus
+                                                )
+                                            )
+                                        },
+                                        enabled = !state.isUpdatingStatus,
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .height(54.dp),
+                                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF10B981)),
+                                        shape = RoundedCornerShape(14.dp)
+                                    ) {
+                                        if (state.isUpdatingStatus) {
+                                            CircularProgressIndicator(
+                                                color = Color.White,
+                                                modifier = Modifier.size(24.dp),
+                                                strokeWidth = 2.dp
+                                            )
+                                        } else {
+                                            Text(
+                                                text = buttonLabel,
+                                                color = Color.White,
+                                                fontSize = 15.sp,
+                                                fontWeight = FontWeight.Bold
+                                            )
+                                        }
+                                    }
+                                }
                             }
                         }
                     }
@@ -500,6 +539,7 @@ fun ActiveOrdersScreen(
                             )
                         }
                     }
+
                 }
             }
         }

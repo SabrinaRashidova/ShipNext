@@ -15,6 +15,8 @@ interface OrdersRepository {
 
     fun observeActiveCargosStream(): Flow<List<CargoInfo>>
     fun observeAvailableCargoStream(): Flow<List<CargoInfo>>
+
+    suspend fun updateCargoStatus(cargoId: String, newStatus: String): Result<Unit>
 }
 
 
