@@ -35,6 +35,7 @@ import com.sabrina.gooline.features.active_orders.presentation.ActiveOrdersScree
 import com.sabrina.gooline.features.orders.presentation.OrdersIntent
 import com.sabrina.gooline.features.orders.presentation.OrdersViewModel
 import com.sabrina.gooline.features.orders.presentation.OrdersScreen
+import com.sabrina.gooline.features.profile.presentation.ProfileScreen
 import com.sabrina.gooline.features.wallet.presentation.WalletScreen
 import com.sabrina.gooline.features.wallet.presentation.WalletScreenRoot
 import com.sabrina.gooline.features.wallet.presentation.WalletViewModel
@@ -141,7 +142,20 @@ fun MainScreen(
                 )
             }
             composable<ProfileRoute>{
-                PlaceholderScreen(title = stringResource(R.string.placeholder_profile))
+                ProfileScreen(
+                    onNavigateToMyCargo = {
+
+                    },
+                    onNavigateToHistory = {
+                        rootNavController.navigate(WalletRoute)
+                    },
+                    onSettingsClick = {
+
+                    },
+                    onLogoutClick = {
+
+                    }
+                )
             }
         }
     }
