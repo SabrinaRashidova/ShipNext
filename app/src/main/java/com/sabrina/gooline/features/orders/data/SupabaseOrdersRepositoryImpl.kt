@@ -1,6 +1,8 @@
 package com.sabrina.gooline.features.orders.data
 
+import android.os.Build
 import android.util.Log
+import androidx.annotation.RequiresApi
 import com.sabrina.gooline.domain.model.CargoInfo
 import com.sabrina.gooline.features.active_orders.data.CargoIssueDto
 import com.sabrina.gooline.features.orders.domain.OrdersRepository
@@ -222,6 +224,7 @@ class SupabaseOrdersRepositoryImpl @Inject constructor(
         }
     }
 
+    @RequiresApi(Build.VERSION_CODES.O)
     override suspend fun createCargo(
         fromCity: String,
         toCity: String,
