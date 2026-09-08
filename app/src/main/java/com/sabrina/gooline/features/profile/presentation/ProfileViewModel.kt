@@ -1,9 +1,14 @@
 package com.sabrina.gooline.features.profile.presentation
 
+import android.icu.text.DecimalFormat
+import android.icu.text.DecimalFormatSymbols
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.sabrina.gooline.features.orders.domain.OrdersRepository
+import com.sabrina.gooline.features.wallet.domain.repository.WalletRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
+import io.github.jan.supabase.SupabaseClient
+import io.github.jan.supabase.auth.auth
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -13,11 +18,16 @@ import javax.inject.Inject
 
 @HiltViewModel
 class ProfileViewModel @Inject constructor(
-    private val ordersRepository: OrdersRepository
+    private val ordersRepository: OrdersRepository,
+    private val walletRepository: WalletRepository,
+    private val supabaseClient: SupabaseClient
 ) : ViewModel(){
 
     private val _state = MutableStateFlow(ProfileState())
     val state: StateFlow<ProfileState> = _state.asStateFlow()
+
+    private val decimalFormatter =
+        DecimalFormat("#,###", DecimalFormatSymbols().apply { groupingSeparator = ',' })
 
     fun handleIntent(intent: ProfileIntent){
         when (intent){
@@ -34,14 +44,32 @@ class ProfileViewModel @Inject constructor(
             _state.update { it.copy(isLoading = true) }
 
             try {
+                val currentUser = supabaseClient.auth.currentUserOrNull()
+                val userMetadata = currentUser?.userMetadata
+
+                val fullName= userMetadata?.get("full_name")?.toString()
+                    ?.replace("\"","")
+                    ?: userMetadata?.get("name")?.toString()?.replace("\"", "")
+                    ?: currentUser?.email?.substringBefore("@")
+                    ?: "Foydalanuvchi"
+
+                val userRole = userMetadata?.get("role")?.toString()?.replace("\"", "") ?: "Yuk beruvchi"
+
                 val activeCargos = ordersRepository.getActiveCargos()
+                val walletResult = walletRepository.fetchWallet()
+
+                val formattedBalance = if (walletResult.isSuccess){
+                    decimalFormatter.format(walletResult.getOrThrow().balance)
+                } else{
+                    "0"
+                }
                 _state.update {
                     it.copy(
                         isLoading = false,
-                        userName = "Azamat Karimov",
+                        userName = fullName,
                         userRating = 4.9,
-                        userRole = "Yuk beruvchi",
-                        balance = "12,450,000",
+                        userRole = userRole,
+                        balance = formattedBalance,
                         activeCargoCount = activeCargos.size
                     )
                 }
