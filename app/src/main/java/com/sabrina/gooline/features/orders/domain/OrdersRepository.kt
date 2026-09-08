@@ -1,6 +1,7 @@
 package com.sabrina.gooline.features.orders.domain
 
 import com.sabrina.gooline.domain.model.CargoInfo
+import com.sabrina.gooline.features.profile.presentation.ProfileIntent
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharedFlow
 
@@ -17,6 +18,14 @@ interface OrdersRepository {
     fun observeAvailableCargoStream(): Flow<List<CargoInfo>>
 
     suspend fun updateCargoStatus(cargoId: String, newStatus: String): Result<Unit>
+    suspend fun createCargo(
+        fromCity: String,
+        toCity: String,
+        weight: Double,
+        volume: Double,
+        transportType: String,
+        price: Double
+    )
 }
 
 

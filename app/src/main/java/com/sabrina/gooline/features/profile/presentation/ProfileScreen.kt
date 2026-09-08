@@ -1,11 +1,13 @@
 package com.sabrina.gooline.features.profile.presentation
 
+import android.widget.Toast
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -17,6 +19,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ExitToApp
@@ -30,12 +33,15 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -46,10 +52,13 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.hilt.navigation.compose.hiltViewModel
 import com.sabrina.gooline.R
 import com.sabrina.gooline.core.theme.GooLineSecondary
 import com.sabrina.gooline.core.theme.TextPrimary
@@ -57,11 +66,16 @@ import com.sabrina.gooline.core.theme.TextSecondary
 
 @Composable
 fun ProfileScreen(
+    viewModel: ProfileViewModel = hiltViewModel(),
     onNavigateToMyCargo: () -> Unit = {},
     onNavigateToHistory: () -> Unit = {},
     onSettingsClick: () -> Unit = {},
     onLogoutClick: () -> Unit = {}
 ){
+
+    val state by viewModel.state.collectAsState()
+    val context = LocalContext.current
+
     var fromLocation by remember { mutableStateOf("") }
     var toLocation by remember { mutableStateOf("") }
     var weight by remember { mutableStateOf("20") }
@@ -70,6 +84,27 @@ fun ProfileScreen(
     var price by remember { mutableStateOf("") }
 
     val transportTypes = listOf("Tent", "Refrigerator", "Bort", "Izoterm")
+
+    LaunchedEffect(Unit) {
+        viewModel.handleIntent(ProfileIntent.LoadProfileData)
+    }
+
+    LaunchedEffect(state.isCargoPublishedSuccess) {
+        if (state.isCargoPublishedSuccess){
+            Toast.makeText(context,"Yuk muvaffaqiyatli e'lon qilindi!", Toast.LENGTH_LONG).show()
+            fromLocation = ""
+            toLocation = ""
+            price = ""
+            viewModel.handleIntent(ProfileIntent.ResetPublishState)
+        }
+    }
+
+    LaunchedEffect(state.error) {
+        state.error?.let { err->
+            Toast.makeText(context, err, Toast.LENGTH_LONG).show()
+            viewModel.handleIntent(ProfileIntent.ResetPublishState)
+        }
+    }
 
     Column(
         modifier = Modifier
@@ -100,15 +135,15 @@ fun ProfileScreen(
                 Spacer(modifier = Modifier.width(12.dp))
                 Column {
                     Text(
-                        text = "Azamat Karimov",
+                        text = state.userName.ifEmpty { "Azamat Karimov" },
                         color = TextPrimary,
                         fontSize = 18.sp,
                         fontWeight = FontWeight.Bold
                     )
                     Spacer(modifier = Modifier.height(2.dp))
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(text = "⭐ 4.9", color = Color(0xFFF59E0B),fontSize = 13.sp)
-                        Text(text = " • Yuk beruvchi", color = TextSecondary, fontSize = 13.sp)
+                        Text(text = "⭐ ${ if (state.userRating > 0.0) state.userRating else 4.9}", color = Color(0xFFF59E0B),fontSize = 13.sp)
+                        Text(text = " • ${state.userRole.ifEmpty { "Yuk beruvchi" }}", color = TextSecondary, fontSize = 13.sp)
                     }
                 }
             }
@@ -141,7 +176,7 @@ fun ProfileScreen(
                     .fillMaxWidth()
                     .background(
                         brush = Brush.horizontalGradient(
-                            colors = listOf(Color(0xFFFF9800),Color(0xFFFF5722))
+                            colors = listOf(Color(0xFFFF9800), Color(0xFFFF5722))
                         )
                     )
                     .padding(20.dp)
@@ -168,7 +203,7 @@ fun ProfileScreen(
                     }
                     Spacer(modifier = Modifier.height(6.dp))
                     Text(
-                        text = "12,450,000 UZS",
+                        text = "${state.balance.ifEmpty { "12,450,000" }} UZS",
                         color = Color.White,
                         fontSize = 26.sp,
                         fontWeight = FontWeight.Bold
@@ -239,7 +274,7 @@ fun ProfileScreen(
                             Box(
                                 modifier = Modifier
                                     .size(10.dp)
-                                    .background(GooLineSecondary,CircleShape)
+                                    .background(GooLineSecondary, CircleShape)
                             )
                         }
                     },
@@ -286,7 +321,7 @@ fun ProfileScreen(
                 Spacer(modifier = Modifier.height(14.dp))
 
                 // Weight and Volume Row
-                Row(modifier = Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
                             text = "YUK OG'IRLIGI (TON)",
@@ -298,6 +333,7 @@ fun ProfileScreen(
                         OutlinedTextField(
                             value = weight,
                             onValueChange = { weight = it },
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                             modifier = Modifier.fillMaxWidth(),
                             shape = RoundedCornerShape(12.dp),
                             colors = OutlinedTextFieldDefaults.colors(
@@ -322,6 +358,7 @@ fun ProfileScreen(
                         OutlinedTextField(
                             value = volume,
                             onValueChange = { volume = it },
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                             modifier = Modifier.fillMaxWidth(),
                             shape = RoundedCornerShape(12.dp),
                             colors = OutlinedTextFieldDefaults.colors(
@@ -361,7 +398,7 @@ fun ProfileScreen(
                                 containerColor = if (isSelected) GooLineSecondary else Color(0xFF1E293B)
                             ),
                             shape = RoundedCornerShape(10.dp),
-                            contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp)
+                            contentPadding = PaddingValues(0.dp)
                         ){
                             Text(
                                 text = type,
@@ -386,6 +423,7 @@ fun ProfileScreen(
                 OutlinedTextField(
                     value = price,
                     onValueChange = { price = it },
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                     placeholder = { Text("UZS 0.00", color = TextSecondary) },
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(12.dp),
@@ -402,26 +440,50 @@ fun ProfileScreen(
                 Spacer(modifier = Modifier.height(18.dp))
 
                 Button(
-                    onClick = {},
+                    onClick = {
+                        val parsedWeight = weight.toDoubleOrNull() ?: 0.0
+                        val parsedVolume = volume.toDoubleOrNull() ?: 0.0
+                        val parsedPrice = price.toDoubleOrNull() ?: 0.0
+
+                        viewModel.handleIntent(
+                            ProfileIntent.CreateCargo(
+                                fromLocation = fromLocation,
+                                toLocation = toLocation,
+                                weight = parsedWeight,
+                                volume = parsedVolume,
+                                transportType = selectedTransport,
+                                price = parsedPrice
+                            )
+                        )
+                    },
+                    enabled = !state.isPublishing,
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(50.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = Color.White),
                     shape = RoundedCornerShape(14.dp)
                 ) {
-                    Icon(
-                        imageVector = Icons.Default.Add,
-                        contentDescription = null,
-                        tint = Color(0xFF0B121F),
-                        modifier = Modifier.size(18.dp)
-                    )
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Text(
-                        text = "Yukni e'lon qilish",
-                        color = Color(0xFF0B121F),
-                        fontSize = 15.sp,
-                        fontWeight = FontWeight.Bold
-                    )
+                    if (state.isPublishing){
+                        CircularProgressIndicator(
+                            color = Color(0xFF0B121F),
+                            modifier = Modifier.size(22.dp),
+                            strokeWidth = 2.dp
+                        )
+                    }else{
+                        Icon(
+                            imageVector = Icons.Default.Add,
+                            contentDescription = null,
+                            tint = Color(0xFF0B121F),
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(
+                            text = "Yukni e'lon qilish",
+                            color = Color(0xFF0B121F),
+                            fontSize = 15.sp,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
                 }
             }
         }
@@ -446,7 +508,7 @@ fun ProfileScreen(
                     icon = Icons.Default.Inventory2,
                     iconTint = GooLineSecondary,
                     title = "Mening yuklarim",
-                    badge = "3 ta faol",
+                    badge = "${state.activeCargoCount} ta faol",
                     onClick = onNavigateToMyCargo
                 )
                 ProfileMenuItem(
@@ -456,7 +518,7 @@ fun ProfileScreen(
                     onClick = onNavigateToHistory
                 )
                 ProfileMenuItem(
-                    icon = Icons.Default.ExitToApp,
+                    icon = Icons.AutoMirrored.Filled.ExitToApp,
                     iconTint = Color(0xFFEF4444),
                     title = "Chiqish",
                     titleColor = Color(0xFFEF4444),

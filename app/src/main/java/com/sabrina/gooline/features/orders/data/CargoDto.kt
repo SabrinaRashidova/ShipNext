@@ -6,25 +6,22 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class CargoDto(
-    @SerialName("id") val id: String,
+    @SerialName("id") val id: String? = null,
     @SerialName("from_city") val fromCity: String,
-    @SerialName("from_date") val fromDate: String,
+    @SerialName("from_date") val fromDate: String? = null,
     @SerialName("to_city") val toCity: String,
-    @SerialName("to_date") val toDate: String,
-
-    @SerialName("distance") val distance: Int,
+    @SerialName("to_date") val toDate: String? = null,
+    @SerialName("distance") val distance: Int? = null,
     @SerialName("transport_type") val transportType: String,
     @SerialName("weight") val weight: Double,
     @SerialName("volume") val volume: Double,
     @SerialName("price") val price: Double,
-    @SerialName("cargo_type") val cargoType: String,
-    @SerialName("payment_type") val paymentType: String,
+    @SerialName("cargo_type") val cargoType: String? = null,
+    @SerialName("payment_type") val paymentType: String? = null,
     @SerialName("client_id") val clientId: String? = null,
-    val status: String = "",
-
+    val status: String = "ACTIVE",
     val profiles: ClientProfileDto? = null
 )
-
 
 @Serializable
 data class ClientProfileDto(
@@ -42,12 +39,12 @@ fun CargoDto.toCargoInfo(): CargoInfo {
         toCity = this.toCity ?: "Noma'lum",
         toDate = this.toDate ?: "-",
         distance = if (this.distance != null) "${this.distance} km" else "-",
-        weight = if (this.weight != null) "${this.weight} Ton" else "-",
-        volume = if (this.volume != null) "${this.volume} m³" else "-",
+        weight = "${this.weight} Ton",
+        volume = "${this.volume} m³",
         transportType = this.transportType ?: "Oddiy",
-        price = String.format("%,.0f UZS", this.price),
-        cargoType = this.cargoType,
-        paymentType = this.paymentType,
+        price = String.format("%,.0f UZS", this.price ?: 0.0),
+        cargoType = this.cargoType ?: "",
+        paymentType = this.paymentType ?: "",
         clientName = this.profiles?.name ?: "Noma'lum Buyurtmachi",
         clientRating = this.profiles?.rating ?: 5.0,
         clientTrips = this.profiles?.trips ?: 0,

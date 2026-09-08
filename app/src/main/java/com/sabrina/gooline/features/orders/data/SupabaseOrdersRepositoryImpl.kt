@@ -4,6 +4,7 @@ import android.util.Log
 import com.sabrina.gooline.domain.model.CargoInfo
 import com.sabrina.gooline.features.active_orders.data.CargoIssueDto
 import com.sabrina.gooline.features.orders.domain.OrdersRepository
+import com.sabrina.gooline.features.profile.presentation.ProfileIntent
 import io.github.jan.supabase.SupabaseClient
 import io.github.jan.supabase.auth.auth
 import io.github.jan.supabase.postgrest.from
@@ -220,6 +221,29 @@ class SupabaseOrdersRepositoryImpl @Inject constructor(
                 }
         }
     }
+
+    override suspend fun createCargo(
+        fromCity: String,
+        toCity: String,
+        weight: Double,
+        volume: Double,
+        transportType: String,
+        price: Double,
+    ) {
+        val newCargo = CargoDto(
+            fromCity = fromCity,
+            toCity = toCity,
+            weight = weight,
+            volume = volume,
+            transportType = transportType,
+            price = price,
+            status = "ACTIVE"
+        )
+
+        supabaseClient.from("cargos").insert(newCargo)
+    }
+
+
 }
 
 
