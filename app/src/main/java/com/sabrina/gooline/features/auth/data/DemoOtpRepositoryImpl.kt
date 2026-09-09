@@ -6,7 +6,7 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 @Singleton
-class DemoOtpRepository @Inject constructor() : OtpRepository{
+class DemoOtpRepositoryImpl @Inject constructor() : OtpRepository{
 
     companion object{
         private const val DEMO_OTP = "123456"
