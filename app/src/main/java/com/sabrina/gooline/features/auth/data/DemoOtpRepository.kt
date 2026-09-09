@@ -1,4 +1,36 @@
 package com.sabrina.gooline.features.auth.data
 
-class DemoOtpRepository {
+import com.sabrina.gooline.features.auth.domain.OtpRepository
+import kotlinx.coroutines.delay
+import javax.inject.Inject
+import javax.inject.Singleton
+
+@Singleton
+class DemoOtpRepository @Inject constructor() : OtpRepository{
+
+    companion object{
+        private const val DEMO_OTP = "123456"
+    }
+
+    override suspend fun verifyOtp(
+        phone: String,
+        otp: String,
+    ): Result<Unit> {
+        delay(500)
+
+        return if (otp == DEMO_OTP){
+            Result.success(Unit)
+        } else{
+            Result.failure(
+                IllegalArgumentException("Noto'g'ri tasdiqlash kodi")
+            )
+        }
+    }
+
+    override suspend fun resendOtp(phone: String): Result<Unit> {
+
+        delay(500)
+
+        return Result.success(Unit)
+    }
 }
