@@ -36,6 +36,8 @@ class ProfileViewModel @Inject constructor(
             is ProfileIntent.ResetPublishState -> {
                 _state.update { it.copy(isCargoPublishedSuccess = false, error = null) }
             }
+
+            ProfileIntent.Logout -> logout()
         }
     }
 
@@ -115,6 +117,19 @@ class ProfileViewModel @Inject constructor(
                         isPublishing = false,
                         error = e.localizedMessage ?: "Yukni joylashda xatolik"
                     )
+                }
+            }
+        }
+    }
+
+    private fun logout() {
+        viewModelScope.launch {
+            try {
+                supabaseClient.auth.signOut()
+                _state.update { it.copy(isLoggedOut = true) }
+            }catch (e: Exception){
+                _state.update {
+                    it.copy(error = e.localizedMessage ?: "Chiqishda xatolik yuz berdi")
                 }
             }
         }

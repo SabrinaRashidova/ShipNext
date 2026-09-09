@@ -2,6 +2,7 @@ package com.sabrina.gooline.features.profile.presentation
 
 sealed interface ProfileIntent {
     data object LoadProfileData : ProfileIntent
+    data object Logout : ProfileIntent
     data class CreateCargo(
         val fromLocation: String,
         val toLocation: String,

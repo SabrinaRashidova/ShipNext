@@ -9,5 +9,6 @@ data class ProfileState(
     val isLoading: Boolean = false,
     val isPublishing: Boolean = false,
     val error: String? = null,
-    val isCargoPublishedSuccess: Boolean = false
+    val isCargoPublishedSuccess: Boolean = false,
+    val isLoggedOut: Boolean = false
 )

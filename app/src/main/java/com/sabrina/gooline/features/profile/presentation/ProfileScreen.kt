@@ -84,6 +84,12 @@ fun ProfileScreen(
 
     val transportTypes = listOf("Tent", "Refrigerator", "Bort", "Izoterm")
 
+    LaunchedEffect(state.isLoggedOut) {
+        if (state.isLoggedOut) {
+            onLogoutClick()
+        }
+    }
+
     LaunchedEffect(Unit) {
         viewModel.handleIntent(ProfileIntent.LoadProfileData)
     }
@@ -522,7 +528,7 @@ fun ProfileScreen(
                     title = "Chiqish",
                     titleColor = Color(0xFFEF4444),
                     showChevron = false,
-                    onClick = onLogoutClick
+                    onClick = {viewModel.handleIntent(ProfileIntent.Logout)}
                 )
             }
         }

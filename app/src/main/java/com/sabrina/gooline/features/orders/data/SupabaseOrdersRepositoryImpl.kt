@@ -245,8 +245,6 @@ class SupabaseOrdersRepositoryImpl @Inject constructor(
 
         supabaseClient.from("cargos").insert(newCargo)
     }
-
-
 }
 
 
