@@ -8,14 +8,17 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
 import androidx.navigation.navigation
+import androidx.navigation.toRoute
 import com.sabrina.gooline.features.auth.login.presentation.LoginScreen
 import com.sabrina.gooline.features.auth.login.presentation.LoginViewModel
 import com.sabrina.gooline.features.auth.register.presentation.RegisterEffect
 import com.sabrina.gooline.features.auth.register.presentation.RegisterScreen
 import com.sabrina.gooline.features.auth.register.presentation.RegisterViewModel
+import com.sabrina.gooline.features.auth.verify.presentation.VerifyOtpScreen
 import com.sabrina.gooline.navigation.AuthGraph
 import com.sabrina.gooline.navigation.LoginRoute
 import com.sabrina.gooline.navigation.RegisterRoute
+import com.sabrina.gooline.navigation.VerifyOtpRoute
 
 fun NavGraphBuilder.authNavGraph(
     navController: NavHostController,
@@ -41,7 +44,13 @@ fun NavGraphBuilder.authNavGraph(
             LaunchedEffect(Unit) {
                 registerViewModel.effect.collect { effect ->
                     when (effect) {
-                        RegisterEffect.NavigateToHome -> onAuthSuccess()
+                        is RegisterEffect.NavigateToVerifyOtp -> {
+                            navController.navigate(
+                                VerifyOtpRoute(
+                                    phone = effect.phone
+                                )
+                            )
+                        }
                     }
                 }
             }
@@ -52,6 +61,15 @@ fun NavGraphBuilder.authNavGraph(
                 onNavigateToLogin = {
                     navController.popBackStack()
                 }
+            )
+        }
+
+        composable<VerifyOtpRoute> {backStackEntry ->
+            val route: VerifyOtpRoute = backStackEntry.toRoute()
+
+            VerifyOtpScreen(
+                phone = route.phone,
+                onVerificationSuccess = onAuthSuccess
             )
         }
     }

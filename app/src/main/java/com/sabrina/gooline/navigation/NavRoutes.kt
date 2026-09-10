@@ -16,6 +16,9 @@ object LoginRoute
 object RegisterRoute
 
 @Serializable
+data class VerifyOtpRoute(val phone: String)
+
+@Serializable
 object OrdersRoute
 
 @Serializable

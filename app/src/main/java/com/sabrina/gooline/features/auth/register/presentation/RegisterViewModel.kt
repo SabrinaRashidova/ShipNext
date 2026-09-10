@@ -81,7 +81,7 @@ class RegisterViewModel @Inject constructor(
             _state.value = _state.value.copy(isLoading = false)
 
             result.onSuccess {
-                _effect.send(RegisterEffect.NavigateToHome)
+                _effect.send(RegisterEffect.NavigateToVerifyOtp(phone = currentPhone))
             }.onFailure { error ->
                 _state.value = _state.value.copy(
                     errorMessage = error.localizedMessage ?: "Ro'yxatdan o'tishda xatolik yuz berdi"
