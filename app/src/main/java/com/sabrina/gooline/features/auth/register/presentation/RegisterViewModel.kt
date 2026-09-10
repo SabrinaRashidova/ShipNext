@@ -50,6 +50,8 @@ class RegisterViewModel @Inject constructor(
     }
 
     private fun executeRegister() {
+        if (_state.value.isLoading) return
+
         val currentName = _state.value.name
         val currentPhone = _state.value.phone
         val currentPassword = _state.value.password

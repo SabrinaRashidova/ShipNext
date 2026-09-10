@@ -45,6 +45,8 @@ class LoginViewModel @Inject constructor(
     }
 
     private fun executeLogin(){
+        if (_state.value.isLoading) return
+
         val currentPhone = _state.value.phone
         val currentPassword = _state.value.password
 
