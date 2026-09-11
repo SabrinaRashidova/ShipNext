@@ -1,7 +1,7 @@
 package com.sabrina.gooline.di
 
 import com.sabrina.gooline.features.auth.data.AuthRepositoryImpl
-import com.sabrina.gooline.features.auth.data.DemoOtpRepositoryImpl
+import com.sabrina.gooline.features.auth.data.DemoOtpRepository
 import com.sabrina.gooline.features.auth.domain.AuthRepository
 import com.sabrina.gooline.features.auth.domain.OtpRepository
 import com.sabrina.gooline.features.orders.data.SupabaseOrdersRepositoryImpl
@@ -39,7 +39,7 @@ abstract class RepositoryModule {
     @Binds
     @Singleton
     abstract fun bindOtpRepository(
-        demoOtpRepositoryImpl: DemoOtpRepositoryImpl
+        demoOtpRepository: DemoOtpRepository
     ) : OtpRepository
 }
 

@@ -5,8 +5,15 @@ import kotlinx.coroutines.delay
 import javax.inject.Inject
 import javax.inject.Singleton
 
+/**
+ * Demo implementation used because this portfolio project
+ * does not use a paid SMS provider.
+ *
+ * Replace with a real Supabase OTP implementation when
+ * production SMS verification is required.
+ */
 @Singleton
-class DemoOtpRepositoryImpl @Inject constructor() : OtpRepository{
+class DemoOtpRepository @Inject constructor() : OtpRepository{
 
     companion object{
         private const val DEMO_OTP = "123456"
