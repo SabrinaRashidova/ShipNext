@@ -3,6 +3,7 @@ package com.sabrina.gooline
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.Box
@@ -58,9 +59,14 @@ class MainActivity : ComponentActivity() {
                     var startRoute by remember { mutableStateOf<Any?>(null) }
 
                     LaunchedEffect(Unit) {
-                       startRoute = if (
-                           supabaseClient.auth.currentUserOrNull() != null
-                       ){
+                        val session = supabaseClient.auth.currentSessionOrNull()
+
+                        Log.d(
+                            "AUTH_DEBUG",
+                            "Session exists: ${session != null}"
+                        )
+
+                       startRoute = if (session != null){
                            MainGraph
                        }else{
                            AuthGraph
