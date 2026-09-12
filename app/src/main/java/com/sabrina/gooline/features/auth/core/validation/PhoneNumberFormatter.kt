@@ -9,5 +9,5 @@ fun normalizeUzbekPhone(phone: String): String{
 fun isValidUzbekHone(phone: String) : Boolean{
     val digits = phone.filter(Char::isDigit)
 
-    return digits.length == 9
+    return digits.length == 9 && digits.startsWith("9")
 }

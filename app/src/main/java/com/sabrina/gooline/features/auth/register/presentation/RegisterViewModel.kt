@@ -2,6 +2,7 @@ package com.sabrina.gooline.features.auth.register.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.sabrina.gooline.features.auth.core.validation.isValidUzbekHone
 import com.sabrina.gooline.features.auth.domain.AuthRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
@@ -57,11 +58,24 @@ class RegisterViewModel @Inject constructor(
         val currentPassword = _state.value.password
         val currentConfirmPassword = _state.value.confirmPassword
 
-        if (currentName.isBlank() || currentPhone.isBlank() || currentPassword.length < 6) {
+        if (currentName.isBlank()){
             _state.value = _state.value.copy(
-                errorMessage = "Iltimos, ma'lumotlarni to'g'ri va to'liq kiriting"
+                errorMessage = "Ismingizni kiriting"
             )
             return
+        }
+
+        if (!isValidUzbekHone(currentPhone)){
+            _state.value = _state.value.copy(
+                errorMessage = "Telefon raqamingizni to'g'ri kiriting"
+            )
+            return
+        }
+
+        if (currentPhone.length < 6){
+            _state.value = _state.value.copy(
+                errorMessage = "Maxfiy kalit kamida 6 ta belgidan iborat bo'lishi kerak"
+            )
         }
 
         if (currentPassword != currentConfirmPassword) {
