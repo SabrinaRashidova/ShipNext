@@ -3,6 +3,7 @@ package com.sabrina.gooline.features.auth.register.presentation
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.sabrina.gooline.features.auth.core.validation.isValidUzbekHone
+import com.sabrina.gooline.features.auth.core.validation.normalizeUzbekPhone
 import com.sabrina.gooline.features.auth.domain.AuthRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
@@ -88,16 +89,18 @@ class RegisterViewModel @Inject constructor(
         viewModelScope.launch {
             _state.value = _state.value.copy(isLoading = true)
 
+            val normalizedPhone = normalizeUzbekPhone(currentPhone)
+
             val result = authRepository.registerWithPhone(
                 name = currentName,
-                phone = currentPhone,
+                phone = normalizedPhone,
                 password = currentPassword
             )
 
             _state.value = _state.value.copy(isLoading = false)
 
             result.onSuccess {
-                _effect.send(RegisterEffect.NavigateToVerifyOtp(phone = currentPhone))
+                _effect.send(RegisterEffect.NavigateToVerifyOtp(phone = normalizedPhone))
             }.onFailure { error ->
                 _state.value = _state.value.copy(
                     errorMessage = error.localizedMessage ?: "Ro'yxatdan o'tishda xatolik yuz berdi"

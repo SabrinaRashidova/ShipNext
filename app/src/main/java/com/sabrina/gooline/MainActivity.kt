@@ -58,22 +58,13 @@ class MainActivity : ComponentActivity() {
                     var startRoute by remember { mutableStateOf<Any?>(null) }
 
                     LaunchedEffect(Unit) {
-                        supabaseClient.auth.sessionStatus.collect { status ->
-                            when (status){
-                                is SessionStatus.Initializing -> {
-                                    startRoute = null
-                                }
-                                is SessionStatus.Authenticated -> {
-                                    startRoute = MainGraph
-                                }
-                                is SessionStatus.NotAuthenticated -> {
-                                    startRoute = AuthGraph
-                                }
-                                else -> {
-                                    startRoute = AuthGraph
-                                }
-                            }
-                        }
+                       startRoute = if (
+                           supabaseClient.auth.currentUserOrNull() != null
+                       ){
+                           MainGraph
+                       }else{
+                           AuthGraph
+                       }
                     }
 
                     if (startRoute == null) {
