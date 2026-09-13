@@ -27,7 +27,10 @@ object NetworkModule {
             supabaseKey = BuildConfig.SUPABASE_KEY
         ) {
             install(Postgrest)
-            install(Auth)
+            install(Auth) {
+                autoLoadFromStorage = true
+                alwaysAutoRefresh = true
+            }
             install(Realtime)
         }
     }
