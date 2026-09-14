@@ -36,24 +36,10 @@ import kotlinx.coroutines.flow.Flow
 @Composable
 fun RegisterScreen(
     state: RegisterState,
-    effect: Flow<RegisterEffect>,
     onIntent: (RegisterIntent) -> Unit,
     onNavigateToLogin: () -> Unit
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
-
-    LaunchedEffect(Unit) {
-        effect.collect { effect ->
-            when(effect) {
-                is RegisterEffect.ShowMessage -> {
-                    snackbarHostState.showSnackbar(effect.message)
-                }
-                is RegisterEffect.NavigateToVerifyOtp -> {
-
-                }
-            }
-        }
-    }
 
     Box(modifier = Modifier.fillMaxSize()) {
         Image(

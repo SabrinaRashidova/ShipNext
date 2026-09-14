@@ -21,7 +21,7 @@ class VerifyOtpViewModel @Inject constructor(
 
     companion object {
         private const val RESEND_COOLDOWN_SECONDS = 30
-        private const val OTP_LENGHT = 6
+        private const val OTP_LENGTH = 6
     }
 
     private val _state = MutableStateFlow(VerifyOtpState())
@@ -55,7 +55,7 @@ class VerifyOtpViewModel @Inject constructor(
     private fun onOtpChanged(value: String){
         val otp = value
             .filter { it.isDigit() }
-            .take(OTP_LENGHT)
+            .take(OTP_LENGTH)
 
         _state.value = _state.value.copy(
             otp = otp,
@@ -67,7 +67,7 @@ class VerifyOtpViewModel @Inject constructor(
         val currentState = _state.value
         if (currentState.isLoading) return
 
-        if (currentState.otp.length != OTP_LENGHT){
+        if (currentState.otp.length != OTP_LENGTH){
             _state.value = currentState.copy(
                 errorMessage = "6 xonali kodni kiriting"
             )

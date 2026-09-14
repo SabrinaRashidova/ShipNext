@@ -76,7 +76,6 @@ fun NavGraphBuilder.authNavGraph(
 
                 RegisterScreen(
                     state = state,
-                    effect = registerViewModel.effect,
                     onIntent = { intent ->
                         registerViewModel.handleIntent(intent)
                     },

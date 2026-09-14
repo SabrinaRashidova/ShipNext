@@ -38,6 +38,7 @@ import dagger.hilt.android.AndroidEntryPoint
 import io.github.jan.supabase.SupabaseClient
 import io.github.jan.supabase.auth.auth
 import io.github.jan.supabase.auth.status.SessionStatus
+import kotlinx.coroutines.cancel
 import javax.inject.Inject
 
 @AndroidEntryPoint
@@ -60,8 +61,6 @@ class MainActivity : ComponentActivity() {
 
                     LaunchedEffect(Unit) {
                         supabaseClient.auth.sessionStatus.collect{ status ->
-                            Log.d("AUTH_DEBUG", "Session status: $status")
-
                             when(status) {
                                 is SessionStatus.Authenticated ->{
                                     Log.d(
@@ -92,6 +91,10 @@ class MainActivity : ComponentActivity() {
                                         "Other auth state: $status"
                                     )
                                 }
+                            }
+
+                            if (startRoute != null){
+                                this.cancel()
                             }
                         }
                     }

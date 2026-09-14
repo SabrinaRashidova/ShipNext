@@ -73,10 +73,11 @@ class RegisterViewModel @Inject constructor(
             return
         }
 
-        if (currentPhone.length < 6){
+        if (currentPassword.length < 6){
             _state.value = _state.value.copy(
                 errorMessage = "Maxfiy kalit kamida 6 ta belgidan iborat bo'lishi kerak"
             )
+            return
         }
 
         if (currentPassword != currentConfirmPassword) {
