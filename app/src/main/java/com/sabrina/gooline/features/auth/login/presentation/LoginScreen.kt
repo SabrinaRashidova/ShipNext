@@ -14,6 +14,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -41,28 +42,42 @@ fun LoginScreen(
     onRegisterClick: () -> Unit
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val snackbarHostState = remember { SnackbarHostState() }
 
     LaunchedEffect(Unit) {
         viewModel.effect.collect { effect ->
             when (effect) {
                 LoginEffect.NavigateToHome -> onLoginSuccess()
-                is LoginEffect.ShowToast -> {  }
+                is LoginEffect.ShowMessage -> {
+                    snackbarHostState.showSnackbar(
+                        message = effect.message
+                    )
+                }
             }
         }
     }
 
-    LoginContent(
-        state = state,
-        onIntent = { intent -> viewModel.handleIntent(intent) },
-        onRegisterClick = onRegisterClick
-    )
+    Scaffold(
+        snackbarHost = {
+            SnackbarHost(hostState = snackbarHostState)
+        },
+        containerColor = Color.Transparent
+    ) {paddingValues ->
+        LoginContent(
+            state = state,
+            onIntent = { intent -> viewModel.handleIntent(intent) },
+            onRegisterClick = onRegisterClick,
+            modifier = Modifier.padding(paddingValues)
+        )
+    }
 }
 
 @Composable
 fun LoginContent(
     state: LoginState,
     onIntent: (LoginIntent) -> Unit,
-    onRegisterClick: () -> Unit
+    onRegisterClick: () -> Unit,
+    modifier: Modifier = Modifier
 ) {
     Box(modifier = Modifier.fillMaxSize()) {
         Image(

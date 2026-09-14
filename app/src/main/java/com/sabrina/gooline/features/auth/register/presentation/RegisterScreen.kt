@@ -12,6 +12,8 @@ import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -29,13 +31,30 @@ import com.sabrina.gooline.core.components.GooLineTextField
 import com.sabrina.gooline.core.theme.GooLineSecondary
 import com.sabrina.gooline.core.theme.TextPrimary
 import com.sabrina.gooline.core.theme.TextSecondary
+import kotlinx.coroutines.flow.Flow
 
 @Composable
 fun RegisterScreen(
     state: RegisterState,
+    effect: Flow<RegisterEffect>,
     onIntent: (RegisterIntent) -> Unit,
     onNavigateToLogin: () -> Unit
 ) {
+    val snackbarHostState = remember { SnackbarHostState() }
+
+    LaunchedEffect(Unit) {
+        effect.collect { effect ->
+            when(effect) {
+                is RegisterEffect.ShowMessage -> {
+                    snackbarHostState.showSnackbar(effect.message)
+                }
+                is RegisterEffect.NavigateToVerifyOtp -> {
+
+                }
+            }
+        }
+    }
+
     Box(modifier = Modifier.fillMaxSize()) {
         Image(
             painter = painterResource(id = R.drawable.bg_login),

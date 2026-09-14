@@ -2,6 +2,8 @@ package com.sabrina.gooline.features.auth.login.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.sabrina.gooline.features.auth.core.validation.isValidUzbekPhone
+import com.sabrina.gooline.features.auth.core.validation.normalizeUzbekPhone
 import com.sabrina.gooline.features.auth.domain.AuthRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
@@ -50,16 +52,50 @@ class LoginViewModel @Inject constructor(
         val currentPhone = _state.value.phone
         val currentPassword = _state.value.password
 
-        if (currentPhone.isBlank() || currentPassword.length < 6) {
+        if (currentPhone.isBlank() && currentPassword.isBlank()){
+            viewModelScope.launch {
+                _effect.send(
+                    LoginEffect.ShowMessage(
+                        "Telefon raqami va maxfiy kalitni kiriting"
+                    )
+                )
+            }
+        }
+
+        if (!isValidUzbekPhone(currentPhone)){
+            viewModelScope.launch {
+                _effect.send(
+                    LoginEffect.ShowMessage(
+                        "Telefon raqamini to'g'ri kiriting"
+                    )
+                )
+            }
+            return
+        }
+
+        if (currentPassword.isBlank()) {
+            viewModelScope.launch {
+                _effect.send(
+                    LoginEffect.ShowMessage(
+                        "Maxfiy kalitni kiriting"
+                    )
+                )
+            }
+            return
+        }
+
+        if (currentPassword.length < 6) {
             _state.value =
                 _state.value.copy(errorMessage = "Iltimos, ma'lumotlarni to'g'ri kiriting")
             return
         }
 
+        val normalizedPhone = normalizeUzbekPhone(currentPhone)
+
         viewModelScope.launch {
             _state.value = _state.value.copy(isLoading = true)
 
-            val result = authRepository.loginWithPhone(currentPhone, currentPassword)
+            val result = authRepository.loginWithPhone(normalizedPhone, currentPassword)
 
             _state.value = _state.value.copy(isLoading = false)
 

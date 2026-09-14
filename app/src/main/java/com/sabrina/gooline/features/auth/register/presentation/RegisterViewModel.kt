@@ -2,7 +2,7 @@ package com.sabrina.gooline.features.auth.register.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.sabrina.gooline.features.auth.core.validation.isValidUzbekHone
+import com.sabrina.gooline.features.auth.core.validation.isValidUzbekPhone
 import com.sabrina.gooline.features.auth.core.validation.normalizeUzbekPhone
 import com.sabrina.gooline.features.auth.domain.AuthRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -66,7 +66,7 @@ class RegisterViewModel @Inject constructor(
             return
         }
 
-        if (!isValidUzbekHone(currentPhone)){
+        if (!isValidUzbekPhone(currentPhone)){
             _state.value = _state.value.copy(
                 errorMessage = "Telefon raqamingizni to'g'ri kiriting"
             )

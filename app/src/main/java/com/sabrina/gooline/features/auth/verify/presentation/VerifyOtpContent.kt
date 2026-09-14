@@ -50,8 +50,7 @@ fun VerifyOtpContent(
                 )
             },
             label = "Tasdiqlash kodi",
-            placeholder = "123456",
-            errorText = state.errorMessage
+            placeholder = "123456"
         )
 
         Spacer(modifier = Modifier.height(24.dp))
