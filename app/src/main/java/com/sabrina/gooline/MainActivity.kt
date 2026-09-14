@@ -59,18 +59,41 @@ class MainActivity : ComponentActivity() {
                     var startRoute by remember { mutableStateOf<Any?>(null) }
 
                     LaunchedEffect(Unit) {
-                        val session = supabaseClient.auth.currentSessionOrNull()
+                        supabaseClient.auth.sessionStatus.collect{ status ->
+                            Log.d("AUTH_DEBUG", "Session status: $status")
 
-                        Log.d(
-                            "AUTH_DEBUG",
-                            "Session exists: ${session != null}"
-                        )
+                            when(status) {
+                                is SessionStatus.Authenticated ->{
+                                    Log.d(
+                                        "AUTH_DEBUG",
+                                        "Authenticated. Source: ${status.source}"
+                                    )
 
-                       startRoute = if (session != null){
-                           MainGraph
-                       }else{
-                           AuthGraph
-                       }
+                                    startRoute = MainGraph
+                                }
+                                SessionStatus.Initializing -> {
+                                    Log.d(
+                                        "AUTH_DEBUG",
+                                        "Initializing auth..."
+                                    )
+                                }
+                                is SessionStatus.NotAuthenticated -> {
+                                    Log.d(
+                                        "AUTH_DEBUG",
+                                        "Not authenticated"
+                                    )
+
+                                    startRoute = AuthGraph
+                                }
+
+                                else -> {
+                                    Log.d(
+                                        "AUTH_DEBUG",
+                                        "Other auth state: $status"
+                                    )
+                                }
+                            }
+                        }
                     }
 
                     if (startRoute == null) {
