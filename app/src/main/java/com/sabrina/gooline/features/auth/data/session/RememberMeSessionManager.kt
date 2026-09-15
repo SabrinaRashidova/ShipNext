@@ -8,14 +8,15 @@ class RememberMeSessionManager(
     private val sessionManager: SessionManager
 ) : SessionManager{
 
-    private var rememberMe = false
+    @Volatile
+    private var shouldRemember = false
 
     fun setRememberMe(value: Boolean) {
-        rememberMe = value
+        shouldRemember = value
     }
 
     override suspend fun saveSession(session: UserSession) {
-        if (rememberMe) {
+        if (shouldRemember) {
             sessionManager.saveSession(session)
         } else {
             sessionManager.deleteSession()
@@ -23,9 +24,6 @@ class RememberMeSessionManager(
     }
 
     override suspend fun loadSession(): UserSession? {
-        if (!rememberMe){
-            throw AuthSessionMissingException(111)
-        }
         return sessionManager.loadSession()
     }
 
