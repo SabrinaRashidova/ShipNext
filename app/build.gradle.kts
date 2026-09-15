@@ -106,6 +106,8 @@ dependencies {
     implementation("io.github.jan-tennert.supabase:realtime-kt:3.0.1")
     implementation("io.ktor:ktor-client-okhttp:3.2.3")
 
+    implementation("androidx.datastore:datastore-preferences:1.1.1")
+
 
     // test
     testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.8.0")
