@@ -68,9 +68,13 @@ class VerifyOtpViewModel @Inject constructor(
         if (currentState.isLoading) return
 
         if (currentState.otp.length != OTP_LENGTH){
-            _state.value = currentState.copy(
-                errorMessage = "6 xonali kodni kiriting"
-            )
+            viewModelScope.launch {
+                _effect.send(
+                    VerifyOtpEffect.ShowMessage(
+                        "6 xonali kodni kiriting"
+                    )
+                )
+            }
             return
         }
 
@@ -95,9 +99,11 @@ class VerifyOtpViewModel @Inject constructor(
                         VerifyOtpEffect.NavigateToHome
                     )
                 }
-                .onFailure { error->
-                    _state.value = _state.value.copy(
-                        errorMessage = error.localizedMessage ?: "Tasdiqlashda xatolik yuz berdi"
+                .onFailure {
+                    _effect.send(
+                        VerifyOtpEffect.ShowMessage(
+                            "Tasdiqlash kodi noto'g'ri"
+                        )
                     )
                 }
         }
