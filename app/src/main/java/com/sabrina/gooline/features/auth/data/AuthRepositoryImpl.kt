@@ -16,6 +16,7 @@ class AuthRepositoryImpl @Inject constructor(
     override suspend fun loginWithPhone(
         phone: String,
         password: String,
+        rememberMe: Boolean
     ): Result<Unit> {
         return try {
             val fullPhoneNumber = if (!phone.startsWith("+")) "+998$phone" else phone

@@ -29,6 +29,7 @@ object NetworkModule {
             install(Postgrest)
             install(Auth) {
                 autoLoadFromStorage = true
+                autoSaveToStorage =  false
                 alwaysAutoRefresh = true
             }
             install(Realtime)

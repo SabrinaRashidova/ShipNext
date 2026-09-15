@@ -25,6 +25,8 @@ class LoginViewModel @Inject constructor(
     private val _effect = Channel<LoginEffect>()
     val effect = _effect.receiveAsFlow()
 
+    val currentRememberMe = _state.value.rememberMe
+
 
     fun handleIntent(intent: LoginIntent){
         when(intent){
@@ -95,7 +97,7 @@ class LoginViewModel @Inject constructor(
         viewModelScope.launch {
             _state.value = _state.value.copy(isLoading = true)
 
-            val result = authRepository.loginWithPhone(normalizedPhone, currentPassword)
+            val result = authRepository.loginWithPhone(normalizedPhone, currentPassword,currentRememberMe)
 
             _state.value = _state.value.copy(isLoading = false)
 

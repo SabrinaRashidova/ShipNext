@@ -4,6 +4,7 @@ import com.sabrina.gooline.domain.model.CargoInfo
 import com.sabrina.gooline.features.orders.domain.OrdersRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 
@@ -25,6 +26,9 @@ class FakeOrdersRepository: OrdersRepository {
     fun setShouldReturnError(value: Boolean){
         shouldReturnError = value
     }
+
+    override val cargoAcceptedEvent: SharedFlow<String>
+        get() = TODO("Not yet implemented")
 
     override suspend fun getAvailableCargos(): List<CargoInfo> {
         if (shouldReturnError) {
@@ -79,5 +83,23 @@ class FakeOrdersRepository: OrdersRepository {
 
     override fun observeAvailableCargoStream(): Flow<List<CargoInfo>> {
         return activeCargosStateFlow.asStateFlow()
+    }
+
+    override suspend fun updateCargoStatus(
+        cargoId: String,
+        newStatus: String,
+    ): Result<Unit> {
+        TODO("Not yet implemented")
+    }
+
+    override suspend fun createCargo(
+        fromCity: String,
+        toCity: String,
+        weight: Double,
+        volume: Double,
+        transportType: String,
+        price: Double,
+    ) {
+        TODO("Not yet implemented")
     }
 }
