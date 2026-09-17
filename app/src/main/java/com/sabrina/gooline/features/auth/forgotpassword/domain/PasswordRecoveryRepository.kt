@@ -12,4 +12,6 @@ interface PasswordRecoveryRepository {
     suspend fun updatePassword(
         newPassword: String
     ): Result<Unit>
+
+    suspend fun logout(): Result<Unit>
 }
