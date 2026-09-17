@@ -2,6 +2,8 @@ package com.sabrina.gooline.di
 
 import com.sabrina.gooline.BuildConfig
 import com.sabrina.gooline.features.auth.data.session.RememberMeSessionManager
+import com.sabrina.gooline.features.auth.forgotpassword.data.PasswordRecoveryRepositoryImpl
+import com.sabrina.gooline.features.auth.forgotpassword.domain.PasswordRecoveryRepository
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -63,6 +65,14 @@ object NetworkModule {
         rememberMeSessionManager: RememberMeSessionManager
     ): SessionManager {
         return rememberMeSessionManager
+    }
+
+    @Provides
+    @Singleton
+    fun providePasswordRecoveryRepository(
+        supabaseClient: SupabaseClient
+    ) : PasswordRecoveryRepository{
+        return PasswordRecoveryRepositoryImpl(supabaseClient)
     }
 
 }
