@@ -1,4 +1,4 @@
-package com.sabrina.gooline.features.auth.forgotpassword.presentation
+package com.sabrina.gooline.features.auth.forgotpassword.presentation.forgotpassword
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope

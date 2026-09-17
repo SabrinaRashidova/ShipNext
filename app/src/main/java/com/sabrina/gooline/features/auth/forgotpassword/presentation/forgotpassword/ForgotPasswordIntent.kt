@@ -1,4 +1,4 @@
-package com.sabrina.gooline.features.auth.forgotpassword.presentation
+package com.sabrina.gooline.features.auth.forgotpassword.presentation.forgotpassword
 
 sealed interface ForgotPasswordIntent {
     data class OnPhoneChanged(
