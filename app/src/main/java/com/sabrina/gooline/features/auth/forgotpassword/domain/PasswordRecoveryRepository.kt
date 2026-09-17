@@ -1,0 +1,15 @@
+package com.sabrina.gooline.features.auth.forgotpassword.domain
+
+interface PasswordRecoveryRepository {
+
+    suspend fun sendOtp(phone: String): Result<Unit>
+
+    suspend fun verifyOtp(
+        phone: String,
+        otp: String
+    ): Result<Unit>
+
+    suspend fun updatePassword(
+        newPassword: String
+    ): Result<Unit>
+}
