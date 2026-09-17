@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.sabrina.gooline.features.auth.core.validation.isValidUzbekPhone
 import com.sabrina.gooline.features.auth.core.validation.normalizeUzbekPhone
+import com.sabrina.gooline.features.auth.data.RememberMeDataSource
 import com.sabrina.gooline.features.auth.domain.AuthRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
@@ -16,7 +17,8 @@ import javax.inject.Inject
 
 @HiltViewModel
 class LoginViewModel @Inject constructor(
-    private val authRepository: AuthRepository
+    private val authRepository: AuthRepository,
+    private val rememberMeDataSource: RememberMeDataSource
 ) : ViewModel(){
 
     private val _state = MutableStateFlow(LoginState())
@@ -41,6 +43,9 @@ class LoginViewModel @Inject constructor(
             }
             is LoginIntent.OnToggleRememberMe -> {
                 _state.value = _state.value.copy(rememberMe = intent.isChecked)
+                viewModelScope.launch {
+                    rememberMeDataSource.setRememberMe(intent.isChecked)
+                }
             }
             LoginIntent.OnLoginClicked -> {
                 executeLogin()
@@ -53,6 +58,7 @@ class LoginViewModel @Inject constructor(
 
         val currentPhone = _state.value.phone
         val currentPassword = _state.value.password
+        val currentRememberMe = _state.value.rememberMe
 
         if (currentPhone.isBlank() && currentPassword.isBlank()){
             viewModelScope.launch {
@@ -62,6 +68,7 @@ class LoginViewModel @Inject constructor(
                     )
                 )
             }
+            return
         }
 
         if (!isValidUzbekPhone(currentPhone)){

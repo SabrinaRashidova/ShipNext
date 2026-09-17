@@ -1,12 +1,14 @@
 package com.sabrina.gooline.di
 
 import com.sabrina.gooline.BuildConfig
+import com.sabrina.gooline.features.auth.data.session.RememberMeSessionManager
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import io.github.jan.supabase.SupabaseClient
 import io.github.jan.supabase.auth.Auth
+import io.github.jan.supabase.auth.SessionManager
 import io.github.jan.supabase.auth.auth
 import io.github.jan.supabase.createSupabaseClient
 import io.github.jan.supabase.postgrest.Postgrest
@@ -21,7 +23,7 @@ object NetworkModule {
 
     @Provides
     @Singleton
-    fun provideSupabaseClient(): SupabaseClient {
+    fun provideSupabaseClient(sessionManager: SessionManager): SupabaseClient {
         return createSupabaseClient(
             supabaseUrl = BuildConfig.SUPABASE_URL,
             supabaseKey = BuildConfig.SUPABASE_KEY
@@ -31,6 +33,7 @@ object NetworkModule {
                 autoLoadFromStorage = true
                 autoSaveToStorage =  true
                 alwaysAutoRefresh = true
+                this.sessionManager = sessionManager
             }
             install(Realtime)
         }
@@ -52,6 +55,14 @@ object NetworkModule {
     @Singleton
     fun provideSupabaseRealtime(supabaseClient: SupabaseClient): Realtime {
         return supabaseClient.realtime
+    }
+
+    @Provides
+    @Singleton
+    fun provideSessionManager(
+        rememberMeSessionManager: RememberMeSessionManager
+    ): SessionManager {
+        return rememberMeSessionManager
     }
 
 }
