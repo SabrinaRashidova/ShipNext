@@ -23,6 +23,8 @@ import com.sabrina.gooline.features.auth.forgotpassword.presentation.forgotpassw
 import com.sabrina.gooline.features.auth.forgotpassword.presentation.forgotpassword.ForgotPasswordViewModel
 import com.sabrina.gooline.features.auth.forgotpassword.presentation.forgotpasswordotp.ForgotPasswordOtpScreen
 import com.sabrina.gooline.features.auth.forgotpassword.presentation.forgotpasswordotp.ForgotPasswordOtpViewModel
+import com.sabrina.gooline.features.auth.forgotpassword.presentation.resetpassword.ResetPasswordScreen
+import com.sabrina.gooline.features.auth.forgotpassword.presentation.resetpassword.ResetPasswordViewModel
 import com.sabrina.gooline.features.auth.login.presentation.LoginScreen
 import com.sabrina.gooline.features.auth.login.presentation.LoginViewModel
 import com.sabrina.gooline.features.auth.register.presentation.RegisterEffect
@@ -132,6 +134,20 @@ fun NavGraphBuilder.authNavGraph(
                 viewModel = viewModel,
                 onNavigateToResetPassword = { navController.navigate(ResetPasswordRoute) },
                 onBackClick = { navController.popBackStack() }
+            )
+        }
+
+        composable<ResetPasswordRoute> {
+            val viewModel: ResetPasswordViewModel = hiltViewModel()
+
+            ResetPasswordScreen(
+                viewModel = viewModel,
+                onNavigateToLogin = {
+                    navController.navigate(LoginRoute){
+                        popUpTo<AuthGraph> { inclusive = false }
+                        launchSingleTop = true
+                    }
+                }
             )
         }
     }
