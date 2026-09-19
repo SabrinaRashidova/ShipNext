@@ -19,6 +19,8 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
 import androidx.navigation.navigation
 import androidx.navigation.toRoute
+import com.sabrina.gooline.features.auth.forgotpassword.presentation.forgotpassword.ForgotPasswordScreen
+import com.sabrina.gooline.features.auth.forgotpassword.presentation.forgotpassword.ForgotPasswordViewModel
 import com.sabrina.gooline.features.auth.login.presentation.LoginScreen
 import com.sabrina.gooline.features.auth.login.presentation.LoginViewModel
 import com.sabrina.gooline.features.auth.register.presentation.RegisterEffect
@@ -26,6 +28,8 @@ import com.sabrina.gooline.features.auth.register.presentation.RegisterScreen
 import com.sabrina.gooline.features.auth.register.presentation.RegisterViewModel
 import com.sabrina.gooline.features.auth.verify.presentation.VerifyOtpScreen
 import com.sabrina.gooline.navigation.AuthGraph
+import com.sabrina.gooline.navigation.ForgotPasswordOtpRoute
+import com.sabrina.gooline.navigation.ForgotPasswordRoute
 import com.sabrina.gooline.navigation.LoginRoute
 import com.sabrina.gooline.navigation.RegisterRoute
 import com.sabrina.gooline.navigation.VerifyOtpRoute
@@ -43,7 +47,8 @@ fun NavGraphBuilder.authNavGraph(
                 onLoginSuccess = onAuthSuccess,
                 onRegisterClick = {
                     navController.navigate(RegisterRoute)
-                }
+                },
+                onForgotPasswordClick = {navController.navigate(ForgotPasswordRoute)}
             )
         }
 
@@ -100,6 +105,18 @@ fun NavGraphBuilder.authNavGraph(
             VerifyOtpScreen(
                 phone = route.phone,
                 onVerificationSuccess = onAuthSuccess
+            )
+        }
+
+        composable<ForgotPasswordRoute> {
+            val viewModel: ForgotPasswordViewModel = hiltViewModel()
+
+            ForgotPasswordScreen(
+                viewModel = viewModel,
+                onBackClick = {navController.popBackStack()},
+                onNavigateToOtp = {phone->
+                    navController.navigate(ForgotPasswordOtpRoute(phone))
+                }
             )
         }
     }

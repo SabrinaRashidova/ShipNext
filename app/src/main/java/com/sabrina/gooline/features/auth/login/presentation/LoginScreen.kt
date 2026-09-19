@@ -39,7 +39,8 @@ import com.sabrina.gooline.core.theme.TextSecondary
 fun LoginScreen(
     viewModel: LoginViewModel,
     onLoginSuccess: () -> Unit,
-    onRegisterClick: () -> Unit
+    onRegisterClick: () -> Unit,
+    onForgotPasswordClick: () -> Unit
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
@@ -67,6 +68,7 @@ fun LoginScreen(
             state = state,
             onIntent = { intent -> viewModel.handleIntent(intent) },
             onRegisterClick = onRegisterClick,
+            onForgotPasswordClick = onForgotPasswordClick,
             modifier = Modifier.padding(paddingValues)
         )
     }
@@ -77,6 +79,7 @@ fun LoginContent(
     state: LoginState,
     onIntent: (LoginIntent) -> Unit,
     onRegisterClick: () -> Unit,
+    onForgotPasswordClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Box(modifier = Modifier.fillMaxSize()) {
@@ -210,7 +213,7 @@ fun LoginContent(
                         color = GooLineSecondary,
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Medium,
-                        modifier = Modifier.clickable { }
+                        modifier = Modifier.clickable { onForgotPasswordClick()}
                     )
                 }
 
