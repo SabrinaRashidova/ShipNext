@@ -21,6 +21,8 @@ import androidx.navigation.navigation
 import androidx.navigation.toRoute
 import com.sabrina.gooline.features.auth.forgotpassword.presentation.forgotpassword.ForgotPasswordScreen
 import com.sabrina.gooline.features.auth.forgotpassword.presentation.forgotpassword.ForgotPasswordViewModel
+import com.sabrina.gooline.features.auth.forgotpassword.presentation.forgotpasswordotp.ForgotPasswordOtpScreen
+import com.sabrina.gooline.features.auth.forgotpassword.presentation.forgotpasswordotp.ForgotPasswordOtpViewModel
 import com.sabrina.gooline.features.auth.login.presentation.LoginScreen
 import com.sabrina.gooline.features.auth.login.presentation.LoginViewModel
 import com.sabrina.gooline.features.auth.register.presentation.RegisterEffect
@@ -32,6 +34,7 @@ import com.sabrina.gooline.navigation.ForgotPasswordOtpRoute
 import com.sabrina.gooline.navigation.ForgotPasswordRoute
 import com.sabrina.gooline.navigation.LoginRoute
 import com.sabrina.gooline.navigation.RegisterRoute
+import com.sabrina.gooline.navigation.ResetPasswordRoute
 import com.sabrina.gooline.navigation.VerifyOtpRoute
 
 fun NavGraphBuilder.authNavGraph(
@@ -117,6 +120,18 @@ fun NavGraphBuilder.authNavGraph(
                 onNavigateToOtp = {phone->
                     navController.navigate(ForgotPasswordOtpRoute(phone))
                 }
+            )
+        }
+
+        composable<ForgotPasswordOtpRoute> { backStackEntry->
+            val route = backStackEntry.toRoute<ForgotPasswordOtpRoute>()
+            val viewModel: ForgotPasswordOtpViewModel = hiltViewModel()
+
+            ForgotPasswordOtpScreen(
+                phone = route.phone,
+                viewModel = viewModel,
+                onNavigateToResetPassword = { navController.navigate(ResetPasswordRoute) },
+                onBackClick = { navController.popBackStack() }
             )
         }
     }
