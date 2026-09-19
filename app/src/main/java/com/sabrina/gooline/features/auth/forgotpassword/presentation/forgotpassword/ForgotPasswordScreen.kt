@@ -11,27 +11,38 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.sabrina.gooline.features.auth.forgotpassword.presentation.resetpassword.ResetPasswordEffect
-import com.sabrina.gooline.features.auth.forgotpassword.presentation.resetpassword.ResetPasswordIntent
-import com.sabrina.gooline.features.auth.forgotpassword.presentation.resetpassword.ResetPasswordViewModel
 
 @Composable
 fun ForgotPasswordScreen(
-    viewModel: ResetPasswordViewModel,
-    onNavigateToLogin: () -> Unit
-){
+    viewModel: ForgotPasswordViewModel,
+    onBackClick: () -> Unit,
+    onNavigateToOtp: (String) -> Unit
+) {
     val state by viewModel.state.collectAsState()
+
+    val snackbarHostState = remember {
+        SnackbarHostState()
+    }
 
     LaunchedEffect(Unit) {
         viewModel.effect.collect { effect ->
-            when(effect){
-                ResetPasswordEffect.NavigateToLogin -> onNavigateToLogin()
-                is ResetPasswordEffect.ShowMessage -> {
 
+            when (effect) {
+
+                is ForgotPasswordEffect.NavigateToOtp -> {
+                    onNavigateToOtp(effect.phone)
+                }
+
+                is ForgotPasswordEffect.ShowMessage -> {
+                    snackbarHostState.showSnackbar(
+                        effect.message
+                    )
                 }
             }
         }
@@ -43,34 +54,50 @@ fun ForgotPasswordScreen(
             .padding(24.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        Text(text = "Yangi parol")
-        OutlinedTextField(
-            value = state.password,
-            onValueChange = {
-                viewModel.handleIntent(ResetPasswordIntent.OnPasswordChanged(it))
-            },
-            modifier = Modifier.fillMaxWidth(),
-            label = {Text("Yangi parol")}
+
+        Text(
+            text = "Parolni tiklash"
         )
+
+        Text(
+            text = "Telefon raqamingizni kiriting. Sizga tasdiqlash kodi yuboramiz."
+        )
+
         OutlinedTextField(
-            value = state.confirmPassword,
+            value = state.phone,
             onValueChange = {
-                viewModel.handleIntent(ResetPasswordIntent.OnConfirmPasswordChanged(it))
+                viewModel.handleIntent(
+                    ForgotPasswordIntent.OnPhoneChanged(it)
+                )
             },
             modifier = Modifier.fillMaxWidth(),
-            label = {Text("Yangi parolni takrorlang")}
+            label = {
+                Text("Telefon raqami")
+            }
         )
 
         Button(
-            onClick = {viewModel.handleIntent(ResetPasswordIntent.OnResetPasswordClicked)},
+            onClick = {
+                viewModel.handleIntent(
+                    ForgotPasswordIntent.OnSendOtpClicked
+                )
+            },
             enabled = !state.isLoading,
             modifier = Modifier.fillMaxWidth()
         ) {
-            if (state.isLoading){
+
+            if (state.isLoading) {
                 CircularProgressIndicator()
-            }else{
-                Text("Parolni yangilash")
+            } else {
+                Text("Kodni yuborish")
             }
+        }
+
+        Button(
+            onClick = onBackClick,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text("Orqaga")
         }
     }
 }
