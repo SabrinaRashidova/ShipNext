@@ -67,12 +67,12 @@ object NetworkModule {
         return rememberMeSessionManager
     }
 
-    @Provides
-    @Singleton
-    fun providePasswordRecoveryRepository(
-        supabaseClient: SupabaseClient
-    ) : PasswordRecoveryRepository{
-        return PasswordRecoveryRepositoryImpl(supabaseClient)
-    }
+//    @Provides
+//    @Singleton
+//    fun providePasswordRecoveryRepository(
+//        supabaseClient: SupabaseClient
+//    ) : PasswordRecoveryRepository{
+//        return PasswordRecoveryRepositoryImpl(supabaseClient)
+//    }
 
 }

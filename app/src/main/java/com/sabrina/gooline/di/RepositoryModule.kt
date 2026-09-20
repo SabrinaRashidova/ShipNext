@@ -4,6 +4,8 @@ import com.sabrina.gooline.features.auth.data.AuthRepositoryImpl
 import com.sabrina.gooline.features.auth.data.DemoOtpRepository
 import com.sabrina.gooline.features.auth.domain.AuthRepository
 import com.sabrina.gooline.features.auth.domain.OtpRepository
+import com.sabrina.gooline.features.auth.forgotpassword.data.DemoPasswordRecoveryRepository
+import com.sabrina.gooline.features.auth.forgotpassword.domain.PasswordRecoveryRepository
 import com.sabrina.gooline.features.orders.data.SupabaseOrdersRepositoryImpl
 import com.sabrina.gooline.features.orders.domain.OrdersRepository
 import com.sabrina.gooline.features.wallet.data.repository.WalletRepositoryImpl
@@ -32,15 +34,21 @@ abstract class RepositoryModule {
 
     @Binds
     @Singleton
-    abstract fun bindWalletRepository(
-        walletRepositoryImpl: WalletRepositoryImpl
-    ): WalletRepository
-
-    @Binds
-    @Singleton
     abstract fun bindOtpRepository(
         demoOtpRepository: DemoOtpRepository
     ) : OtpRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindPasswordRecoveryRepository(
+        demoPasswordRecoveryRepository: DemoPasswordRecoveryRepository
+    ): PasswordRecoveryRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindWalletRepository(
+        walletRepositoryImpl: WalletRepositoryImpl
+    ): WalletRepository
 }
 
 
