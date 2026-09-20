@@ -8,6 +8,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -48,56 +50,59 @@ fun ForgotPasswordScreen(
         }
     }
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(24.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
-    ) {
-
-        Text(
-            text = "Parolni tiklash"
-        )
-
-        Text(
-            text = "Telefon raqamingizni kiriting. Sizga tasdiqlash kodi yuboramiz."
-        )
-
-        OutlinedTextField(
-            value = state.phone,
-            onValueChange = {
-                viewModel.handleIntent(
-                    ForgotPasswordIntent.OnPhoneChanged(it)
-                )
-            },
-            modifier = Modifier.fillMaxWidth(),
-            label = {
-                Text("Telefon raqami")
-            }
-        )
-
-        Button(
-            onClick = {
-                viewModel.handleIntent(
-                    ForgotPasswordIntent.OnSendOtpClicked
-                )
-            },
-            enabled = !state.isLoading,
-            modifier = Modifier.fillMaxWidth()
+    Scaffold(snackbarHost = { SnackbarHost(snackbarHostState) }) {paddingValues ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(paddingValues)
+                .padding(24.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
 
-            if (state.isLoading) {
-                CircularProgressIndicator()
-            } else {
-                Text("Kodni yuborish")
-            }
-        }
+            Text(
+                text = "Parolni tiklash"
+            )
 
-        Button(
-            onClick = onBackClick,
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Text("Orqaga")
+            Text(
+                text = "Telefon raqamingizni kiriting. Sizga tasdiqlash kodi yuboramiz."
+            )
+
+            OutlinedTextField(
+                value = state.phone,
+                onValueChange = {
+                    viewModel.handleIntent(
+                        ForgotPasswordIntent.OnPhoneChanged(it)
+                    )
+                },
+                modifier = Modifier.fillMaxWidth(),
+                label = {
+                    Text("Telefon raqami")
+                }
+            )
+
+            Button(
+                onClick = {
+                    viewModel.handleIntent(
+                        ForgotPasswordIntent.OnSendOtpClicked
+                    )
+                },
+                enabled = !state.isLoading,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+
+                if (state.isLoading) {
+                    CircularProgressIndicator()
+                } else {
+                    Text("Kodni yuborish")
+                }
+            }
+
+            Button(
+                onClick = onBackClick,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text("Orqaga")
+            }
         }
     }
 }
