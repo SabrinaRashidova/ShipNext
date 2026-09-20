@@ -26,7 +26,7 @@ class ResetPasswordViewModel @Inject constructor(
         when(intent){
             is ResetPasswordIntent.OnConfirmPasswordChanged -> {
                 _state.value = _state.value.copy(
-                    password = intent.password,
+                    confirmPassword = intent.password,
                     errorMessage = null
                 )
             }
