@@ -37,7 +37,7 @@ class SupabaseOrdersRepositoryImpl @Inject constructor(
                 .from("cargos")
                 .select(columns = Columns.raw("*, profiles(*)")) {
                     filter {
-                        ilike("status", "available")
+                        isIn("status", listOf("ACTIVE","active","available","AVAILABLE"))
                     }
                 }
                 .decodeList<CargoDto>()
