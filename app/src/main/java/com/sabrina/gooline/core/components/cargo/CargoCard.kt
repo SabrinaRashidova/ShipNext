@@ -6,10 +6,12 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowForward
-import androidx.compose.material.icons.outlined.Inventory2
-import androidx.compose.material.icons.outlined.LocalShipping
-import androidx.compose.material.icons.outlined.Scale
+import androidx.compose.material.icons.automirrored.filled.ArrowForward
+import androidx.compose.material.icons.filled.AcUnit
+import androidx.compose.material.icons.filled.Archive
+import androidx.compose.material.icons.filled.LocalShipping
+import androidx.compose.material.icons.filled.Thermostat
+import androidx.compose.material.icons.outlined.ShoppingBag
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -36,7 +38,7 @@ fun CargoCard(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(24.dp))
+            .clip(RoundedCornerShape(20.dp))
             .background(MaterialTheme.colorScheme.surface)
             .clickable { onDetailClick() }
             .padding(20.dp)
@@ -66,12 +68,11 @@ fun CargoCard(
                 ) {
                     Text(text = cargo.distance, color = TextSecondary, fontSize = 11.sp, fontWeight = FontWeight.Bold)
                 }
-                Spacer(modifier = Modifier.height(4.dp))
-                Icon(
-                    imageVector = Icons.Default.ArrowForward,
-                    contentDescription = null,
-                    tint = TextSecondary.copy(alpha = 0.6f),
-                    modifier = Modifier.size(16.dp)
+                Text(
+                    text = "----->",
+                    color = Color(0xFF475569),
+                    fontSize = 10.sp,
+                    fontWeight = FontWeight.Bold
                 )
             }
 
@@ -87,26 +88,34 @@ fun CargoCard(
             }
         }
 
-        Spacer(modifier = Modifier.height(18.dp))
+        Spacer(modifier = Modifier.height(16.dp))
 
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             CargoParamBadge(
-                icon = Icons.Outlined.Scale,
+                icon = Icons.Outlined.ShoppingBag,
                 text = cargo.weight,
                 modifier = Modifier.weight(1f)
             )
 
-            CargoParamBadge(
-                icon = Icons.Outlined.Inventory2,
-                text = cargo.volume,
-                modifier = Modifier.weight(1f)
-            )
+            if (cargo.temperature != null && cargo.temperature.isNotBlank()) {
+                CargoParamBadge(
+                    icon = Icons.Default.Thermostat,
+                    text = cargo.temperature,
+                    modifier = Modifier.weight(1f)
+                )
+            } else {
+                CargoParamBadge(
+                    icon = Icons.Default.Archive,
+                    text = cargo.volume,
+                    modifier = Modifier.weight(1f)
+                )
+            }
 
             CargoParamBadge(
-                icon = Icons.Outlined.LocalShipping,
+                icon = if (cargo.transportType.contains("Ref", true)) Icons.Default.AcUnit else Icons.Default.LocalShipping,
                 text = cargo.transportType,
                 modifier = Modifier.weight(1f)
             )
@@ -156,7 +165,7 @@ fun CargoCard(
                 )
                 Spacer(modifier = Modifier.width(6.dp))
                 Icon(
-                    imageVector = Icons.Default.ArrowForward,
+                    imageVector = Icons.AutoMirrored.Filled.ArrowForward,
                     contentDescription = null,
                     tint = Color(0xFF0B121F),
                     modifier = Modifier.size(16.dp)
