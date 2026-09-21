@@ -9,6 +9,9 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AcUnit
+import androidx.compose.material.icons.filled.Archive
+import androidx.compose.material.icons.filled.LocalShipping
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material3.*
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
@@ -38,7 +41,12 @@ fun OrdersScreen(
     onCargoClick: (CargoInfo) -> Unit
 ) {
     val defaultCategory = stringResource(R.string.orders_category_all)
-    val categories = listOf(defaultCategory, "Tent", "Refrijerator", "Bort")
+    val categories = listOf(
+        CategoryItem(stringResource(R.string.orders_category_all), null),
+        CategoryItem("Tent", Icons.Default.Archive),
+        CategoryItem("Refrijerator", Icons.Default.AcUnit),
+        CategoryItem("Bort", Icons.Default.LocalShipping)
+    )
     var selectedCategory by remember { mutableStateOf(defaultCategory) }
 
     val filteredCargos = remember(state.cargos, selectedCategory) {
@@ -117,16 +125,26 @@ fun OrdersScreen(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 items(categories) { category ->
-                    val isSelected = category == selectedCategory
-                    Box(
+                    val isSelected = category.name == selectedCategory
+                    Row(
                         modifier = Modifier
                             .clip(RoundedCornerShape(14.dp))
                             .background(if (isSelected) GooLineSecondary else GooLineBackgroundDarker)
-                            .clickable { selectedCategory = category }
-                            .padding(horizontal = 20.dp, vertical = 12.dp)
+                            .clickable { selectedCategory = category.name }
+                            .padding(horizontal = 20.dp, vertical = 12.dp),
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
+                        if (category.icon != null) {
+                            Icon(
+                                imageVector = category.icon,
+                                contentDescription = null,
+                                tint = if (isSelected) Color(0xFF0B121F) else Color.White,
+                                modifier = Modifier.size(16.dp)
+                            )
+                            Spacer(modifier = Modifier.width(6.dp))
+                        }
                         Text(
-                            text = category,
+                            text = category.name,
                             color = if (isSelected) Color(0xFF0B121F) else Color.White,
                             fontWeight = FontWeight.Bold,
                             fontSize = 14.sp
