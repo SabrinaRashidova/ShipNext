@@ -10,9 +10,9 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AcUnit
-import androidx.compose.material.icons.filled.Archive
 import androidx.compose.material.icons.filled.LocalShipping
 import androidx.compose.material.icons.filled.Tune
+import androidx.compose.material.icons.outlined.Inventory2
 import androidx.compose.material3.*
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
@@ -43,7 +43,7 @@ fun OrdersScreen(
     val defaultCategory = stringResource(R.string.orders_category_all)
     val categories = listOf(
         CategoryItem(stringResource(R.string.orders_category_all), null),
-        CategoryItem("Tent", Icons.Default.Archive),
+        CategoryItem("Tent", Icons.Outlined.Inventory2),
         CategoryItem("Refrijerator", Icons.Default.AcUnit),
         CategoryItem("Bort", Icons.Default.LocalShipping)
     )

@@ -8,10 +8,10 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.AcUnit
-import androidx.compose.material.icons.filled.Archive
-import androidx.compose.material.icons.filled.LocalShipping
 import androidx.compose.material.icons.filled.Thermostat
+import androidx.compose.material.icons.outlined.LocalShipping
 import androidx.compose.material.icons.outlined.ShoppingBag
+import androidx.compose.material.icons.outlined.ViewInAr
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -108,14 +108,14 @@ fun CargoCard(
                 )
             } else {
                 CargoParamBadge(
-                    icon = Icons.Default.Archive,
+                    icon = Icons.Outlined.ViewInAr,
                     text = cargo.volume,
                     modifier = Modifier.weight(1f)
                 )
             }
 
             CargoParamBadge(
-                icon = if (cargo.transportType.contains("Ref", true)) Icons.Default.AcUnit else Icons.Default.LocalShipping,
+                icon = if (cargo.transportType.contains("Ref", true)) Icons.Default.AcUnit else Icons.Outlined.LocalShipping,
                 text = cargo.transportType,
                 modifier = Modifier.weight(1f)
             )
