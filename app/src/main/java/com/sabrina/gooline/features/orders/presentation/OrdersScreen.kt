@@ -32,7 +32,9 @@ import com.sabrina.gooline.core.theme.GooLineBackground
 import com.sabrina.gooline.core.theme.GooLineBackgroundDarker
 import com.sabrina.gooline.core.theme.GooLineSecondary
 import com.sabrina.gooline.core.theme.TextSecondary
+import com.sabrina.gooline.domain.model.CargoFilterState
 import com.sabrina.gooline.domain.model.CargoInfo
+import com.sabrina.gooline.features.orders.presentation.components.FilterBottomSheet
 
 @Composable
 fun OrdersScreen(
@@ -48,12 +50,25 @@ fun OrdersScreen(
         CategoryItem("Bort", Icons.Default.LocalShipping)
     )
     var selectedCategory by remember { mutableStateOf(defaultCategory) }
+    var activeFilter by remember { mutableStateOf(CargoFilterState()) }
+    var showFilterSheet by remember { mutableStateOf(false) }
 
-    val filteredCargos = remember(state.cargos, selectedCategory) {
-        if (selectedCategory == defaultCategory) {
-            state.cargos
-        } else {
-            state.cargos.filter { it.cargoType.equals(selectedCategory, ignoreCase = true) }
+    val filteredCargos = remember(state.cargos, selectedCategory, activeFilter) {
+        state.cargos.filter { cargo ->
+            val matchesCategory = if (selectedCategory == defaultCategory) {
+                true
+            } else {
+                cargo.transportType.contains(selectedCategory, ignoreCase = true) ||
+                        (selectedCategory.equals("Refrijerator", ignoreCase = true) && cargo.transportType.contains("Ref", ignoreCase = true))
+            }
+
+            val cargoWeightFloat = cargo.weight
+                .replace(Regex("[^0-9.]"), "")
+                .toFloatOrNull() ?: 0f
+
+            val matchesWeight = cargoWeightFloat >= activeFilter.minWeight && cargoWeightFloat <= activeFilter.maxWeight
+
+            matchesCategory && matchesWeight
         }
     }
 
@@ -105,7 +120,7 @@ fun OrdersScreen(
                         .size(44.dp)
                         .clip(CircleShape)
                         .background(GooLineBackgroundDarker)
-                        .clickable {  },
+                        .clickable { showFilterSheet = true },
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
@@ -198,6 +213,21 @@ fun OrdersScreen(
                 }
             }
         }
+    }
+
+    if (showFilterSheet) {
+        FilterBottomSheet(
+            initialFilter = activeFilter,
+            onApplyFilter = { newFilter ->
+                activeFilter = newFilter
+            },
+            onResetFilter = {
+                activeFilter = CargoFilterState()
+            },
+            onDismiss = {
+                showFilterSheet = false
+            }
+        )
     }
 }
 
