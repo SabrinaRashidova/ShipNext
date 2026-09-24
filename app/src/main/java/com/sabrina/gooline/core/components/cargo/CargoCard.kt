@@ -39,7 +39,7 @@ fun CargoCard(
         modifier = modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(20.dp))
-            .background(MaterialTheme.colorScheme.surface)
+            .background(Color(0xFF1E283A))
             .clickable { onDetailClick() }
             .padding(20.dp)
     ) {
@@ -49,7 +49,7 @@ fun CargoCard(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Column(modifier = Modifier.weight(1f)) {
-                Text(text = "YUKLASH", color = TextSecondary, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+                Text(text = "YUKLASH", color = TextSecondary, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(text = cargo.fromCity, color = TextPrimary, fontSize = 20.sp, fontWeight = FontWeight.Bold)
                 Spacer(modifier = Modifier.height(4.dp))
@@ -80,7 +80,7 @@ fun CargoCard(
                 modifier = Modifier.weight(1f),
                 horizontalAlignment = Alignment.End
             ) {
-                Text(text = "TUSHIRISH", color = TextSecondary, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+                Text(text = "TUSHIRISH", color = TextSecondary, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(text = cargo.toCity, color = TextPrimary, fontSize = 20.sp, fontWeight = FontWeight.Bold)
                 Spacer(modifier = Modifier.height(4.dp))

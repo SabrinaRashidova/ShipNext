@@ -10,7 +10,7 @@ val Purple40 = Color(0xFF6650a4)
 val PurpleGrey40 = Color(0xFF625b71)
 val Pink40 = Color(0xFF7D5260)
 
-val GooLineBackground = Color(0xFF0B121F)
+val GooLineBackground = Color(0xFF0E1729)
 val GooLineSurface = Color(0xFF162235)
 val GooLineSurfaceVariant = Color(0xFF1F2E45)
 

@@ -103,7 +103,7 @@ fun OrdersScreen(
                     Text(
                         text = stringResource(R.string.orders_heading_tag),
                         color = Color(0xFFF59E0B),
-                        fontSize = 11.sp,
+                        fontSize = 12.sp,
                         fontWeight = FontWeight.Bold
                     )
                     Spacer(modifier = Modifier.height(4.dp))
