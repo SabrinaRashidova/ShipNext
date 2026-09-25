@@ -13,6 +13,10 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.LocalShipping
+import androidx.compose.material.icons.outlined.AccountBalanceWallet
+import androidx.compose.material.icons.outlined.FitnessCenter
+import androidx.compose.material.icons.outlined.Inventory2
+import androidx.compose.material.icons.outlined.LocalShipping
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -21,6 +25,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -30,18 +35,18 @@ import com.sabrina.gooline.domain.model.CargoInfo
 fun SpecsGrid(cargo: CargoInfo) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
-            SpecBox(modifier = Modifier.weight(1f), title = "Yuk turi", value = cargo.cargoType, iconColor = Color(0xFFF59E0B))
-            SpecBox(modifier = Modifier.weight(1f), title = "To'lov turi", value = cargo.paymentType, iconColor = Color(0xFF10B981))
+            SpecBox(modifier = Modifier.weight(1f), title = "Yuk turi", value = cargo.cargoType, icon = Icons.Outlined.Inventory2, iconColor = Color(0xFFF59E0B))
+            SpecBox(modifier = Modifier.weight(1f), title = "To'lov turi", value = cargo.paymentType, icon = Icons.Outlined.AccountBalanceWallet,iconColor = Color(0xFF10B981))
         }
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
-            SpecBox(modifier = Modifier.weight(1f), title = "Og'irlik", value = cargo.weight, iconColor = Color(0xFF3B82F6))
-            SpecBox(modifier = Modifier.weight(1f), title = "Transport", value = cargo.transportType, iconColor = Color(0xFF8B5CF6))
+            SpecBox(modifier = Modifier.weight(1f), title = "Og'irlik", value = cargo.weight, icon = Icons.Outlined.FitnessCenter, iconColor = Color(0xFF3B82F6))
+            SpecBox(modifier = Modifier.weight(1f), title = "Transport", value = cargo.transportType, icon = Icons.Outlined.LocalShipping,iconColor = Color(0xFF8B5CF6))
         }
     }
 }
 
 @Composable
-fun SpecBox(modifier: Modifier, title: String, value: String, iconColor: Color) {
+fun SpecBox(modifier: Modifier, title: String, value: String,icon: ImageVector, iconColor: Color) {
     Card(
         colors = CardDefaults.cardColors(containerColor = Color(0xFF151F32)),
         shape = RoundedCornerShape(18.dp),
@@ -54,7 +59,7 @@ fun SpecBox(modifier: Modifier, title: String, value: String, iconColor: Color) 
                     .background(iconColor.copy(alpha = 0.15f), RoundedCornerShape(8.dp)),
                 contentAlignment = Alignment.Center
             ) {
-                Icon(Icons.Default.LocalShipping, contentDescription = null, tint = iconColor, modifier = Modifier.size(16.dp))
+                Icon(icon, contentDescription = null, tint = iconColor, modifier = Modifier.size(16.dp))
             }
             Spacer(modifier = Modifier.height(12.dp))
             Text(title, fontSize = 11.sp, color = Color.Gray)

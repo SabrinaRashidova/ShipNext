@@ -29,8 +29,6 @@ fun CityBadge(cityName: String, dotColor: Color) {
             Text(cityName, color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Bold)
         }
         Spacer(modifier = Modifier.height(6.dp))
-        Box(modifier = Modifier.size(10.getDipOrShapeComponentSize()).background(dotColor, CircleShape))
+        Box(modifier = Modifier.size(10.dp).background(dotColor, CircleShape))
     }
 }
-
-private fun Int.getDipOrShapeComponentSize() = this.dp

@@ -1,5 +1,7 @@
 package com.sabrina.gooline.features.cargo_detail.presentation
 
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -19,6 +21,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import com.sabrina.gooline.features.cargo_detail.presentation.components.AcceptCargoButton
 import com.sabrina.gooline.features.cargo_detail.presentation.components.AdditionalNotesCard
@@ -28,15 +31,17 @@ import com.sabrina.gooline.features.cargo_detail.presentation.components.MainRou
 import com.sabrina.gooline.features.cargo_detail.presentation.components.RouteTimelineVisual
 import com.sabrina.gooline.features.cargo_detail.presentation.components.SpecsGrid
 import java.util.Locale
+import androidx.core.net.toUri
 
 @Composable
 fun CargoDetailsScreen(
     cargoId: String,
     viewModel: CargoDetailsViewModel,
-    onBackClick: () -> Unit
+    onBackClick: () -> Unit,
 ){
 
     val state by viewModel.state.collectAsState()
+    val context = LocalContext.current
 
     LaunchedEffect(state.isAcceptedSuccess) {
         if (state.isAcceptedSuccess) {
@@ -91,7 +96,10 @@ fun CargoDetailsScreen(
                             rating = String.format(Locale.US, "%.1f", cargo.clientRating ?: 5.0),
                             trips = "${cargo.clientTrips ?: 0} yuk",
                             onCallClick = {
-
+                                cargo.clientPhone?.let { phone->
+                                    val intent = Intent(Intent.ACTION_DIAL, "tel:$phone".toUri())
+                                    context.startActivity(intent)
+                                }
                             }
                         )
 
@@ -99,11 +107,13 @@ fun CargoDetailsScreen(
 
                         Spacer(modifier = Modifier.height(12.dp))
 
-                        AcceptCargoButton(onClick = {
+                        AcceptCargoButton(
+                            onClick = {
                             if (!state.isAccepting) {
                                 viewModel.handleIntent(CargoDetailsIntent.AcceptCargo)
-                            }
-                        })
+                            } },
+                            isLoading = state.isAccepting
+                        )
 
                         Spacer(modifier = Modifier.height(24.dp))
                     }

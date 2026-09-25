@@ -22,7 +22,7 @@ import com.sabrina.gooline.R
 fun AdditionalNotesCard(
     notes: String?
 ){
-    if (notes.isNullOrBlank() || notes.isNullOrEmpty()) return
+    if (notes.isNullOrBlank()) return
 
     Column(
         modifier = Modifier
