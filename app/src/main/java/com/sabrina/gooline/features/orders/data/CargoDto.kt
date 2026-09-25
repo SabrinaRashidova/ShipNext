@@ -21,7 +21,8 @@ data class CargoDto(
     @SerialName("client_id") val clientId: String? = null,
     @SerialName("temperature") val temperature: String? = null,
     val status: String = "ACTIVE",
-    val profiles: ClientProfileDto? = null
+    val profiles: ClientProfileDto? = null,
+    @SerialName("notes") val notes: String? = null
 )
 
 @Serializable
@@ -51,6 +52,7 @@ fun CargoDto.toCargoInfo(): CargoInfo {
         clientTrips = this.profiles?.trips ?: 0,
         clientPhone = this.profiles?.phone,
         temperature = this.temperature,
-        status = this.status
+        status = this.status,
+        notes = this.notes
     )
 }
