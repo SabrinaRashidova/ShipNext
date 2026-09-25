@@ -95,13 +95,27 @@ class ProfileViewModel @Inject constructor(
 
             _state.update { it.copy(isPublishing = true, error = null) }
             try {
+                val currentUser = supabaseClient.auth.currentUserOrNull()
+                val userMetadata = currentUser?.userMetadata
+
+                val clientName = userMetadata?.get("full_name")?.toString()?.replace("\"","")
+                    ?: userMetadata?.get("name")?.toString()?.replace("\"","")
+                    ?: currentUser?.email?.substringBefore("@")
+                    ?: "Noma'lum Buyurtmachi"
+
+                val clientPhone = userMetadata?.get("phone")?.toString()?.replace("\"","")
+                    ?: currentUser?.phone
+                    ?: ""
+
                 ordersRepository.createCargo(
                     fromCity = intent.fromLocation,
                     toCity = intent.toLocation,
                     weight = intent.weight,
                     volume = intent.volume,
                     transportType = intent.transportType,
-                    price = intent.price
+                    price = intent.price,
+                    clientName = clientName,
+                    clientPhone = clientPhone
                 )
 
                 _state.update {

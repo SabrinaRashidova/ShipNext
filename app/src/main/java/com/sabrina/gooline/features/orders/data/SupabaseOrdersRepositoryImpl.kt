@@ -232,7 +232,11 @@ class SupabaseOrdersRepositoryImpl @Inject constructor(
         volume: Double,
         transportType: String,
         price: Double,
+        clientName: String,
+        clientPhone: String
     ) {
+        val currentUserId = supabaseClient.auth.currentUserOrNull()?.id
+
         val newCargo = CargoDto(
             fromCity = fromCity,
             toCity = toCity,
@@ -240,7 +244,8 @@ class SupabaseOrdersRepositoryImpl @Inject constructor(
             volume = volume,
             transportType = transportType,
             price = price,
-            status = "ACTIVE"
+            clientId = currentUserId,
+            status = "AVAILABLE"
         )
 
         supabaseClient.from("cargos").insert(newCargo)

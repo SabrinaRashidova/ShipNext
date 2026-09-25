@@ -24,7 +24,9 @@ interface OrdersRepository {
         weight: Double,
         volume: Double,
         transportType: String,
-        price: Double
+        price: Double,
+        clientName: String,
+        clientPhone: String
     )
 }
 

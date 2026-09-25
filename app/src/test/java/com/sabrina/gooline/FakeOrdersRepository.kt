@@ -99,6 +99,8 @@ class FakeOrdersRepository: OrdersRepository {
         volume: Double,
         transportType: String,
         price: Double,
+        clientName: String,
+        clientPhone: String
     ) {
         TODO("Not yet implemented")
     }

@@ -1,5 +1,6 @@
 package com.sabrina.gooline.features.cargo_detail.presentation.components
 
+import android.content.Intent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -17,12 +18,19 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 @Composable
-fun DetailsHeader(cargoId: String, onBackClick: () -> Unit) {
+fun DetailsHeader(
+    cargoId: String,
+    onBackClick: () -> Unit,
+    onShareClick: (() -> Unit)? = null
+) {
+    val context = LocalContext.current
+
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -43,7 +51,20 @@ fun DetailsHeader(cargoId: String, onBackClick: () -> Unit) {
         }
 
         IconButton(
-            onClick = { },
+            onClick = {
+                if (onShareClick != null){
+                    onShareClick()
+                }else{
+                    val shareIntent = Intent(Intent.ACTION_SEND).apply {
+                        type = "text/plain"
+                        putExtra(
+                            Intent.EXTRA_TEXT,
+                            "GooLine ilovasida yangi yuk buyurtmasi!\nYuk ID: #$cargoId"
+                        )
+                    }
+                    context.startActivity(Intent.createChooser(shareIntent, "Yukni ulashish"))
+                }
+            },
             modifier = Modifier.background(Color(0xFF1E293B).copy(alpha = 0.6f), CircleShape)
         ) {
             Icon(Icons.Default.Share, contentDescription = "Ulashish", tint = Color.White)
