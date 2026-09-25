@@ -20,6 +20,9 @@
     <string name="price_label">NARX</string>
     <string name="status_history_label">STATUS TARIXI</string>
     <string name="direction_heading_format">%1$s yo\'nalishida</string>
+    
+    <!-- Order Detail Screen -->
+    <string name="additional_notes_header">QO\'SHIMCHA IZOH</string>
 
     <!-- Timeline Items -->
     <string name="timeline_loading_completed">Yuklash yakunlandi</string>

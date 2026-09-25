@@ -95,7 +95,7 @@ fun CargoDetailsScreen(
                             }
                         )
 
-                        AdditionalNotesCard()
+                        AdditionalNotesCard(notes = cargo.notes)
 
                         Spacer(modifier = Modifier.height(12.dp))
 

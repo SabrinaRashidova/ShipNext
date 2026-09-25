@@ -12,14 +12,18 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.sabrina.gooline.R
 
 @Composable
 fun AdditionalNotesCard(
-    notes: String = "Yuklar qutilarda joylashgan. Ehtiyotkorlik bilan ortish kerak. Kelish vaqtida oldindan qo'ng'iroq qiling."
+    notes: String?
 ){
+    if (notes.isNullOrBlank() || notes.isNullOrEmpty()) return
+
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -28,7 +32,7 @@ fun AdditionalNotesCard(
             .padding(16.dp)
     ) {
         Text(
-            text = "QO'SHIMCHA IZOH",
+            text = stringResource(R.string.additional_notes_header),
             color = Color(0xFF94A3B8),
             fontSize = 11.sp,
             fontWeight = FontWeight.Bold,
