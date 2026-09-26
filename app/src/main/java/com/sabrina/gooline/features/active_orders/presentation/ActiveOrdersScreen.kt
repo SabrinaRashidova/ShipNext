@@ -307,12 +307,11 @@ fun ActiveOrdersScreen(
                                                 }
                                                 Spacer(modifier = Modifier.width(10.dp))
                                                 Column(modifier = Modifier.weight(1f)) {
-                                                    Text("YUK TURI", color = TextSecondary, fontSize = 10.sp)
-                                                    Spacer(modifier = Modifier.height(2.dp))
+                                                    Text("YUK TURI", color = TextSecondary, fontSize = 12.sp)
                                                     Text(
                                                         "${activeCargo.transportType}, ${activeCargo.weight}",
                                                         color = TextPrimary,
-                                                        fontSize = 13.sp,
+                                                        fontSize = 14.sp,
                                                         fontWeight = FontWeight.Bold,
                                                         maxLines = 1,
                                                         overflow = TextOverflow.Ellipsis
@@ -339,15 +338,13 @@ fun ActiveOrdersScreen(
                                                 ) {
                                                     Text("💵", fontSize = 14.sp)
                                                 }
-                                                Spacer(modifier = Modifier.width(10.dp))
                                                 Column(modifier = Modifier.weight(1f),
                                                     horizontalAlignment = Alignment.End) {
-                                                    Text("NARX", color = TextSecondary, fontSize = 10.sp)
-                                                    Spacer(modifier = Modifier.height(2.dp))
+                                                    Text("NARX", color = TextSecondary, fontSize = 12.sp)
                                                     Text(
                                                         formatShortPrice(activeCargo.price),
                                                         color = TextPrimary,
-                                                        fontSize = 13.sp,
+                                                        fontSize = 14.sp,
                                                         fontWeight = FontWeight.Bold,
                                                         maxLines = 1,
                                                         overflow = TextOverflow.Ellipsis
