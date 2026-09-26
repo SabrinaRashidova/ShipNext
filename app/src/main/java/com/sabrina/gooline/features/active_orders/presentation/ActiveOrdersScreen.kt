@@ -13,8 +13,10 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -63,6 +65,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -285,59 +288,69 @@ fun ActiveOrdersScreen(
                                         Divider(color = Color.White.copy(alpha = 0.08f))
                                         Spacer(modifier = Modifier.height(16.dp))
 
-                                        Row(modifier = Modifier.fillMaxWidth()) {
+                                        Row(modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Max)) {
+                                            // Left Box: YUK TURI
                                             Row(
                                                 modifier = Modifier
                                                     .weight(1f)
-                                                    .background(Color(0xFF1E293B), RoundedCornerShape(8.dp))
-                                                    .padding(12.dp),
+                                                    .background(Color(0xFF1E293B), RoundedCornerShape(12.dp))
+                                                    .padding(horizontal = 10.dp, vertical = 12.dp),
                                                 verticalAlignment = Alignment.CenterVertically
                                             ) {
                                                 Box(
                                                     modifier = Modifier
-                                                        .size(32.dp)
+                                                        .size(36.dp)
                                                         .background(Color(0xFF2D3748), CircleShape),
                                                     contentAlignment = Alignment.Center
                                                 ) {
                                                     Text("📦", fontSize = 14.sp)
                                                 }
                                                 Spacer(modifier = Modifier.width(10.dp))
-                                                Column {
+                                                Column(modifier = Modifier.weight(1f)) {
                                                     Text("YUK TURI", color = TextSecondary, fontSize = 10.sp)
+                                                    Spacer(modifier = Modifier.height(2.dp))
                                                     Text(
                                                         "${activeCargo.transportType}, ${activeCargo.weight}",
                                                         color = TextPrimary,
                                                         fontSize = 13.sp,
-                                                        fontWeight = FontWeight.Bold
+                                                        fontWeight = FontWeight.Bold,
+                                                        maxLines = 1,
+                                                        overflow = TextOverflow.Ellipsis
                                                     )
                                                 }
                                             }
 
-                                            Spacer(modifier = Modifier.width(12.dp))
+                                            Spacer(modifier = Modifier.width(10.dp))
 
+                                            // Right Box: NARX
                                             Row(
                                                 modifier = Modifier
                                                     .weight(1f)
-                                                    .background(Color(0xFF1E293B), RoundedCornerShape(8.dp))
-                                                    .padding(12.dp),
+                                                    .fillMaxHeight()
+                                                    .background(Color(0xFF1E293B), RoundedCornerShape(12.dp))
+                                                    .padding(10.dp, vertical = 12.dp),
                                                 verticalAlignment = Alignment.CenterVertically
                                             ) {
                                                 Box(
                                                     modifier = Modifier
-                                                        .size(32.dp)
+                                                        .size(36.dp)
                                                         .background(Color(0xFF2D3748), CircleShape),
                                                     contentAlignment = Alignment.Center
                                                 ) {
                                                     Text("💵", fontSize = 14.sp)
                                                 }
                                                 Spacer(modifier = Modifier.width(10.dp))
-                                                Column {
+                                                Column(modifier = Modifier.weight(1f),
+                                                    horizontalAlignment = Alignment.End) {
                                                     Text("NARX", color = TextSecondary, fontSize = 10.sp)
+                                                    Spacer(modifier = Modifier.height(2.dp))
                                                     Text(
                                                         formatShortPrice(activeCargo.price),
                                                         color = TextPrimary,
                                                         fontSize = 13.sp,
-                                                        fontWeight = FontWeight.Bold
+                                                        fontWeight = FontWeight.Bold,
+                                                        maxLines = 1,
+                                                        overflow = TextOverflow.Ellipsis
                                                     )
                                                 }
                                             }
