@@ -474,48 +474,6 @@ fun ActiveOrdersScreen(
                                         }
                                     }
                                 }
-
-                                val (buttonLabel, nextStatus) = when (activeCargo.status.uppercase()) {
-                                    "ACCEPTED" -> "Yuklashni boshlash (Loading)" to "LOADING"
-                                    "LOADING" -> "Yo'lga chiqish (In Transit)" to "IN_TRANSIT"
-                                    "IN_TRANSIT" -> "Yetkazib berildi (Completed)" to "COMPLETED"
-                                    else -> null to null
-                                }
-
-                                if (buttonLabel != null && nextStatus != null) {
-                                    Spacer(modifier = Modifier.height(12.dp))
-                                    Button(
-                                        onClick = {
-                                            viewModel.handleIntent(
-                                                ActiveOrdersIntent.AdvanceOrderStatus(
-                                                    cargoId = activeCargo.id,
-                                                    nextStatus = nextStatus
-                                                )
-                                            )
-                                        },
-                                        enabled = !state.isUpdatingStatus,
-                                        modifier = Modifier
-                                            .fillMaxWidth()
-                                            .height(54.dp),
-                                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF10B981)),
-                                        shape = RoundedCornerShape(14.dp)
-                                    ) {
-                                        if (state.isUpdatingStatus) {
-                                            CircularProgressIndicator(
-                                                color = Color.White,
-                                                modifier = Modifier.size(24.dp),
-                                                strokeWidth = 2.dp
-                                            )
-                                        } else {
-                                            Text(
-                                                text = buttonLabel,
-                                                color = Color.White,
-                                                fontSize = 15.sp,
-                                                fontWeight = FontWeight.Bold
-                                            )
-                                        }
-                                    }
-                                }
                             }
                         }
                     }

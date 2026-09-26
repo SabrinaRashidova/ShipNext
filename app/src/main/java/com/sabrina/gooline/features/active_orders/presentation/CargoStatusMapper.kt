@@ -25,6 +25,7 @@ fun mapStatusToTimelineSteps(status: String): TimelineStepsState {
 
     val step3State = when (cargoStatus) {
         "delivered", "completed" -> StepState.COMPLETED
+        "in_transit" -> StepState.ACTIVE
         else -> StepState.PENDING
     }
 

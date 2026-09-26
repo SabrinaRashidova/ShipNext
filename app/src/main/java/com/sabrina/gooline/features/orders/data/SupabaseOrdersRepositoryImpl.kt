@@ -97,7 +97,7 @@ class SupabaseOrdersRepositoryImpl @Inject constructor(
             val response = supabaseClient.postgrest["cargos"]
                 .select(columns = Columns.raw("*, profiles(*)")) {
                     filter {
-                        isIn("status", listOf("accepted", "loading", "in_transit","completed"))
+                        isIn("status", listOf("accepted", "loading", "in_transit","completed","delivered"))
                         eq("accepted_by", currentUserId)
                     }
                 }
