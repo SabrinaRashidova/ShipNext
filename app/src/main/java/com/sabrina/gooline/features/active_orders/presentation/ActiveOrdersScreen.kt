@@ -31,6 +31,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Call
 import androidx.compose.material.icons.filled.Navigation
 import androidx.compose.material.icons.filled.WarningAmber
+import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.LocalShipping
 import androidx.compose.material.icons.outlined.LocationOn
 import androidx.compose.material3.Button
@@ -43,7 +44,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
@@ -70,16 +70,15 @@ import com.sabrina.gooline.R
 import com.sabrina.gooline.core.theme.GooLineSecondary
 import com.sabrina.gooline.core.theme.TextPrimary
 import com.sabrina.gooline.core.theme.TextSecondary
-import com.sabrina.gooline.domain.model.StepState
 import com.sabrina.gooline.features.active_orders.presentation.components.ReportProblemBottomSheet
 import com.sabrina.gooline.features.active_orders.presentation.components.TimelineItem
-
+import androidx.core.net.toUri
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ActiveOrdersScreen(
     viewModel: ActiveOrdersViewModel = hiltViewModel(),
-    onCargoClick: (String) -> Unit
+    onCargoClick: (String) -> Unit,
 ) {
     val state by viewModel.state.collectAsState()
     val context = LocalContext.current
@@ -186,6 +185,8 @@ fun ActiveOrdersScreen(
                             modifier = Modifier.fillMaxSize()
                         ) { page ->
                             val activeCargo = state.activeCargos[page]
+                            val timelineSteps = mapStatusToTimelineSteps(activeCargo.status)
+
                             Column(
                                 modifier = Modifier
                                     .fillMaxSize()
@@ -333,7 +334,7 @@ fun ActiveOrdersScreen(
                                                 Column {
                                                     Text("NARX", color = TextSecondary, fontSize = 10.sp)
                                                     Text(
-                                                        "${activeCargo.price}",
+                                                        formatShortPrice(activeCargo.price),
                                                         color = TextPrimary,
                                                         fontSize = 13.sp,
                                                         fontWeight = FontWeight.Bold
@@ -412,15 +413,15 @@ fun ActiveOrdersScreen(
                                             title = "Yuklash yakunlandi",
                                             description = activeCargo.fromCity,
                                             timeText = activeCargo.fromDate,
-                                            stepState = StepState.COMPLETED,
-                                            icon = Icons.Outlined.LocalShipping
+                                            stepState = timelineSteps.step1State,
+                                            icon = Icons.Outlined.CheckCircle
                                         )
 
                                         TimelineItem(
                                             title = "Yo'lda (Harakatda)",
                                             description = "${activeCargo.toCity} tomonga yo'l olingan",
-                                            timeText = "45% bosib o'tildi",
-                                            stepState = StepState.ACTIVE,
+                                            timeText = "Harakatda",
+                                            stepState = timelineSteps.step2State,
                                             icon = Icons.Outlined.LocalShipping
                                         )
 
@@ -428,7 +429,7 @@ fun ActiveOrdersScreen(
                                             title = "Tushirish manzili",
                                             description = activeCargo.toCity,
                                             timeText = "Kutilmoqda",
-                                            stepState = StepState.PENDING,
+                                            stepState = timelineSteps.step3State,
                                             icon = Icons.Outlined.LocationOn,
                                             isLast = true
                                         )
@@ -461,7 +462,7 @@ fun ActiveOrdersScreen(
                                         modifier = Modifier
                                             .weight(0.9f)
                                             .height(54.dp)
-                                            .border(1.dp, Color(0.2f, 0.28f, 0.4f), RoundedCornerShape(14.dp)),
+                                            .border(1.dp, Color(0xFF334155), RoundedCornerShape(14.dp)),
                                         colors = ButtonDefaults.outlinedButtonColors(contentColor = Color(0xFFEF4444)),
                                         shape = RoundedCornerShape(14.dp)
                                     ) {
@@ -520,24 +521,18 @@ fun ActiveOrdersScreen(
                     }
 
                     if (showProblemSheet && currentActiveCargo != null) {
-                        ModalBottomSheet(
-                            onDismissRequest = { showProblemSheet = false },
-                            containerColor = Color(0xFF0E1726),
-                            scrimColor = Color.Black.copy(alpha = 0.6f)
-                        ) {
-                            ReportProblemBottomSheet(
-                                onDismiss = { showProblemSheet = false },
-                                onSubmitIssue = { reason ->
-                                    showProblemSheet = false
-                                    viewModel.handleIntent(
-                                        ActiveOrdersIntent.ReportIssue(
-                                            cargoId = currentActiveCargo.id,
-                                            reason = reason
-                                        )
+                        ReportProblemBottomSheet(
+                            onDismiss = { showProblemSheet = false },
+                            onSubmitIssue = { reason ->
+                                showProblemSheet = false
+                                viewModel.handleIntent(
+                                    ActiveOrdersIntent.ReportIssue(
+                                        cargoId = currentActiveCargo.id,
+                                        reason = reason
                                     )
-                                }
-                            )
-                        }
+                                )
+                            }
+                        )
                     }
 
                 }
@@ -547,12 +542,12 @@ fun ActiveOrdersScreen(
 }
 
 private fun launchPhoneDialer(context: Context, phoneNumber: String) {
-    val intent = Intent(Intent.ACTION_DIAL, Uri.parse("tel:$phoneNumber"))
+    val intent = Intent(Intent.ACTION_DIAL, "tel:$phoneNumber".toUri())
     context.startActivity(intent)
 }
 
 private fun launchNavigation(context: Context, destinationCity: String) {
-    val uri = Uri.parse("geo:0,0?q=${Uri.encode(destinationCity)}")
+    val uri = "geo:0,0?q=${Uri.encode(destinationCity)}".toUri()
     val mapIntent = Intent(Intent.ACTION_VIEW, uri)
     try {
         context.startActivity(mapIntent)
