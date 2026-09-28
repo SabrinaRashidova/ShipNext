@@ -2,22 +2,26 @@ package com.sabrina.gooline.features.active_orders.presentation.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -33,88 +37,145 @@ fun TimelineItem(
     timeText: String,
     stepState: StepState,
     icon: ImageVector,
+    progressPercentage: Float? = null,
     isLast: Boolean = false
 ) {
+    val nodeBgColor = when(stepState) {
+        StepState.COMPLETED -> Color(0xFF064E3B).copy(alpha = 0.4f)
+        StepState.ACTIVE -> Color(0xFFFF7A00)
+        StepState.PENDING -> Color(0xFF1E293B)
+    }
+
+    val iconColor = when(stepState) {
+        StepState.COMPLETED -> Color(0xFF10B981)
+        StepState.ACTIVE -> Color.Black
+        StepState.PENDING -> Color(0xFF64748B)
+    }
+
+    val nodeBorderModifier = when(stepState) {
+        StepState.COMPLETED -> Modifier.border(1.dp,Color(0xFF10B981).copy(alpha = 0.5f), CircleShape)
+        StepState.ACTIVE -> Modifier.border(4.dp,Color(0xFFFF7A00).copy(alpha = 0.3f), CircleShape)
+        StepState.PENDING -> Modifier
+    }
+
+    val titleColor = when(stepState){
+        StepState.ACTIVE -> Color(0xFFFF7A00)
+        else -> TextPrimary
+    }
+
     Row(modifier = Modifier.fillMaxWidth()) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Box(
                 modifier = Modifier
-                    .size(40.dp)
-                    .let { baseModifier ->
-                        when (stepState) {
-                            StepState.COMPLETED -> {
-                                baseModifier
-                                    .background(Color(0xFF10B981).copy(alpha = 0.04f), CircleShape)
-                                    .border(1.dp, Color(0xFF10B981).copy(alpha = 0.15f), CircleShape)
-                            }
-                            StepState.ACTIVE -> {
-                                baseModifier
-                                    .background(Color(0xFFFF7A00).copy(alpha = 0.1f), CircleShape)
-                                    .border(4.dp, Color(0xFFFF7A00).copy(alpha = 0.2f), CircleShape)
-                            }
-                            StepState.PENDING -> {
-                                baseModifier
-                                    .background(Color(0xFF1E293B), CircleShape)
-                                    .border(1.dp, Color.White.copy(alpha = 0.1f), CircleShape)
-                            }
-                        }
-                    },
+                    .size(44.dp)
+                    .then(nodeBorderModifier)
+                    .background(nodeBgColor,CircleShape),
                 contentAlignment = Alignment.Center
-            ) {
-                val iconTint = when (stepState) {
-                    StepState.COMPLETED -> Color(0xFF10B981)
-                    StepState.ACTIVE -> Color(0xFFFF7A00)
-                    StepState.PENDING -> Color(0xFF64748B)
-                }
+            ){
                 Icon(
                     imageVector = icon,
                     contentDescription = null,
-                    tint = iconTint,
+                    tint = iconColor,
                     modifier = Modifier.size(20.dp)
                 )
             }
-
-            if (!isLast) {
-                Spacer(
+            if (!isLast){
+                Box(
                     modifier = Modifier
                         .width(2.dp)
-                        .height(36.dp)
+                        .height(56.dp)
                         .background(
                             if (stepState == StepState.COMPLETED) Color(0xFF10B981).copy(alpha = 0.4f)
-                            else Color.White.copy(alpha = 0.1f)
+                            else Color(0xFF1E293B)
                         )
                 )
             }
         }
-
         Spacer(modifier = Modifier.width(14.dp))
 
-        Column(modifier = Modifier.weight(1f)) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = title,
-                    color = if (stepState == StepState.PENDING) TextSecondary else TextPrimary,
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.Bold
-                )
-                Text(
-                    text = timeText,
-                    color = if (stepState == StepState.ACTIVE) Color(0xFFFF7A00) else TextSecondary,
-                    fontSize = 11.sp,
-                    fontWeight = if (stepState == StepState.ACTIVE) FontWeight.Bold else FontWeight.Normal
-                )
-            }
+        Column(
+            modifier = Modifier
+                .weight(1f)
+                .padding(top = 2.dp)
+        ) {
+            Text(
+                text = title,
+                color = titleColor,
+                fontSize = 15.sp,
+                fontWeight = FontWeight.Bold
+            )
+
             Spacer(modifier = Modifier.height(2.dp))
+
             Text(
                 text = description,
                 color = TextSecondary,
-                fontSize = 12.sp
+                fontSize = 13.sp
             )
-            Spacer(modifier = Modifier.height(16.dp))
+
+            Spacer(modifier = Modifier.height(6.dp))
+
+            if (stepState == StepState.ACTIVE && progressPercentage != null){
+                Column(modifier = Modifier.fillMaxWidth()) {
+                    LinearProgressIndicator(
+                        progress = { progressPercentage },
+                        modifier = Modifier
+                            .fillMaxWidth(0.6f)
+                            .height(6.dp)
+                            .clip(RoundedCornerShape(3.dp)),
+                        color = Color(0xFFFF7A00),
+                        trackColor = Color(0xFF1E293B),
+                        strokeCap = StrokeCap.Round
+                    )
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Text(
+                        text = "${(progressPercentage * 100).toInt()}% bosib o'tildi",
+                        color = TextSecondary,
+                        fontSize = 11.sp
+                    )
+                }
+            } else {
+                val badgeBgColor = when(stepState) {
+                    StepState.COMPLETED -> Color(0xFF064E3B).copy(alpha = 0.3f)
+                    else -> Color(0xFF1E293B)
+                }
+                val badgeTextColor = when (stepState) {
+                    StepState.COMPLETED -> Color(0xFF10B981)
+                    else -> TextSecondary
+                }
+                Box(
+                    modifier = Modifier
+                        .background(badgeBgColor, RoundedCornerShape(6.dp))
+                        .padding(horizontal = 8.dp, vertical = 4.dp)
+                ){
+                    Text(
+                        text = timeText,
+                        color = badgeBgColor,
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.Medium
+                    )
+                }
+            }
         }
     }
+
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
