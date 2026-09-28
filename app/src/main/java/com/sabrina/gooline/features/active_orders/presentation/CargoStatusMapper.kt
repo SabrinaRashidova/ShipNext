@@ -10,7 +10,12 @@ data class TimelineStepsState(
 )
 
 fun mapStatusToTimelineSteps(status: String): TimelineStepsState {
-    val cargoStatus = status.lowercase(Locale.ROOT).trim()
+    val cargoStatus = status
+        .lowercase(Locale.ROOT)
+        .replace("-", "_")
+        .replace(" ", "_")
+        .trim()
+
     val step1State = when (cargoStatus) {
         "accepted", "loading", "in_transit", "delivered", "completed" -> StepState.COMPLETED
         else -> StepState.PENDING
@@ -25,9 +30,8 @@ fun mapStatusToTimelineSteps(status: String): TimelineStepsState {
 
     val step3State = when (cargoStatus) {
         "delivered", "completed" -> StepState.COMPLETED
-        "in_transit" -> StepState.ACTIVE
         else -> StepState.PENDING
     }
 
-    return TimelineStepsState(step1State,step2State,step3State)
+    return TimelineStepsState(step1State, step2State, step3State)
 }

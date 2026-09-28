@@ -40,38 +40,39 @@ fun TimelineItem(
     progressPercentage: Float? = null,
     isLast: Boolean = false
 ) {
-    val nodeBgColor = when(stepState) {
+    val nodeBgColor = when (stepState) {
         StepState.COMPLETED -> Color(0xFF064E3B).copy(alpha = 0.4f)
         StepState.ACTIVE -> Color(0xFFFF7A00)
         StepState.PENDING -> Color(0xFF1E293B)
     }
 
-    val iconColor = when(stepState) {
+    val iconColor = when (stepState) {
         StepState.COMPLETED -> Color(0xFF10B981)
         StepState.ACTIVE -> Color.Black
         StepState.PENDING -> Color(0xFF64748B)
     }
 
-    val nodeBorderModifier = when(stepState) {
-        StepState.COMPLETED -> Modifier.border(1.dp,Color(0xFF10B981).copy(alpha = 0.5f), CircleShape)
-        StepState.ACTIVE -> Modifier.border(4.dp,Color(0xFFFF7A00).copy(alpha = 0.3f), CircleShape)
+    val nodeBorderModifier = when (stepState) {
+        StepState.COMPLETED -> Modifier.border(1.dp, Color(0xFF10B981).copy(alpha = 0.5f), CircleShape)
+        StepState.ACTIVE -> Modifier.border(4.dp, Color(0xFFFF7A00).copy(alpha = 0.3f), CircleShape)
         StepState.PENDING -> Modifier
     }
 
-    val titleColor = when(stepState){
+    val titleColor = when (stepState) {
         StepState.ACTIVE -> Color(0xFFFF7A00)
         else -> TextPrimary
     }
 
     Row(modifier = Modifier.fillMaxWidth()) {
+        // Node Icon + Vertical Connector Line
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Box(
                 modifier = Modifier
                     .size(44.dp)
                     .then(nodeBorderModifier)
-                    .background(nodeBgColor,CircleShape),
+                    .background(nodeBgColor, CircleShape),
                 contentAlignment = Alignment.Center
-            ){
+            ) {
                 Icon(
                     imageVector = icon,
                     contentDescription = null,
@@ -79,11 +80,11 @@ fun TimelineItem(
                     modifier = Modifier.size(20.dp)
                 )
             }
-            if (!isLast){
+            if (!isLast) {
                 Box(
                     modifier = Modifier
                         .width(2.dp)
-                        .height(56.dp)
+                        .height(52.dp)
                         .background(
                             if (stepState == StepState.COMPLETED) Color(0xFF10B981).copy(alpha = 0.4f)
                             else Color(0xFF1E293B)
@@ -91,6 +92,7 @@ fun TimelineItem(
                 )
             }
         }
+
         Spacer(modifier = Modifier.width(14.dp))
 
         Column(
@@ -115,12 +117,12 @@ fun TimelineItem(
 
             Spacer(modifier = Modifier.height(6.dp))
 
-            if (stepState == StepState.ACTIVE && progressPercentage != null){
+            if (stepState == StepState.ACTIVE && progressPercentage != null) {
                 Column(modifier = Modifier.fillMaxWidth()) {
                     LinearProgressIndicator(
                         progress = { progressPercentage },
                         modifier = Modifier
-                            .fillMaxWidth(0.6f)
+                            .fillMaxWidth(0.65f)
                             .height(6.dp)
                             .clip(RoundedCornerShape(3.dp)),
                         color = Color(0xFFFF7A00),
@@ -135,22 +137,23 @@ fun TimelineItem(
                     )
                 }
             } else {
-                val badgeBgColor = when(stepState) {
-                    StepState.COMPLETED -> Color(0xFF064E3B).copy(alpha = 0.3f)
+                val badgeBgColor = when (stepState) {
+                    StepState.COMPLETED -> Color(0xFF064E3B).copy(alpha = 0.4f)
                     else -> Color(0xFF1E293B)
                 }
                 val badgeTextColor = when (stepState) {
                     StepState.COMPLETED -> Color(0xFF10B981)
                     else -> TextSecondary
                 }
+
                 Box(
                     modifier = Modifier
                         .background(badgeBgColor, RoundedCornerShape(6.dp))
                         .padding(horizontal = 8.dp, vertical = 4.dp)
-                ){
+                ) {
                     Text(
                         text = timeText,
-                        color = badgeBgColor,
+                        color = badgeTextColor,
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Medium
                     )
@@ -158,24 +161,4 @@ fun TimelineItem(
             }
         }
     }
-
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

@@ -422,7 +422,7 @@ fun ActiveOrdersScreen(
                                         TimelineItem(
                                             title = "Yuklash yakunlandi",
                                             description = activeCargo.fromCity,
-                                            timeText = activeCargo.fromDate,
+                                            timeText = activeCargo.fromDate.ifEmpty { "Yakunlandi" },
                                             stepState = timelineSteps.step1State,
                                             icon = Icons.Outlined.CheckCircle
                                         )
@@ -432,7 +432,8 @@ fun ActiveOrdersScreen(
                                             description = "${activeCargo.toCity} tomonga yo'l olingan",
                                             timeText = "Harakatda",
                                             stepState = timelineSteps.step2State,
-                                            icon = Icons.Outlined.LocalShipping
+                                            icon = Icons.Outlined.LocalShipping,
+                                            progressPercentage = 0.45f
                                         )
 
                                         TimelineItem(
