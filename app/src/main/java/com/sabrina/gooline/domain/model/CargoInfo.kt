@@ -19,5 +19,6 @@ data class CargoInfo(
     val clientPhone: String? = null,
     val temperature: String? = null,
     val status: String = "in_transit",
-    val notes: String? = null
+    val notes: String? = null,
+    val progressPercentage: Float? = null
 )

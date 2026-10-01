@@ -76,6 +76,7 @@ import com.sabrina.gooline.core.theme.TextSecondary
 import com.sabrina.gooline.features.active_orders.presentation.components.ReportProblemBottomSheet
 import com.sabrina.gooline.features.active_orders.presentation.components.TimelineItem
 import androidx.core.net.toUri
+import com.sabrina.gooline.domain.model.StepState
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -433,7 +434,7 @@ fun ActiveOrdersScreen(
                                             timeText = "Harakatda",
                                             stepState = timelineSteps.step2State,
                                             icon = Icons.Outlined.LocalShipping,
-                                            progressPercentage = 0.45f
+                                            progressPercentage = if (timelineSteps.step2State == StepState.ACTIVE) activeCargo.progressPercentage else null
                                         )
 
                                         TimelineItem(
