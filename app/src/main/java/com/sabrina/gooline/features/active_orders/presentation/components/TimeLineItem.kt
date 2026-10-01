@@ -21,7 +21,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -127,7 +126,8 @@ fun TimelineItem(
                             .clip(RoundedCornerShape(3.dp)),
                         color = Color(0xFFFF7A00),
                         trackColor = Color(0xFF1E293B),
-                        strokeCap = StrokeCap.Round
+                        drawStopIndicator = {},
+//                        strokeCap = StrokeCap.Round
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
