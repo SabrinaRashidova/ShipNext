@@ -58,9 +58,6 @@ class WalletViewModel @Inject constructor(
         viewModelScope.launch {
             _state.update { it.copy(isLoading = true, error = null) }
 
-            val currentUserId = supabaseClient.auth.currentUserOrNull()?.id
-            Log.d("GooLineAuth", "Current Active User ID: $currentUserId")
-
             currentPage = 1
             val walletResult = repository.fetchWallet()
             val transactionResult = repository.fetchTransactions(page = currentPage, pageSize = pageSize)
@@ -69,12 +66,14 @@ class WalletViewModel @Inject constructor(
                 val wallet = walletResult.getOrThrow()
                 val initialTransactions = transactionResult.getOrThrow().map { it.toDomain() }
 
-                Log.d("GooLineAuth", "Fetched balance: ${wallet.balance}, Transactions count: ${initialTransactions.size}")
+                val incomeSum = initialTransactions.filter { it.type == TransactionType.INCOME }.sumOf { it.amount }
+                val calculatedGrowth = if (wallet.balance > 0) ((incomeSum / wallet.balance) * 100).toInt().coerceIn(1,99) else 12
 
                 _state.update {
                     it.copy(
                         isLoading = false,
                         balance = wallet.balance,
+                        currency = wallet.currency,
                         weeklyGrowthPercentage = 12,
                         transactions = initialTransactions,
                         isEndReached = initialTransactions.size < pageSize,
@@ -84,7 +83,6 @@ class WalletViewModel @Inject constructor(
             } else {
                 val walletErr = walletResult.exceptionOrNull()?.message
                 val txErr = transactionResult.exceptionOrNull()?.message
-                Log.e("GooLineAuth", "Wallet Error: $walletErr | Tx Error: $txErr")
 
                 _state.update {
                     it.copy(
@@ -103,18 +101,17 @@ class WalletViewModel @Inject constructor(
     private fun executeWithdraw(amount: Double,cardNumber: String){
         viewModelScope.launch {
             _state.update { it.copy(isWithdrawLoading = true) }
-            try {
-                _state.update {
-                    it.copy(
-                        balance = it.balance - amount,
-                        isWithdrawLoading = false
-                    )
+
+            repository.withdrawFunds(amount,cardNumber)
+                .onSuccess {
+                    _state.update { it.copy(isWithdrawLoading = false) }
+                    _eventChannel.send(WalletEvent.WithdrawSuccess)
+                    loadWalletData()
                 }
-                _eventChannel.send(WalletEvent.WithdrawSuccess)
-            }catch (e:Exception){
-                _state.update { it.copy(isWithdrawLoading = false) }
-                _eventChannel.send(WalletEvent.ShowError(e.localizedMessage ?: "O'tkazma amalga oshmadi"))
-            }
+                .onFailure { error->
+                    _state.update { it.copy(isWithdrawLoading = false) }
+                    _eventChannel.send(WalletEvent.ShowError(error.localizedMessage ?: "O'tkazma amalga oshmadi"))
+                }
         }
     }
 
