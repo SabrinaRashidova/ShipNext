@@ -212,9 +212,24 @@ fun WalletScreen(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    TabButton(title = stringResource(id = R.string.tab_main), isSelected = state.selectionTab == WalletTab.MAIN, modifier = Modifier.weight(1f))
-                    TabButton(title = stringResource(id = R.string.tab_history), isSelected = state.selectionTab == WalletTab.HISTORY, modifier = Modifier.weight(1f))
-                    TabButton(title = stringResource(id = R.string.tab_cards), isSelected = state.selectionTab == WalletTab.CARSD, modifier = Modifier.weight(1f))
+                    TabButton(
+                        title = stringResource(id = R.string.tab_main),
+                        isSelected = state.selectionTab == WalletTab.MAIN,
+                        modifier = Modifier.weight(1f),
+                        onClick = { onIntent(WalletIntent.SelectedTab(WalletTab.MAIN))},
+                    )
+                    TabButton(
+                        title = stringResource(id = R.string.tab_history),
+                        isSelected = state.selectionTab == WalletTab.HISTORY,
+                        modifier = Modifier.weight(1f),
+                        onClick = { onIntent(WalletIntent.SelectedTab(WalletTab.HISTORY))},
+                    )
+                    TabButton(
+                        title = stringResource(id = R.string.tab_cards),
+                        isSelected = state.selectionTab == WalletTab.CARDS,
+                        modifier = Modifier.weight(1f),
+                        onClick = { onIntent(WalletIntent.SelectedTab(WalletTab.CARDS))},
+                    )
                 }
             }
 

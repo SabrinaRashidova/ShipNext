@@ -2,6 +2,7 @@ package com.sabrina.gooline.features.wallet.presentation.topup
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.sabrina.gooline.features.wallet.domain.repository.WalletRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
@@ -15,7 +16,7 @@ import javax.inject.Inject
 
 @HiltViewModel
 class TopUpViewModel @Inject constructor(
-
+    private val walletRepository: WalletRepository
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(TopUpState())
@@ -51,18 +52,16 @@ class TopUpViewModel @Inject constructor(
         viewModelScope.launch {
             _state.update { it.copy(isLoading = true, errorMessage = null) }
 
-            try {
-                delay(1200)
-                val checkoutUrl = "https://checkout.gooline.uz/pay?provider=${currentState.selectedProvider.name.lowercase()}&amount=${currentState.parsedAmount}"
-
-                _events.send(TopUpEvent.NavigateToPaymentGateway(checkoutUrl))
-            }catch (e: Exception){
-                val message = e.message ?: "To'lovni amalga oshirishda xatolik yuz berdi"
-                _state.update { it.copy(errorMessage = message) }
-                _events.send(TopUpEvent.ShowError(message))
-            } finally {
-                _state.update { it.copy(isLoading = false) }
-            }
+            walletRepository.topUpBalance(currentState.parsedAmount,currentState.selectedProvider.displayName)
+                .onSuccess {
+                    _state.update { it.copy(isLoading = false) }
+                    _events.send(TopUpEvent.PaymentSuccess)
+                }
+                .onFailure { error->
+                    val message = error.localizedMessage ?: "To'lovni amalga oshirishda xatolik yuz berdi"
+                    _state.update { it.copy(isLoading = false, errorMessage = message) }
+                    _events.send(TopUpEvent.ShowError(message))
+                }
         }
     }
 }
