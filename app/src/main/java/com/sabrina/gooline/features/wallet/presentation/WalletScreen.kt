@@ -24,9 +24,12 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.CallMade
+import androidx.compose.material.icons.filled.AccountBalanceWallet
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ChatBubbleOutline
+import androidx.compose.material.icons.filled.CreditCard
 import androidx.compose.material.icons.filled.Description
+import androidx.compose.material.icons.filled.History
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -66,43 +69,45 @@ import com.sabrina.gooline.core.theme.GooLineSecondary
 import com.sabrina.gooline.core.theme.GooLineSupportIconTint
 import com.sabrina.gooline.core.theme.GooLineWarningAmber
 import com.sabrina.gooline.core.theme.TextSecondary
+import com.sabrina.gooline.features.wallet.domain.TransactionType
+import com.sabrina.gooline.features.wallet.presentation.components.DayEarning
 import com.sabrina.gooline.features.wallet.presentation.components.TabButton
 import com.sabrina.gooline.features.wallet.presentation.components.TransactionItemRow
+import com.sabrina.gooline.features.wallet.presentation.components.WeeklyEarningsChart
 import com.sabrina.gooline.features.wallet.presentation.components.WithdrawBottomSheet
-
 
 @Composable
 fun WalletScreenRoot(
     viewModel: WalletViewModel = hiltViewModel(),
     onContactOperatorClick: () -> Unit = {},
     onTopUpClick: () -> Unit = {}
-){
+) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
 
     LaunchedEffect(Unit) {
         viewModel.events.collect { event ->
-            when(event){
+            when (event) {
                 is WalletEvent.WithdrawSuccess -> {
                     Toast.makeText(context, "Mablag' muvaffaqiyatli yechib olindi", Toast.LENGTH_SHORT).show()
                 }
                 is WalletEvent.ShowError -> {
-                    Toast.makeText(context,event.message, Toast.LENGTH_LONG).show()
+                    Toast.makeText(context, event.message, Toast.LENGTH_LONG).show()
                 }
             }
         }
     }
 
-    if (state.isLoading){
+    if (state.isLoading) {
         Box(
             modifier = Modifier
                 .fillMaxSize()
                 .background(GooLineBackground),
             contentAlignment = Alignment.Center
-        ){
+        ) {
             CircularProgressIndicator(color = GooLineSecondary)
         }
-    } else{
+    } else {
         WalletScreen(
             state = state,
             onIntent = viewModel::onIntent,
@@ -112,8 +117,6 @@ fun WalletScreenRoot(
     }
 }
 
-
-
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun WalletScreen(
@@ -122,8 +125,6 @@ fun WalletScreen(
     onTopUpClick: () -> Unit = {},
     onContactOperatorClick: () -> Unit = {}
 ) {
-
-
     val decimalFormatter = remember {
         DecimalFormat("#,###", DecimalFormatSymbols().apply { groupingSeparator = ',' })
     }
@@ -131,7 +132,6 @@ fun WalletScreen(
     var showWithdrawSheet by remember { mutableStateOf(false) }
     val sheetState = rememberModalBottomSheetState()
     val listState = rememberLazyListState()
-
     val pullToRefreshState = rememberPullToRefreshState()
 
     val shouldLoadMore = remember {
@@ -143,14 +143,22 @@ fun WalletScreen(
     }
 
     LaunchedEffect(shouldLoadMore.value) {
-        if (shouldLoadMore.value && !state.isLoadingMoreTransactions && !state.isEndReached){
+        if (shouldLoadMore.value && !state.isLoadingMoreTransactions && !state.isEndReached) {
             onIntent(WalletIntent.LoadMoreTransactions)
+        }
+    }
+
+    val filteredTransactions = remember(state.selectionTab, state.transactions) {
+        when (state.selectionTab) {
+            WalletTab.MAIN -> state.transactions
+            WalletTab.HISTORY -> state.transactions.filter { it.type == TransactionType.INCOME }
+            WalletTab.CARDS -> state.transactions.filter { it.type == TransactionType.FEE }
         }
     }
 
     PullToRefreshBox(
         isRefreshing = state.isLoading,
-        onRefresh = { onIntent(WalletIntent.RefreshWalletData)},
+        onRefresh = { onIntent(WalletIntent.RefreshWalletData) },
         state = pullToRefreshState,
         modifier = Modifier
             .fillMaxSize()
@@ -206,7 +214,7 @@ fun WalletScreen(
                 }
             }
 
-            // Tab Selector
+            // Tab Selector with Icons
             item {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -215,56 +223,71 @@ fun WalletScreen(
                     TabButton(
                         title = stringResource(id = R.string.tab_main),
                         isSelected = state.selectionTab == WalletTab.MAIN,
-                        modifier = Modifier.weight(1f),
-                        onClick = { onIntent(WalletIntent.SelectedTab(WalletTab.MAIN))},
+                        onClick = { onIntent(WalletIntent.SelectedTab(WalletTab.MAIN)) },
+                        modifier = Modifier.weight(1f)
                     )
                     TabButton(
                         title = stringResource(id = R.string.tab_history),
                         isSelected = state.selectionTab == WalletTab.HISTORY,
-                        modifier = Modifier.weight(1f),
-                        onClick = { onIntent(WalletIntent.SelectedTab(WalletTab.HISTORY))},
+                        icon = Icons.Default.History,
+                        onClick = { onIntent(WalletIntent.SelectedTab(WalletTab.HISTORY)) },
+                        modifier = Modifier.weight(1f)
                     )
                     TabButton(
                         title = stringResource(id = R.string.tab_cards),
                         isSelected = state.selectionTab == WalletTab.CARDS,
-                        modifier = Modifier.weight(1f),
-                        onClick = { onIntent(WalletIntent.SelectedTab(WalletTab.CARDS))},
+                        icon = Icons.Default.CreditCard,
+                        onClick = { onIntent(WalletIntent.SelectedTab(WalletTab.CARDS)) },
+                        modifier = Modifier.weight(1f)
                     )
                 }
             }
 
-            // Total Balance Card
+            // Total Balance Card with Wallet Icon Watermark
             item {
                 Card(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(20.dp),
                     colors = CardDefaults.cardColors(containerColor = GooLineBackgroundDarker)
                 ) {
-                    Column(
-                        modifier = Modifier.padding(20.dp)
-                    ) {
-                        Text(
-                            text = stringResource(id = R.string.total_balance_title),
-                            color = TextSecondary,
-                            fontSize = 11.sp,
-                            fontWeight = FontWeight.Bold
-                        )
-                        Spacer(modifier = Modifier.height(6.dp))
+                    Column(modifier = Modifier.padding(20.dp)) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.Top
+                        ) {
+                            Column {
+                                Text(
+                                    text = stringResource(id = R.string.total_balance_title),
+                                    color = TextSecondary,
+                                    fontSize = 11.sp,
+                                    fontWeight = FontWeight.Bold
+                                )
+                                Spacer(modifier = Modifier.height(6.dp))
 
-                        Row(verticalAlignment = Alignment.Bottom) {
-                            Text(
-                                text = decimalFormatter.format(state.balance),
-                                color = Color.White,
-                                fontSize = 28.sp,
-                                fontWeight = FontWeight.ExtraBold
-                            )
-                            Spacer(modifier = Modifier.width(6.dp))
-                            Text(
-                                text = state.currency,
-                                color = TextSecondary,
-                                fontSize = 14.sp,
-                                fontWeight = FontWeight.Bold,
-                                modifier = Modifier.padding(bottom = 4.dp)
+                                Row(verticalAlignment = Alignment.Bottom) {
+                                    Text(
+                                        text = decimalFormatter.format(state.balance),
+                                        color = Color.White,
+                                        fontSize = 28.sp,
+                                        fontWeight = FontWeight.ExtraBold
+                                    )
+                                    Spacer(modifier = Modifier.width(6.dp))
+                                    Text(
+                                        text = state.currency,
+                                        color = TextSecondary,
+                                        fontSize = 14.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        modifier = Modifier.padding(bottom = 4.dp)
+                                    )
+                                }
+                            }
+
+                            Icon(
+                                imageVector = Icons.Default.AccountBalanceWallet,
+                                contentDescription = null,
+                                tint = Color.White.copy(alpha = 0.15f),
+                                modifier = Modifier.size(40.dp)
                             )
                         }
 
@@ -275,9 +298,7 @@ fun WalletScreen(
                             horizontalArrangement = Arrangement.spacedBy(12.dp)
                         ) {
                             Button(
-                                onClick = {
-                                    showWithdrawSheet = true
-                                },
+                                onClick = { showWithdrawSheet = true },
                                 modifier = Modifier
                                     .weight(1f)
                                     .height(48.dp),
@@ -319,7 +340,7 @@ fun WalletScreen(
                 }
             }
 
-            // Weekly Earnings Section
+            // Weekly Earnings Chart Section
             item {
                 Card(
                     modifier = Modifier.fillMaxWidth(),
@@ -353,24 +374,19 @@ fun WalletScreen(
                             }
                         }
 
-                        Spacer(modifier = Modifier.height(40.dp))
+                        Spacer(modifier = Modifier.height(16.dp))
 
-                        // Days indicator row
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween
-                        ) {
-                            val days = listOf("Du", "Se", "Ch", "Pa", "Ju", "Sha", "Ya")
-                            days.forEach { day ->
-                                val isSelected = day == "Ch"
-                                Text(
-                                    text = day,
-                                    color = if (isSelected) GooLineWarningAmber else TextSecondary,
-                                    fontSize = 12.sp,
-                                    fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal
-                                )
-                            }
-                        }
+                        val dynamicChartData = listOf(
+                            DayEarning("Du", 1200000.0),
+                            DayEarning("Se", 800000.0),
+                            DayEarning("Ch", 4200000.0, isToday = true),
+                            DayEarning("Pa", 1500000.0),
+                            DayEarning("Ju", 2100000.0),
+                            DayEarning("Sha", 3000000.0),
+                            DayEarning("Ya", 0.0)
+                        )
+
+                        WeeklyEarningsChart(weeklyData = dynamicChartData)
                     }
                 }
             }
@@ -386,18 +402,18 @@ fun WalletScreen(
                 )
             }
 
-            items(state.transactions, key = {it.id}) { item ->
+            items(filteredTransactions, key = { it.id }) { item ->
                 TransactionItemRow(transaction = item, decimalFormatter = decimalFormatter)
             }
 
-            if (state.isLoadingMoreTransactions){
+            if (state.isLoadingMoreTransactions) {
                 item {
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(vertical = 12.dp),
                         contentAlignment = Alignment.Center
-                    ){
+                    ) {
                         CircularProgressIndicator(
                             color = GooLineSecondary,
                             modifier = Modifier.size(24.dp),
@@ -467,8 +483,8 @@ fun WalletScreen(
             currentBalance = state.balance,
             currency = state.currency,
             onDismiss = { showWithdrawSheet = false },
-            onConfirmWithdraw = { amount,cardNumber ->
-                onIntent(WalletIntent.Withdraw(amount,cardNumber))
+            onConfirmWithdraw = { amount, cardNumber ->
+                onIntent(WalletIntent.Withdraw(amount, cardNumber))
                 showWithdrawSheet = false
             }
         )
