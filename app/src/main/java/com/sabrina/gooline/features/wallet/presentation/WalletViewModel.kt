@@ -1,15 +1,11 @@
 package com.sabrina.gooline.features.wallet.presentation
 
-import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.sabrina.gooline.features.wallet.data.mapper.toDomain
-import com.sabrina.gooline.features.wallet.domain.TransactionInfo
 import com.sabrina.gooline.features.wallet.domain.TransactionType
 import com.sabrina.gooline.features.wallet.domain.repository.WalletRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
-import io.github.jan.supabase.SupabaseClient
-import io.github.jan.supabase.auth.auth
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -17,13 +13,11 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import java.lang.Exception
 import javax.inject.Inject
 
 @HiltViewModel
 class WalletViewModel @Inject constructor(
     private val repository: WalletRepository,
-    private val supabaseClient: SupabaseClient
 ): ViewModel() {
 
     private val _state = MutableStateFlow(WalletState())
