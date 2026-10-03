@@ -150,9 +150,9 @@ fun WalletScreen(
 
     val filteredTransactions = remember(state.selectionTab, state.transactions) {
         when (state.selectionTab) {
-            WalletTab.MAIN -> state.transactions
-            WalletTab.HISTORY -> state.transactions.filter { it.type == TransactionType.INCOME }
-            WalletTab.CARDS -> state.transactions.filter { it.type == TransactionType.FEE }
+            WalletTab.MAIN -> state.transactions.take(5)
+            WalletTab.HISTORY -> state.transactions
+            WalletTab.CARDS -> emptyList()
         }
     }
 
@@ -393,8 +393,13 @@ fun WalletScreen(
 
             // Recent Transactions Header
             item {
+                val titlesRes = when(state.selectionTab) {
+                    WalletTab.MAIN -> R.string.recent_transactions
+                    WalletTab.HISTORY -> R.string.tab_history
+                    WalletTab.CARDS -> R.string.tab_cards
+                }
                 Text(
-                    text = stringResource(id = R.string.recent_transactions),
+                    text = stringResource(id = titlesRes),
                     color = Color.White,
                     fontSize = 18.sp,
                     fontWeight = FontWeight.Bold,
@@ -402,8 +407,52 @@ fun WalletScreen(
                 )
             }
 
-            items(filteredTransactions, key = { it.id }) { item ->
-                TransactionItemRow(transaction = item, decimalFormatter = decimalFormatter)
+            if (state.selectionTab == WalletTab.CARDS){
+                item {
+                    Card(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(16.dp),
+                        colors = CardDefaults.cardColors(containerColor = GooLineBackgroundDarker)
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(24.dp),
+                            contentAlignment = Alignment.Center
+                        ){
+                            Text(
+                                text = "Ulangan kartalar mavjud emas",
+                                color = TextSecondary,
+                                fontSize = 14.sp
+                            )
+                        }
+                    }
+                }
+            }else if (filteredTransactions.isEmpty()){
+                item {
+                    Card(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(16.dp),
+                        colors = CardDefaults.cardColors(containerColor = GooLineBackgroundDarker)
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(24.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                text = "Operatsiyalar topilmadi",
+                                color = TextSecondary,
+                                fontSize = 14.sp
+                            )
+                        }
+                    }
+                }
+            }else {
+                items(filteredTransactions, key = { it.id }) { item ->
+                    TransactionItemRow(transaction = item, decimalFormatter = decimalFormatter)
+                }
             }
 
             if (state.isLoadingMoreTransactions) {
