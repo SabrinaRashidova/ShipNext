@@ -53,9 +53,9 @@ import com.sabrina.gooline.core.theme.GooLineSupportIconTint
 import com.sabrina.gooline.core.theme.GooLineWarningAmber
 import com.sabrina.gooline.core.theme.TextSecondary
 import com.sabrina.gooline.features.wallet.presentation.WalletState
-import com.sabrina.gooline.features.wallet.presentation.components.DayEarning
 import com.sabrina.gooline.features.wallet.presentation.components.TransactionItemRow
-import com.sabrina.gooline.features.wallet.presentation.components.WeeklyEarningsChart
+import com.sabrina.gooline.features.wallet.presentation.components.weeklyearning.DayEarning
+import com.sabrina.gooline.features.wallet.presentation.components.weeklyearning.WeeklyEarningsChart
 
 @Composable
 fun MainWalletTabContent(
