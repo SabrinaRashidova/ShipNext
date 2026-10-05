@@ -1,4 +1,4 @@
-package com.sabrina.gooline.features.wallet.presentation.components.cards
+package com.sabrina.gooline.features.wallet.presentation.components.cards.addcard
 
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.input.OffsetMapping
@@ -28,6 +28,6 @@ class ExpiryDateVisualTransformation : VisualTransformation {
             }
 
         }
-        return TransformedText(AnnotatedString(out), offsetMapping)
+        return TransformedText(androidx.compose.ui.text.AnnotatedString(out), offsetMapping)
     }
 }
