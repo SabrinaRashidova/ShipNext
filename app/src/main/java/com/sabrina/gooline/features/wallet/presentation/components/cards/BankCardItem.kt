@@ -37,7 +37,7 @@ import com.sabrina.gooline.core.theme.TextSecondary
 import com.sabrina.gooline.features.wallet.domain.BankCard
 
 @Composable
-fun BandCardItem(
+fun BankCardItem(
     card: BankCard,
     onSetPrimary: () -> Unit,
     onDelete: () -> Unit
