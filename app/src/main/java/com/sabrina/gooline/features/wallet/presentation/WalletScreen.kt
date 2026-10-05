@@ -52,9 +52,11 @@ import com.sabrina.gooline.core.theme.GooLineWarningAmber
 import com.sabrina.gooline.features.wallet.presentation.components.TabButton
 import com.sabrina.gooline.features.wallet.presentation.components.WithdrawBottomSheet
 import com.sabrina.gooline.features.wallet.presentation.components.cards.CardsTabContent
+import com.sabrina.gooline.features.wallet.presentation.components.cards.addcard.AddCardBottomSheet
 import com.sabrina.gooline.features.wallet.presentation.components.history.HistoryTabContent
 import com.sabrina.gooline.features.wallet.presentation.components.main.MainWalletTabContent
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun WalletScreenRoot(
     viewModel: WalletViewModel = hiltViewModel(),
@@ -111,6 +113,9 @@ fun WalletScreen(
     var showWithdrawSheet by remember { mutableStateOf(false) }
     val sheetState = rememberModalBottomSheetState()
     val pullToRefreshState = rememberPullToRefreshState()
+
+    var showAddCardSheet by remember { mutableStateOf(false) }
+    val addCardSheetState = rememberModalBottomSheetState()
 
     PullToRefreshBox(
         isRefreshing = state.isLoading,
@@ -209,10 +214,24 @@ fun WalletScreen(
                 )
 
                 WalletTab.CARDS -> CardsTabContent(
-                    onAddCardClick = { /* Handle card binding flow */ }
+                    cards = state.cards,
+                    onAddCardClick = { showAddCardSheet = true },
+                    onSetPrimaryClick = { cardId -> onIntent(WalletIntent.SetPrimaryCard(cardId)) },
+                    onDeleteCardClick = { cardId -> onIntent(WalletIntent.DeleteCard(cardId)) }
                 )
             }
         }
+    }
+
+    if (showAddCardSheet) {
+        AddCardBottomSheet(
+            sheetState = addCardSheetState,
+            onDismiss = { showAddCardSheet = false },
+            onAddCardConfirm = { cardNumber, expiry, cardholder ->
+                onIntent(WalletIntent.AddCard(cardNumber, expiry, cardholder))
+                showAddCardSheet = false
+            }
+        )
     }
 
     if (showWithdrawSheet) {

@@ -1,5 +1,6 @@
 package com.sabrina.gooline.features.wallet.presentation
 
+import com.sabrina.gooline.features.wallet.domain.BankCard
 import com.sabrina.gooline.features.wallet.domain.TransactionInfo
 
 data class WalletState(
@@ -8,6 +9,7 @@ data class WalletState(
     val weeklyGrowthPercentage: Int = 0,
     val selectionTab: WalletTab = WalletTab.MAIN,
     val transactions: List<TransactionInfo> =  emptyList(),
+    val cards: List<BankCard> = emptyList(),
     val isLoading: Boolean = false,
     val isWithdrawLoading: Boolean = false,
     val isLoadingMoreTransactions: Boolean = false,

@@ -3,6 +3,8 @@ package com.sabrina.gooline.features.wallet.presentation
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.sabrina.gooline.features.wallet.data.mapper.toDomain
+import com.sabrina.gooline.features.wallet.domain.BankCard
+import com.sabrina.gooline.features.wallet.domain.CardType
 import com.sabrina.gooline.features.wallet.domain.TransactionType
 import com.sabrina.gooline.features.wallet.domain.repository.WalletRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -13,6 +15,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import java.util.UUID
 import javax.inject.Inject
 
 @HiltViewModel
@@ -40,6 +43,9 @@ class WalletViewModel @Inject constructor(
             is WalletIntent.SelectedTab -> handleTabSelect(intent.tab)
             is WalletIntent.Withdraw -> executeWithdraw(intent.amount,intent.cardNumber)
             is WalletIntent.LoadMoreTransactions -> loadNextTransactionsPage()
+            is WalletIntent.AddCard -> handleAddCard(intent.cardNumber,intent.expiryDate,intent.cardholderName)
+            is WalletIntent.DeleteCard -> handleDeleteCard(intent.cardId)
+            is WalletIntent.SetPrimaryCard -> handleSetPrimaryCard(intent.cardId)
         }
     }
 
@@ -130,6 +136,52 @@ class WalletViewModel @Inject constructor(
             }.onFailure {
                 _state.update { it.copy(isLoadingMoreTransactions = false) }
             }
+        }
+    }
+
+    private fun handleAddCard(cardNumber: String, expiry: String, cardholder: String) {
+        val cardType = when {
+            cardNumber.startsWith("8600") -> CardType.UZCARD
+            cardNumber.startsWith("9860") -> CardType.HUMO
+            cardNumber.startsWith("4") -> CardType.VISA
+            else -> CardType.MASTERCARD
+        }
+
+        val maskedPan = "${cardNumber.take(4)} **** **** ${cardNumber.takeLast(4)}"
+        val isFirstCard = _state.value.cards.isEmpty()
+
+        val newCard = BankCard(
+            id = UUID.randomUUID().toString(),
+            panMasked = maskedPan,
+            cardholderName = cardholder,
+            expiryDate = expiry,
+            cardType = cardType,
+            isPrimary = isFirstCard
+        )
+
+        _state.update { currentState ->
+            currentState.copy(cards = currentState.cards + newCard)
+        }
+    }
+
+    private fun handleDeleteCard(cardId: String) {
+        _state.update { currentState ->
+            val updatedList = currentState.cards.filter { it.id != cardId }
+            val rebalancedList = if (updatedList.none { it.isPrimary } && updatedList.isNotEmpty()) {
+                updatedList.mapIndexed { index, card -> if (index == 0) card.copy(isPrimary = true) else card }
+            } else {
+                updatedList
+            }
+            currentState.copy(cards = rebalancedList)
+        }
+    }
+
+    private fun handleSetPrimaryCard(cardId: String) {
+        _state.update { currentState ->
+            val updatedList = currentState.cards.map { card ->
+                card.copy(isPrimary = card.id == cardId)
+            }
+            currentState.copy(cards = updatedList)
         }
     }
 }
