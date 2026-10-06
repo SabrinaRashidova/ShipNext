@@ -117,4 +117,6 @@ dependencies {
 
     testImplementation("com.squareup.okhttp3:mockwebserver:4.12.0")
 
+    implementation("com.google.code.gson:gson:2.11.0")
+
 }
