@@ -7,6 +7,7 @@ import com.sabrina.gooline.features.wallet.data.local.entity.BankCardEntity
 import com.sabrina.gooline.features.wallet.data.mapper.toDomain
 import com.sabrina.gooline.features.wallet.data.mapper.toEntity
 import com.sabrina.gooline.features.wallet.data.remote.dto.BankCardDto
+import com.sabrina.gooline.features.wallet.data.remote.dto.BankCardInsertDto
 import com.sabrina.gooline.features.wallet.domain.BankCard
 import com.sabrina.gooline.features.wallet.domain.repository.WalletRepository
 import io.github.jan.supabase.SupabaseClient
@@ -163,7 +164,6 @@ class WalletRepositoryImpl @Inject constructor(
             val currentUserId = supabaseClient.auth.currentUserOrNull()?.id
                 ?: throw IllegalStateException("User not authenticated")
 
-            // Determine card network type from BIN/Prefix
             val cardType = when {
                 cardNumber.startsWith("8600") -> "UZCARD"
                 cardNumber.startsWith("9860") -> "HUMO"
@@ -172,7 +172,6 @@ class WalletRepositoryImpl @Inject constructor(
                 else -> "UNKNOWN"
             }
 
-            // Create PCI-DSS compliant masked PAN
             val cleanPan = cardNumber.replace(" ", "")
             val maskedPan = if (cleanPan.length >= 16) {
                 "${cleanPan.take(4)} **** **** ${cleanPan.takeLast(4)}"
@@ -180,7 +179,6 @@ class WalletRepositoryImpl @Inject constructor(
                 cleanPan
             }
 
-            // Check if user currently has no saved cards to assign primary flag
             val hasExistingCards = supabaseClient.postgrest["bank_cards"]
                 .select {
                     filter { eq("user_id", currentUserId) }
@@ -189,23 +187,21 @@ class WalletRepositoryImpl @Inject constructor(
                 .isNotEmpty()
 
             val isPrimary = !hasExistingCards
-
             val cardId = UUID.randomUUID().toString()
 
-            // Map tokenized record for Supabase insertion
-            val newCardPayload = mapOf(
-                "id" to cardId,
-                "user_id" to currentUserId,
-                "masked_pan" to maskedPan,
-                "cardholder_name" to cardholderName.ifBlank { "CARD HOLDER" },
-                "expiry_date" to expiryDate,
-                "card_type" to cardType,
-                "is_primary" to isPrimary
+            // Pass strongly typed @Serializable DTO instead of mapOf<String, Any>
+            val newCardPayload = BankCardInsertDto(
+                id = cardId,
+                userId = currentUserId,
+                maskedPan = maskedPan,
+                cardholderName = cardholderName.ifBlank { "CARD HOLDER" },
+                expiryDate = expiryDate,
+                cardType = cardType,
+                isPrimary = isPrimary
             )
 
             supabaseClient.postgrest["bank_cards"].insert(newCardPayload)
 
-            // Cache tokenized entity locally in Room
             val entity = BankCardEntity(
                 id = cardId,
                 panMasked = maskedPan,

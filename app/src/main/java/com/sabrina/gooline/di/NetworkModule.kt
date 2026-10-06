@@ -2,8 +2,6 @@ package com.sabrina.gooline.di
 
 import com.sabrina.gooline.BuildConfig
 import com.sabrina.gooline.features.auth.data.session.RememberMeSessionManager
-import com.sabrina.gooline.features.auth.forgotpassword.data.PasswordRecoveryRepositoryImpl
-import com.sabrina.gooline.features.auth.forgotpassword.domain.PasswordRecoveryRepository
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -18,6 +16,7 @@ import io.github.jan.supabase.postgrest.postgrest
 import javax.inject.Singleton
 import io.github.jan.supabase.realtime.Realtime
 import io.github.jan.supabase.realtime.realtime
+import io.ktor.client.engine.okhttp.OkHttp
 
 @Module
 @InstallIn(SingletonComponent::class)
@@ -30,6 +29,8 @@ object NetworkModule {
             supabaseUrl = BuildConfig.SUPABASE_URL,
             supabaseKey = BuildConfig.SUPABASE_KEY
         ) {
+            httpEngine = OkHttp.create()
+
             install(Postgrest)
             install(Auth) {
                 autoLoadFromStorage = true
