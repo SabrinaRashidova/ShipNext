@@ -118,19 +118,12 @@ class WalletRepositoryImpl @Inject constructor(
         }
     }
 
-    /**
-     * Single Source of Truth (SSOT) stream.
-     * Maps tokenized Room entities directly to domain models for UI state emission.
-     */
     override fun getCardsStream(): Flow<List<BankCard>> {
         return bankCardDao.getCardsStream().map { entities ->
             entities.map { it.toDomain() }
         }
     }
 
-    /**
-     * Synchronizes tokenized bank card metadata from Supabase and caches locally in Room.
-     */
     override suspend fun syncCards(): Result<Unit> = runCatching {
         withContext(Dispatchers.IO) {
             val currentUserId = supabaseClient.auth.currentUserOrNull()?.id
@@ -148,13 +141,6 @@ class WalletRepositoryImpl @Inject constructor(
         }
     }
 
-    /**
-     * Production Tokenization Flow via Supabase:
-     * 1. Evaluates raw card prefix to determine card network type.
-     * 2. Masks card number (e.g. "8600 **** **** 1234").
-     * 3. Sends ONLY tokenized metadata to Supabase `bank_cards` table.
-     * 4. Updates local Room DB cache.
-     */
     override suspend fun addCard(
         cardNumber: String,
         expiryDate: String,
@@ -189,7 +175,6 @@ class WalletRepositoryImpl @Inject constructor(
             val isPrimary = !hasExistingCards
             val cardId = UUID.randomUUID().toString()
 
-            // Pass strongly typed @Serializable DTO instead of mapOf<String, Any>
             val newCardPayload = BankCardInsertDto(
                 id = cardId,
                 userId = currentUserId,
@@ -235,14 +220,12 @@ class WalletRepositoryImpl @Inject constructor(
             val currentUserId = supabaseClient.auth.currentUserOrNull()?.id
                 ?: throw IllegalStateException("User not authenticated")
 
-            // Reset primary flag for all user cards on backend
             supabaseClient.postgrest["bank_cards"].update(
                 mapOf("is_primary" to false)
             ) {
                 filter { eq("user_id", currentUserId) }
             }
 
-            // Set primary flag for target card on backend
             supabaseClient.postgrest["bank_cards"].update(
                 mapOf("is_primary" to true)
             ) {
@@ -252,7 +235,6 @@ class WalletRepositoryImpl @Inject constructor(
                 }
             }
 
-            // Sync change with local Room database
             bankCardDao.setPrimaryCard(cardId)
         }
     }
