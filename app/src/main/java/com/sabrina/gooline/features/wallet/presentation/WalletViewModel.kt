@@ -41,7 +41,8 @@ class WalletViewModel @Inject constructor(
 
     /**
      * Continuously collects card list updates from Room DB.
-     * UI state automatically recomposes whenever cards change locally or remotely.
+     * Whenever AddCardViewModel saves a newly verified card to Room,
+     * this stream automatically triggers and recomposes the UI in real time.
      */
     private fun observeBankCards() {
         repository.getCardsStream()
@@ -58,7 +59,6 @@ class WalletViewModel @Inject constructor(
             is WalletIntent.SelectedTab -> handleTabSelect(intent.tab)
             is WalletIntent.Withdraw -> executeWithdraw(intent.amount, intent.cardNumber)
             is WalletIntent.LoadMoreTransactions -> loadNextTransactionsPage()
-            is WalletIntent.AddCard -> handleAddCard(intent.cardNumber, intent.expiryDate, intent.cardholderName)
             is WalletIntent.DeleteCard -> handleDeleteCard(intent.cardId)
             is WalletIntent.SetPrimaryCard -> handleSetPrimaryCard(intent.cardId)
         }
@@ -154,23 +154,6 @@ class WalletViewModel @Inject constructor(
             }.onFailure {
                 _state.update { it.copy(isLoadingMoreTransactions = false) }
             }
-        }
-    }
-
-    private fun handleAddCard(cardNumber: String, expiry: String, cardholder: String) {
-        viewModelScope.launch {
-            _state.update { it.copy(isLoading = true) }
-
-            repository.addCard(cardNumber, expiry, cardholder)
-                .onSuccess {
-                    _state.update { it.copy(isLoading = false) }
-                }
-                .onFailure { error ->
-                    _state.update { it.copy(isLoading = false) }
-                    _eventChannel.send(
-                        WalletEvent.ShowError(error.localizedMessage ?: "Kartani saqlashda xatolik yuz berdi")
-                    )
-                }
         }
     }
 

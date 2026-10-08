@@ -2,7 +2,9 @@ package com.sabrina.gooline.features.wallet.presentation
 
 import android.icu.text.DecimalFormat
 import android.icu.text.DecimalFormatSymbols
+import android.os.Build
 import android.widget.Toast
+import androidx.annotation.RequiresApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -98,6 +100,7 @@ fun WalletScreenRoot(
     }
 }
 
+@RequiresApi(Build.VERSION_CODES.O)
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun WalletScreen(
@@ -225,12 +228,7 @@ fun WalletScreen(
 
     if (showAddCardSheet) {
         AddCardBottomSheet(
-            sheetState = addCardSheetState,
-            onDismiss = { showAddCardSheet = false },
-            onAddCardConfirm = { cardNumber, expiry, cardholder ->
-                onIntent(WalletIntent.AddCard(cardNumber, expiry, cardholder))
-                showAddCardSheet = false
-            }
+            onDismiss = { showAddCardSheet = false }
         )
     }
 

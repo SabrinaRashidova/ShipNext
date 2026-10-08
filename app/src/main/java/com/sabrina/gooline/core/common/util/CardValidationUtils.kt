@@ -44,11 +44,13 @@ object CardValidationUtils {
     // Validates MM/YY format and ensures card is not expired
     @RequiresApi(Build.VERSION_CODES.O)
     fun isValidExpiry(expiry: String): Boolean {
-        if (!expiry.matches(Regex("""^(0[1-9]|1[0-2])/[0-9]{2}$"""))) return false
+        val clean = expiry.filter { it.isDigit() }
+        if (clean.length != 4) return false
 
-        val parts = expiry.split("/")
-        val month = parts[0].toInt()
-        val year = 2000 + parts[1].toInt()
+        val month = clean.substring(0, 2).toIntOrNull() ?: return false
+        val year = 2000 + (clean.substring(2, 4).toIntOrNull() ?: return false)
+
+        if (month !in 1..12) return false
 
         val currentMonth = YearMonth.now()
         val cardMonth = YearMonth.of(year, month)
