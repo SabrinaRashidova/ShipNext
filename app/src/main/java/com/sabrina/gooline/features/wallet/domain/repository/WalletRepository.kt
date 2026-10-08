@@ -2,7 +2,7 @@ package com.sabrina.gooline.features.wallet.domain.repository
 
 import com.sabrina.gooline.features.wallet.data.dto.WalletDto
 import com.sabrina.gooline.features.wallet.data.dto.WalletTransactionDto
-import com.sabrina.gooline.features.wallet.domain.BankCard
+import com.sabrina.gooline.features.wallet.domain.model.BankCard
 import kotlinx.coroutines.flow.Flow
 
 interface WalletRepository {

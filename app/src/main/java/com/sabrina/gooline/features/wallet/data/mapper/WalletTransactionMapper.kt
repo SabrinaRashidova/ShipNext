@@ -1,7 +1,7 @@
 package com.sabrina.gooline.features.wallet.data.mapper
 
 import com.sabrina.gooline.features.wallet.data.dto.WalletTransactionDto
-import com.sabrina.gooline.features.wallet.domain.TransactionInfo
+import com.sabrina.gooline.features.wallet.domain.model.TransactionInfo
 import com.sabrina.gooline.features.wallet.domain.TransactionType
 
 fun WalletTransactionDto.toDomain(): TransactionInfo {

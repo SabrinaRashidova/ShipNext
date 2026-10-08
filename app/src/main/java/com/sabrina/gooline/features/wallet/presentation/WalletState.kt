@@ -1,7 +1,7 @@
 package com.sabrina.gooline.features.wallet.presentation
 
-import com.sabrina.gooline.features.wallet.domain.BankCard
-import com.sabrina.gooline.features.wallet.domain.TransactionInfo
+import com.sabrina.gooline.features.wallet.domain.model.BankCard
+import com.sabrina.gooline.features.wallet.domain.model.TransactionInfo
 
 data class WalletState(
     val balance: Double = 12400000.0,
