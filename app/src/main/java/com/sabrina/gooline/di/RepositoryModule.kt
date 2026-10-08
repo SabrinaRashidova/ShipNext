@@ -8,7 +8,9 @@ import com.sabrina.gooline.features.auth.forgotpassword.data.DemoPasswordRecover
 import com.sabrina.gooline.features.auth.forgotpassword.domain.PasswordRecoveryRepository
 import com.sabrina.gooline.features.orders.data.SupabaseOrdersRepositoryImpl
 import com.sabrina.gooline.features.orders.domain.OrdersRepository
+import com.sabrina.gooline.features.wallet.data.repository.FakePaymentGatewayImpl
 import com.sabrina.gooline.features.wallet.data.repository.WalletRepositoryImpl
+import com.sabrina.gooline.features.wallet.domain.repository.PaymentGatewayRepository
 import com.sabrina.gooline.features.wallet.domain.repository.WalletRepository
 import dagger.Binds
 import dagger.Module
@@ -49,6 +51,12 @@ abstract class RepositoryModule {
     abstract fun bindWalletRepository(
         walletRepositoryImpl: WalletRepositoryImpl
     ): WalletRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindPaymentGatewayRepository(
+        fakePaymentGatewayImpl: FakePaymentGatewayImpl
+    ): PaymentGatewayRepository
 }
 
 
