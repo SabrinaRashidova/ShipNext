@@ -28,6 +28,14 @@ class AddCardViewModel @Inject constructor(
     fun submitCard(cardNumber: String, expiryDate: String, cardHolderName: String) {
         val cleanPan = cardNumber.replace(" ","")
 
+        // Format raw digits "1029" into "10/29"
+        val cleanExpiry = expiryDate.filter { it.isDigit() }
+        val formattedExpiry = if (cleanExpiry.length == 4) {
+            "${cleanExpiry.substring(0, 2)}/${cleanExpiry.substring(2, 4)}"
+        } else {
+            expiryDate
+        }
+
         if (!CardValidationUtils.isValidLuhn(cleanPan)){
             _state.value = AddCardUiState.Error("Karta raqami noto'g'ri")
             return
@@ -40,7 +48,7 @@ class AddCardViewModel @Inject constructor(
 
         viewModelScope.launch {
             _state.value = AddCardUiState.SubmittingCard
-            paymentGatewayRepository.requestCardBindingOtp(cleanPan,expiryDate)
+            paymentGatewayRepository.requestCardBindingOtp(cleanPan,formattedExpiry)
                 .onSuccess { txId ->
                     _state.value = AddCardUiState.AwaitingOtp(transactionId = txId)
                 }
@@ -57,13 +65,21 @@ class AddCardViewModel @Inject constructor(
         expiryDate: String,
         cardholderName: String
     ){
+        // Format expiry date with slash before saving to Room/Repository
+        val cleanExpiry = expiryDate.filter { it.isDigit() }
+        val formattedExpiry = if (cleanExpiry.length == 4) {
+            "${cleanExpiry.substring(0, 2)}/${cleanExpiry.substring(2, 4)}"
+        } else {
+            expiryDate
+        }
+
         viewModelScope.launch {
             _state.value = AddCardUiState.VerifyingOtp
             when(val result = paymentGatewayRepository.verifyCardBindingOtp(transactionId,otpCode)) {
                 is OtpResult.Error -> _state.value = AddCardUiState.Error(result.message)
                 is OtpResult.InvalidOtp -> _state.value = AddCardUiState.Error("SMS kod noto'g'ri (Demo: 123456)")
                 is OtpResult.Success -> {
-                    walletRepository.addCard(cardNumber,expiryDate,cardholderName)
+                    walletRepository.addCard(cardNumber,formattedExpiry,cardholderName)
                         .onSuccess { _state.value = AddCardUiState.Success }
                         .onFailure { error-> _state.value = AddCardUiState.Error(error.localizedMessage ?: "Kartani saqlashda xatolik") }
                 }
