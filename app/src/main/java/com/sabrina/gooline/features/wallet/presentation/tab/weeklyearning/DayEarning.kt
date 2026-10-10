@@ -1,4 +1,4 @@
-package com.sabrina.gooline.features.wallet.presentation.components.weeklyearning
+package com.sabrina.gooline.features.wallet.presentation.tab.weeklyearning
 
 data class DayEarning(
     val dayLabel: String,

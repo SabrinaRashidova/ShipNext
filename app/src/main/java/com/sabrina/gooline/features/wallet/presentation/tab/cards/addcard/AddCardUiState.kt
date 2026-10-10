@@ -1,4 +1,4 @@
-package com.sabrina.gooline.features.wallet.presentation.components.cards.addcard
+package com.sabrina.gooline.features.wallet.presentation.tab.cards.addcard
 
 sealed interface AddCardUiState {
     data object Idle : AddCardUiState

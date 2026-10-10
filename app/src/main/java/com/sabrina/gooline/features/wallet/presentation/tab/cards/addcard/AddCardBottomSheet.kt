@@ -1,4 +1,4 @@
-package com.sabrina.gooline.features.wallet.presentation.components.cards.addcard
+package com.sabrina.gooline.features.wallet.presentation.tab.cards.addcard
 
 import android.os.Build
 import android.widget.Toast

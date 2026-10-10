@@ -1,4 +1,4 @@
-package com.sabrina.gooline.features.wallet.presentation.components.history
+package com.sabrina.gooline.features.wallet.presentation.tab.history
 
 import android.icu.text.DecimalFormat
 import androidx.compose.foundation.layout.Arrangement
@@ -22,7 +22,7 @@ import androidx.compose.ui.unit.sp
 import com.sabrina.gooline.core.theme.GooLineBackgroundDarker
 import com.sabrina.gooline.core.theme.TextSecondary
 import com.sabrina.gooline.features.wallet.domain.model.TransactionInfo
-import com.sabrina.gooline.features.wallet.presentation.components.TransactionItemRow
+import com.sabrina.gooline.features.wallet.presentation.tab.TransactionItemRow
 
 @Composable
 fun HistoryTabContent(

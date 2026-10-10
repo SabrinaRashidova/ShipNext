@@ -1,4 +1,4 @@
-package com.sabrina.gooline.features.wallet.presentation.components.cards
+package com.sabrina.gooline.features.wallet.presentation.tab.cards
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement

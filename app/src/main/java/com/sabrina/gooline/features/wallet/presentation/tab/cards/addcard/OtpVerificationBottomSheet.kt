@@ -1,4 +1,4 @@
-package com.sabrina.gooline.features.wallet.presentation.components.cards.addcard
+package com.sabrina.gooline.features.wallet.presentation.tab.cards.addcard
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer

@@ -51,12 +51,12 @@ import com.sabrina.gooline.core.theme.GooLineBackground
 import com.sabrina.gooline.core.theme.GooLineBackgroundDarker
 import com.sabrina.gooline.core.theme.GooLineSecondary
 import com.sabrina.gooline.core.theme.GooLineWarningAmber
-import com.sabrina.gooline.features.wallet.presentation.components.TabButton
-import com.sabrina.gooline.features.wallet.presentation.components.WithdrawBottomSheet
-import com.sabrina.gooline.features.wallet.presentation.components.cards.CardsTabContent
-import com.sabrina.gooline.features.wallet.presentation.components.cards.addcard.AddCardBottomSheet
-import com.sabrina.gooline.features.wallet.presentation.components.history.HistoryTabContent
-import com.sabrina.gooline.features.wallet.presentation.components.main.MainWalletTabContent
+import com.sabrina.gooline.features.wallet.presentation.tab.TabButton
+import com.sabrina.gooline.features.wallet.presentation.tab.WithdrawBottomSheet
+import com.sabrina.gooline.features.wallet.presentation.tab.cards.CardsTabContent
+import com.sabrina.gooline.features.wallet.presentation.tab.cards.addcard.AddCardBottomSheet
+import com.sabrina.gooline.features.wallet.presentation.tab.history.HistoryTabContent
+import com.sabrina.gooline.features.wallet.presentation.tab.main.MainWalletTabContent
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
