@@ -47,7 +47,16 @@ class WalletViewModel @Inject constructor(
     private fun observeBankCards() {
         repository.getCardsStream()
             .onEach { cardList ->
-                _state.update { it.copy(cards = cardList) }
+                _state.update { currentState ->
+                    // If there are no cards left in the wallet, reset balance to 0.0
+                    // Otherwise, keep/use the main fetched wallet balance
+                    val updatedBalance = if (cardList.isEmpty()) 0.0 else currentState.balance
+
+                    currentState.copy(
+                        cards = cardList,
+                        balance = updatedBalance
+                    )
+                }
             }
             .launchIn(viewModelScope)
     }
@@ -117,18 +126,28 @@ class WalletViewModel @Inject constructor(
     }
 
     private fun executeWithdraw(amount: Double, cardNumber: String) {
+        if (amount <= 0 || amount > _state.value.balance) {
+            viewModelScope.launch {
+                _eventChannel.send(WalletEvent.ShowError("Mablag' yetarli emas"))
+            }
+            return
+        }
+
         viewModelScope.launch {
             _state.update { it.copy(isWithdrawLoading = true) }
 
-            repository.withdrawFunds(amount, cardNumber)
+            repository.withdrawFunds(amount = amount, cardNumber = cardNumber)
                 .onSuccess {
                     _state.update { it.copy(isWithdrawLoading = false) }
                     _eventChannel.send(WalletEvent.WithdrawSuccess)
+
                     loadWalletData()
                 }
                 .onFailure { error ->
                     _state.update { it.copy(isWithdrawLoading = false) }
-                    _eventChannel.send(WalletEvent.ShowError(error.localizedMessage ?: "O'tkazma amalga oshmadi"))
+                    _eventChannel.send(
+                        WalletEvent.ShowError(error.localizedMessage ?: "Mablag' yechib olishda xatolik")
+                    )
                 }
         }
     }

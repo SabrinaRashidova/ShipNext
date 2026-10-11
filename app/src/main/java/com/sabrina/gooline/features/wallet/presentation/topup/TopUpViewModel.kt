@@ -5,7 +5,6 @@ import androidx.lifecycle.viewModelScope
 import com.sabrina.gooline.features.wallet.domain.repository.WalletRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -49,10 +48,13 @@ class TopUpViewModel @Inject constructor(
         val currentState = _state.value
         if (!currentState.isValidAmount || currentState.isLoading) return
 
+     //set loading before launching so rapid taps cannot start duplicate top-ups.
+        _state.update { it.copy(isLoading = true, errorMessage = null) }
         viewModelScope.launch {
-            _state.update { it.copy(isLoading = true, errorMessage = null) }
-
-            walletRepository.topUpBalance(currentState.parsedAmount,currentState.selectedProvider.displayName)
+            walletRepository.topUpBalance(
+                currentState.parsedAmount,
+                currentState.selectedProvider.displayName
+            )
                 .onSuccess {
                     _state.update { it.copy(isLoading = false) }
                     _events.send(TopUpEvent.PaymentSuccess)

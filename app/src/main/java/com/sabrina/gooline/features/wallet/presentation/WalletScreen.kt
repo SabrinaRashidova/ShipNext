@@ -58,6 +58,7 @@ import com.sabrina.gooline.features.wallet.presentation.tab.cards.addcard.AddCar
 import com.sabrina.gooline.features.wallet.presentation.tab.history.HistoryTabContent
 import com.sabrina.gooline.features.wallet.presentation.tab.main.MainWalletTabContent
 
+@RequiresApi(Build.VERSION_CODES.O)
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun WalletScreenRoot(

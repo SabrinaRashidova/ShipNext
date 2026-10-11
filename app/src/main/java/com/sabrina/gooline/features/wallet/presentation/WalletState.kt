@@ -4,7 +4,7 @@ import com.sabrina.gooline.features.wallet.domain.model.BankCard
 import com.sabrina.gooline.features.wallet.domain.model.TransactionInfo
 
 data class WalletState(
-    val balance: Double = 12400000.0,
+    val balance: Double = 0.0,
     val currency: String = "UZS",
     val weeklyGrowthPercentage: Int = 0,
     val selectionTab: WalletTab = WalletTab.MAIN,
