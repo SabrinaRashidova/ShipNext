@@ -6,7 +6,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.sabrina.gooline.core.common.util.CardValidationUtils
 import com.sabrina.gooline.features.wallet.domain.repository.PaymentGatewayRepository
-import com.sabrina.gooline.features.wallet.domain.repository.WalletRepository
+import com.sabrina.gooline.features.wallet.domain.repository.BankCardRepository
 import com.sabrina.gooline.features.wallet.domain.result.OtpResult
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -18,7 +18,8 @@ import javax.inject.Inject
 @HiltViewModel
 class AddCardViewModel @Inject constructor(
     private val paymentGatewayRepository: PaymentGatewayRepository,
-    private val walletRepository: WalletRepository
+    // card binding/saving now depends on the card-specific repository boundary.
+    private val bankCardRepository: BankCardRepository
 ) : ViewModel(){
 
     private val _state = MutableStateFlow<AddCardUiState>(AddCardUiState.Idle)
@@ -79,7 +80,7 @@ class AddCardViewModel @Inject constructor(
                 is OtpResult.Error -> _state.value = AddCardUiState.Error(result.message)
                 is OtpResult.InvalidOtp -> _state.value = AddCardUiState.Error("SMS kod noto'g'ri (Demo: 123456)")
                 is OtpResult.Success -> {
-                    walletRepository.addCard(cardNumber,formattedExpiry,cardholderName)
+                    bankCardRepository.addCard(cardNumber,formattedExpiry,cardholderName)
                         .onSuccess { _state.value = AddCardUiState.Success }
                         .onFailure { error-> _state.value = AddCardUiState.Error(error.localizedMessage ?: "Kartani saqlashda xatolik") }
                 }

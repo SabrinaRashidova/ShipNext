@@ -2,7 +2,7 @@ package com.sabrina.gooline.di
 
 import android.content.Context
 import androidx.room.Room
-import com.sabrina.gooline.core.data.local.AppDatabase
+import com.sabrina.gooline.features.wallet.data.local.WalletDatabase
 import com.sabrina.gooline.features.wallet.data.local.dao.BankCardDao
 import dagger.Module
 import dagger.Provides
@@ -17,20 +17,22 @@ object DatabaseModule {
 
     @Provides
     @Singleton
-    fun provideAppDatabase(
+    fun provideWalletDatabase(
         @ApplicationContext context: Context
-    ): AppDatabase {
+    ): WalletDatabase {
         return Room.databaseBuilder(
             context,
-            AppDatabase::class.java,
+            WalletDatabase::class.java,
             "gooline_database.db"
         )
+        // preserve existing installations while adding account-scoped card rows.
+            .addMigrations(WalletDatabase.MIGRATION_1_2)
             .build()
     }
 
     @Provides
     @Singleton
-    fun provideBankCardDao(database: AppDatabase): BankCardDao {
+    fun provideBankCardDao(database: WalletDatabase): BankCardDao {
         return database.bankCardDao()
     }
 }

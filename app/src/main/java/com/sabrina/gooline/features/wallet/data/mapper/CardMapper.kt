@@ -5,9 +5,10 @@ import com.sabrina.gooline.features.wallet.data.dto.BankCardDto
 import com.sabrina.gooline.features.wallet.domain.model.BankCard
 import com.sabrina.gooline.features.wallet.domain.CardType
 
-fun BankCardDto.toEntity(): BankCardEntity {
+fun BankCardDto.toEntity(userId: String): BankCardEntity {
     return BankCardEntity(
         id = cardId,
+        userId = userId,
         panMasked = maskedPan,
         cardholderName = cardholderName,
         expiryDate = expiryDate,

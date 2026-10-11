@@ -26,10 +26,6 @@ fun TopUpScreenRoot(
                 is TopUpEvent.ShowError -> {
                     Toast.makeText(context,event.message, Toast.LENGTH_LONG).show()
                 }
-                TopUpEvent.PaymentSuccess -> {
-                    Toast.makeText(context, "Balans muvaffaqiyatli to'ldirildi", Toast.LENGTH_SHORT).show()
-                    onBackClick()
-                }
             }
         }
     }

@@ -2,8 +2,8 @@ package com.sabrina.gooline.features.wallet.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.sabrina.gooline.features.wallet.data.mapper.toDomain
 import com.sabrina.gooline.features.wallet.domain.TransactionType
+import com.sabrina.gooline.features.wallet.domain.repository.BankCardRepository
 import com.sabrina.gooline.features.wallet.domain.repository.WalletRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
@@ -20,6 +20,7 @@ import javax.inject.Inject
 @HiltViewModel
 class WalletViewModel @Inject constructor(
     private val repository: WalletRepository,
+    private val bankCardRepository: BankCardRepository,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(WalletState())
@@ -45,18 +46,10 @@ class WalletViewModel @Inject constructor(
      * this stream automatically triggers and recomposes the UI in real time.
      */
     private fun observeBankCards() {
-        repository.getCardsStream()
+        bankCardRepository.observeCards()
             .onEach { cardList ->
-                _state.update { currentState ->
-                    // If there are no cards left in the wallet, reset balance to 0.0
-                    // Otherwise, keep/use the main fetched wallet balance
-                    val updatedBalance = if (cardList.isEmpty()) 0.0 else currentState.balance
-
-                    currentState.copy(
-                        cards = cardList,
-                        balance = updatedBalance
-                    )
-                }
+                // Codex change: card-list changes must never mutate the independent wallet balance.
+                _state.update { it.copy(cards = cardList) }
             }
             .launchIn(viewModelScope)
     }
@@ -66,7 +59,7 @@ class WalletViewModel @Inject constructor(
             is WalletIntent.LoadWalletData -> loadWalletData()
             is WalletIntent.RefreshWalletData -> refreshWalletData()
             is WalletIntent.SelectedTab -> handleTabSelect(intent.tab)
-            is WalletIntent.Withdraw -> executeWithdraw(intent.amount, intent.cardNumber)
+            is WalletIntent.Withdraw -> executeWithdraw(intent.amount, intent.cardId)
             is WalletIntent.LoadMoreTransactions -> loadNextTransactionsPage()
             is WalletIntent.DeleteCard -> handleDeleteCard(intent.cardId)
             is WalletIntent.SetPrimaryCard -> handleSetPrimaryCard(intent.cardId)
@@ -78,20 +71,25 @@ class WalletViewModel @Inject constructor(
     }
 
     private fun loadWalletData() {
+        if (_state.value.isLoading) return
         viewModelScope.launch {
             _state.update { it.copy(isLoading = true, error = null) }
 
             currentPage = 1
 
             // Sync remote bank cards into local Room DB cache
-            repository.syncCards()
+            bankCardRepository.syncCards().onFailure { error ->
+                _eventChannel.send(
+                    WalletEvent.ShowError(error.localizedMessage ?: "Kartalarni sinxronlashda xatolik")
+                )
+            }
 
             val walletResult = repository.fetchWallet()
             val transactionResult = repository.fetchTransactions(page = currentPage, pageSize = pageSize)
 
             if (walletResult.isSuccess && transactionResult.isSuccess) {
                 val wallet = walletResult.getOrThrow()
-                val initialTransactions = transactionResult.getOrThrow().map { it.toDomain() }
+                val initialTransactions = transactionResult.getOrThrow()
 
                 val incomeSum = initialTransactions.filter { it.type == TransactionType.INCOME }.sumOf { it.amount }
                 val calculatedGrowth = if (wallet.balance > 0) ((incomeSum / wallet.balance) * 100).toInt().coerceIn(1, 99) else 12
@@ -125,21 +123,27 @@ class WalletViewModel @Inject constructor(
         loadWalletData()
     }
 
-    private fun executeWithdraw(amount: Double, cardNumber: String) {
+    private fun executeWithdraw(amount: Double, cardId: String) {
+        if (_state.value.isWithdrawLoading) return
         if (amount <= 0 || amount > _state.value.balance) {
             viewModelScope.launch {
-                _eventChannel.send(WalletEvent.ShowError("Mablag' yetarli emas"))
+                _eventChannel.send(
+                    WalletEvent.ShowError(
+                        if (amount <= 0) "Summani to'g'ri kiriting" else "Mablag' yetarli emas"
+                    )
+                )
             }
             return
         }
 
+        // set the guard before launch so double taps cannot enqueue duplicate withdrawals.
+        _state.update { it.copy(isWithdrawLoading = true) }
         viewModelScope.launch {
-            _state.update { it.copy(isWithdrawLoading = true) }
-
-            repository.withdrawFunds(amount = amount, cardNumber = cardNumber)
+            repository.withdrawFunds(amount = amount, cardId = cardId)
                 .onSuccess {
                     _state.update { it.copy(isWithdrawLoading = false) }
-                    _eventChannel.send(WalletEvent.WithdrawSuccess)
+                    //  the atomic operation only records a pending payout request.
+                    _eventChannel.send(WalletEvent.WithdrawRequestCreated)
 
                     loadWalletData()
                 }
@@ -155,13 +159,13 @@ class WalletViewModel @Inject constructor(
     private fun loadNextTransactionsPage() {
         if (_state.value.isLoadingMoreTransactions || _state.value.isEndReached) return
 
+        //synchronously claim the next-page load before launching its request.
+        _state.update { it.copy(isLoadingMoreTransactions = true) }
         viewModelScope.launch {
-            _state.update { it.copy(isLoadingMoreTransactions = true) }
-
             val nextPage = currentPage + 1
             val result = repository.fetchTransactions(page = nextPage, pageSize = pageSize)
             result.onSuccess { dtoList ->
-                val nextItems = dtoList.map { it.toDomain() }
+                val nextItems = dtoList
                 currentPage = nextPage
                 _state.update {
                     it.copy(
@@ -170,15 +174,18 @@ class WalletViewModel @Inject constructor(
                         isEndReached = nextItems.size < pageSize
                     )
                 }
-            }.onFailure {
+            }.onFailure { error ->
                 _state.update { it.copy(isLoadingMoreTransactions = false) }
+                _eventChannel.send(
+                    WalletEvent.ShowError(error.localizedMessage ?: "Tarixni yuklab bo'lmadi")
+                )
             }
         }
     }
 
     private fun handleDeleteCard(cardId: String) {
         viewModelScope.launch {
-            repository.deleteCard(cardId)
+            bankCardRepository.deleteCard(cardId)
                 .onFailure { error ->
                     _eventChannel.send(
                         WalletEvent.ShowError(error.localizedMessage ?: "Kartani o'chirishda xatolik yuz berdi")
@@ -189,7 +196,7 @@ class WalletViewModel @Inject constructor(
 
     private fun handleSetPrimaryCard(cardId: String) {
         viewModelScope.launch {
-            repository.setPrimaryCard(cardId)
+            bankCardRepository.setPrimaryCard(cardId)
                 .onFailure { error ->
                     _eventChannel.send(
                         WalletEvent.ShowError(error.localizedMessage ?: "Asosiy kartani o'zgartirishda xatolik yuz berdi")

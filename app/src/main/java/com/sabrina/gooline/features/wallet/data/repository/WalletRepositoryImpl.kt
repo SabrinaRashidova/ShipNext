@@ -2,240 +2,66 @@ package com.sabrina.gooline.features.wallet.data.repository
 
 import com.sabrina.gooline.features.wallet.data.dto.WalletDto
 import com.sabrina.gooline.features.wallet.data.dto.WalletTransactionDto
-import com.sabrina.gooline.features.wallet.data.local.dao.BankCardDao
-import com.sabrina.gooline.features.wallet.data.local.entity.BankCardEntity
 import com.sabrina.gooline.features.wallet.data.mapper.toDomain
-import com.sabrina.gooline.features.wallet.data.mapper.toEntity
-import com.sabrina.gooline.features.wallet.data.dto.BankCardDto
-import com.sabrina.gooline.features.wallet.data.dto.BankCardInsertDto
-import com.sabrina.gooline.features.wallet.domain.model.BankCard
+import com.sabrina.gooline.features.wallet.domain.model.TransactionInfo
+import com.sabrina.gooline.features.wallet.domain.model.WalletAccount
 import com.sabrina.gooline.features.wallet.domain.repository.WalletRepository
 import io.github.jan.supabase.SupabaseClient
 import io.github.jan.supabase.auth.auth
 import io.github.jan.supabase.postgrest.postgrest
 import io.github.jan.supabase.postgrest.query.Order
+import io.github.jan.supabase.postgrest.rpc
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
-import java.util.UUID
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.put
 import javax.inject.Inject
 
 class WalletRepositoryImpl @Inject constructor(
-    private val supabaseClient: SupabaseClient,
-    private val bankCardDao: BankCardDao
+    private val supabaseClient: SupabaseClient
 ) : WalletRepository {
 
-    override suspend fun fetchWallet(): Result<WalletDto> = runCatching {
-        val currentUserId = supabaseClient.auth.currentUserOrNull()?.id
+    override suspend fun fetchWallet(): Result<WalletAccount> = runCatching {
+        val userId = supabaseClient.auth.currentUserOrNull()?.id
             ?: throw IllegalStateException("User not authenticated")
-
         supabaseClient.postgrest["wallets"]
-            .select {
-                filter { eq("user_id", currentUserId) }
-            }
+            .select { filter { eq("user_id", userId) } }
             .decodeSingle<WalletDto>()
+            .toDomain()
     }
 
     override suspend fun fetchTransactions(
         page: Int,
-        pageSize: Int,
-    ): Result<List<WalletTransactionDto>> = runCatching {
-        val currentUserId = supabaseClient.auth.currentUserOrNull()?.id
+        pageSize: Int
+    ): Result<List<TransactionInfo>> = runCatching {
+        require(page > 0 && pageSize > 0) { "Page and page size must be positive" }
+        val userId = supabaseClient.auth.currentUserOrNull()?.id
             ?: throw IllegalStateException("User not authenticated")
-
         val fromIndex = (page - 1) * pageSize
         val toIndex = fromIndex + pageSize - 1
-
         supabaseClient.postgrest["wallet_transactions"]
             .select {
-                filter { eq("user_id", currentUserId) }
+                filter { eq("user_id", userId) }
                 order("created_at", order = Order.DESCENDING)
                 range(fromIndex.toLong(), toIndex.toLong())
             }
             .decodeList<WalletTransactionDto>()
+            .map { it.toDomain() }
     }
 
-    override suspend fun withdrawFunds(
-        amount: Double,
-        cardNumber: String,
-    ): Result<Unit> = runCatching {
+    override suspend fun withdrawFunds(amount: Double, cardId: String): Result<Unit> = runCatching {
+        require(amount > 0) { "Withdrawal amount must be positive" }
         withContext(Dispatchers.IO) {
-            val currentUserId = supabaseClient.auth.currentUserOrNull()?.id
+            supabaseClient.auth.currentUserOrNull()?.id
                 ?: throw IllegalStateException("User not authenticated")
-            val wallet = fetchWallet().getOrThrow()
-            if (wallet.balance < amount) {
-                throw IllegalStateException("Mablag' yetarli emas")
-            }
-            val updatedBalance = wallet.balance - amount
-
-            supabaseClient.postgrest["wallets"].update(
-                mapOf("balance" to updatedBalance)
-            ) {
-                filter { eq("id", wallet.id) }
-            }
-
-            supabaseClient.postgrest["wallet_transactions"].insert(
-                mapOf(
-                    "wallet_id" to wallet.id,
-                    "user_id" to currentUserId,
-                    "title" to "Pul yechib olish ($cardNumber)",
-                    "amount" to -amount,
-                    "type" to "FEE",
-                    "status" to "Muvaffaqiyatli"
-                )
-            )
-        }
-    }
-
-    override suspend fun topUpBalance(
-        amount: Long,
-        provider: String,
-    ): Result<Unit> = runCatching {
-        withContext(Dispatchers.IO) {
-            val currentUserId = supabaseClient.auth.currentUserOrNull()?.id
-                ?: throw IllegalStateException("User not authenticated")
-
-            val wallet = fetchWallet().getOrThrow()
-            val updatedBalance = wallet.balance + amount
-
-            supabaseClient.postgrest["wallets"].update(
-                mapOf("balance" to updatedBalance)
-            ) {
-                filter { eq("id", wallet.id) }
-            }
-
-            supabaseClient.postgrest["wallet_transactions"].insert(
-                mapOf(
-                    "wallet_id" to wallet.id,
-                    "user_id" to currentUserId,
-                    "title" to "Balans to'ldirildi ($provider)",
-                    "amount" to amount.toDouble(),
-                    "type" to "INCOME",
-                    "status" to "Muvaffaqiyatli"
-                )
-            )
-        }
-    }
-
-    override fun getCardsStream(): Flow<List<BankCard>> {
-        return bankCardDao.getCardsStream().map { entities ->
-            entities.map { it.toDomain() }
-        }
-    }
-
-    override suspend fun syncCards(): Result<Unit> = runCatching {
-        withContext(Dispatchers.IO) {
-            val currentUserId = supabaseClient.auth.currentUserOrNull()?.id
-                ?: throw IllegalStateException("User not authenticated")
-
-            val remoteCards = supabaseClient.postgrest["bank_cards"]
-                .select {
-                    filter { eq("user_id", currentUserId) }
+            //  the migration performs balance check, debit and ledger insert atomically.
+            supabaseClient.postgrest.rpc(
+                "wallet_withdraw_atomic",
+                buildJsonObject {
+                    put("p_amount", amount)
+                    put("p_card_id", cardId)
                 }
-                .decodeList<BankCardDto>()
-
-            val entities = remoteCards.map { it.toEntity() }
-            bankCardDao.clearAll()
-            bankCardDao.insertCards(entities)
-        }
-    }
-
-    override suspend fun addCard(
-        cardNumber: String,
-        expiryDate: String,
-        cardholderName: String,
-    ): Result<Unit> = runCatching {
-        withContext(Dispatchers.IO) {
-            val currentUserId = supabaseClient.auth.currentUserOrNull()?.id
-                ?: throw IllegalStateException("User not authenticated")
-
-            val cardType = when {
-                cardNumber.startsWith("8600") -> "UZCARD"
-                cardNumber.startsWith("9860") -> "HUMO"
-                cardNumber.startsWith("4") -> "VISA"
-                cardNumber.startsWith("5") -> "MASTERCARD"
-                else -> "UNKNOWN"
-            }
-
-            val cleanPan = cardNumber.replace(" ", "")
-            val maskedPan = if (cleanPan.length >= 16) {
-                "${cleanPan.take(4)} **** **** ${cleanPan.takeLast(4)}"
-            } else {
-                cleanPan
-            }
-
-            val hasExistingCards = supabaseClient.postgrest["bank_cards"]
-                .select {
-                    filter { eq("user_id", currentUserId) }
-                }
-                .decodeList<BankCardDto>()
-                .isNotEmpty()
-
-            val isPrimary = !hasExistingCards
-            val cardId = UUID.randomUUID().toString()
-
-            val newCardPayload = BankCardInsertDto(
-                id = cardId,
-                userId = currentUserId,
-                maskedPan = maskedPan,
-                cardholderName = cardholderName.ifBlank { "CARD HOLDER" },
-                expiryDate = expiryDate,
-                cardType = cardType,
-                isPrimary = isPrimary
             )
-
-            supabaseClient.postgrest["bank_cards"].insert(newCardPayload)
-
-            val entity = BankCardEntity(
-                id = cardId,
-                panMasked = maskedPan,
-                cardholderName = cardholderName,
-                expiryDate = expiryDate,
-                cardType = cardType,
-                isPrimary = isPrimary
-            )
-            bankCardDao.insertCard(entity)
-        }
-    }
-
-    override suspend fun deleteCard(cardId: String): Result<Unit> = runCatching {
-        withContext(Dispatchers.IO) {
-            val currentUserId = supabaseClient.auth.currentUserOrNull()?.id
-                ?: throw IllegalStateException("User not authenticated")
-
-            supabaseClient.postgrest["bank_cards"].delete {
-                filter {
-                    eq("id", cardId)
-                    eq("user_id", currentUserId)
-                }
-            }
-
-            bankCardDao.deleteCardById(cardId)
-        }
-    }
-
-    override suspend fun setPrimaryCard(cardId: String): Result<Unit> = runCatching {
-        withContext(Dispatchers.IO) {
-            val currentUserId = supabaseClient.auth.currentUserOrNull()?.id
-                ?: throw IllegalStateException("User not authenticated")
-
-            supabaseClient.postgrest["bank_cards"].update(
-                mapOf("is_primary" to false)
-            ) {
-                filter { eq("user_id", currentUserId) }
-            }
-
-            supabaseClient.postgrest["bank_cards"].update(
-                mapOf("is_primary" to true)
-            ) {
-                filter {
-                    eq("id", cardId)
-                    eq("user_id", currentUserId)
-                }
-            }
-
-            bankCardDao.setPrimaryCard(cardId)
         }
     }
 }

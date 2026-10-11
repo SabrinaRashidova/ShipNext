@@ -49,6 +49,7 @@ import com.sabrina.gooline.core.theme.GooLineCardIconBackground
 import com.sabrina.gooline.core.theme.GooLineError
 import com.sabrina.gooline.core.theme.GooLineSecondary
 import com.sabrina.gooline.core.theme.TextSecondary
+import com.sabrina.gooline.features.wallet.domain.model.BankCard
 import java.text.DecimalFormat
 import java.text.DecimalFormatSymbols
 
@@ -57,12 +58,13 @@ import java.text.DecimalFormatSymbols
 fun WithdrawBottomSheet(
     sheetState: SheetState,
     currentBalance: Double,
+    cards: List<BankCard>,
     currency: String,
     onDismiss: () -> Unit,
-    onConfirmWithdraw: (amount: Double, cardNumber: String) -> Unit
+    onConfirmWithdraw: (amount: Double, cardId: String) -> Unit
 ) {
     var amountText by remember { mutableStateOf("") }
-    var cardNumber by remember { mutableStateOf("8600 **** **** 4321") }
+    val selectedCard = cards.firstOrNull { it.isPrimary } ?: cards.firstOrNull()
 
     val decimalFormatter = remember {
         DecimalFormat("#,###", DecimalFormatSymbols().apply { groupingSeparator = ' ' })
@@ -70,7 +72,7 @@ fun WithdrawBottomSheet(
 
     val parsedAmount = amountText.toDoubleOrNull() ?: 0.0
     val isExceedingBalance = parsedAmount > currentBalance
-    val isValidAmount = parsedAmount > 0 && !isExceedingBalance
+    val isValidAmount = parsedAmount > 0 && !isExceedingBalance && selectedCard != null
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -122,17 +124,17 @@ fun WithdrawBottomSheet(
                 }
                 Spacer(modifier = Modifier.width(12.dp))
                 Column {
-                    Text(
-                        text = stringResource(id = R.string.card_type_default),
-                        color = Color.White,
-                        fontSize = 14.sp,
-                        fontWeight = FontWeight.Bold
-                    )
-                    Text(
-                        text = cardNumber,
-                        color = TextSecondary,
-                        fontSize = 12.sp
-                    )
+                    if (selectedCard == null) {
+                        Text("Avval bank kartasini qo'shing", color = GooLineError, fontSize = 13.sp)
+                    } else {
+                        Text(
+                            text = if (selectedCard.isPrimary) "Asosiy karta" else "Bank kartasi",
+                            color = Color.White,
+                            fontSize = 14.sp,
+                            fontWeight = FontWeight.Bold
+                        )
+                        Text(text = selectedCard.panMasked, color = TextSecondary, fontSize = 12.sp)
+                    }
                 }
             }
 
@@ -200,7 +202,7 @@ fun WithdrawBottomSheet(
             Spacer(modifier = Modifier.height(24.dp))
 
             Button(
-                onClick = { onConfirmWithdraw(parsedAmount, cardNumber) },
+                onClick = { selectedCard?.let { onConfirmWithdraw(parsedAmount, it.id) } },
                 enabled = isValidAmount,
                 modifier = Modifier
                     .fillMaxWidth()

@@ -9,9 +9,13 @@ import com.sabrina.gooline.features.auth.forgotpassword.domain.PasswordRecoveryR
 import com.sabrina.gooline.features.orders.data.SupabaseOrdersRepositoryImpl
 import com.sabrina.gooline.features.orders.domain.OrdersRepository
 import com.sabrina.gooline.features.wallet.data.repository.FakePaymentGatewayImpl
+import com.sabrina.gooline.features.wallet.data.repository.BankCardRepositoryImpl
+import com.sabrina.gooline.features.wallet.data.repository.UnconfiguredTopUpCheckoutRepository
 import com.sabrina.gooline.features.wallet.data.repository.WalletRepositoryImpl
+import com.sabrina.gooline.features.wallet.domain.repository.BankCardRepository
 import com.sabrina.gooline.features.wallet.domain.repository.PaymentGatewayRepository
 import com.sabrina.gooline.features.wallet.domain.repository.WalletRepository
+import com.sabrina.gooline.features.wallet.domain.repository.TopUpCheckoutRepository
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -51,6 +55,20 @@ abstract class RepositoryModule {
     abstract fun bindWalletRepository(
         walletRepositoryImpl: WalletRepositoryImpl
     ): WalletRepository
+
+    //  keep saved-card persistence independent from wallet balance and ledger operations.
+    @Binds
+    @Singleton
+    abstract fun bindBankCardRepository(
+        bankCardRepositoryImpl: BankCardRepositoryImpl
+    ): BankCardRepository
+
+    //  keep checkout integration explicit and unavailable until a real provider is configured.
+    @Binds
+    @Singleton
+    abstract fun bindTopUpCheckoutRepository(
+        implementation: UnconfiguredTopUpCheckoutRepository
+    ): TopUpCheckoutRepository
 
     @Binds
     @Singleton

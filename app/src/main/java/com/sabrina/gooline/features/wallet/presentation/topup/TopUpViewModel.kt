@@ -2,7 +2,7 @@ package com.sabrina.gooline.features.wallet.presentation.topup
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.sabrina.gooline.features.wallet.domain.repository.WalletRepository
+import com.sabrina.gooline.features.wallet.domain.repository.TopUpCheckoutRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -15,7 +15,7 @@ import javax.inject.Inject
 
 @HiltViewModel
 class TopUpViewModel @Inject constructor(
-    private val walletRepository: WalletRepository
+    private val topUpCheckoutRepository: TopUpCheckoutRepository
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(TopUpState())
@@ -48,16 +48,17 @@ class TopUpViewModel @Inject constructor(
         val currentState = _state.value
         if (!currentState.isValidAmount || currentState.isLoading) return
 
-     //set loading before launching so rapid taps cannot start duplicate top-ups.
+        // mark loading before launch so rapid taps cannot start duplicate checkout requests.
         _state.update { it.copy(isLoading = true, errorMessage = null) }
         viewModelScope.launch {
-            walletRepository.topUpBalance(
+            topUpCheckoutRepository.createCheckout(
                 currentState.parsedAmount,
                 currentState.selectedProvider.displayName
             )
-                .onSuccess {
+                .onSuccess { checkoutUrl ->
                     _state.update { it.copy(isLoading = false) }
-                    _events.send(TopUpEvent.PaymentSuccess)
+                    // navigate to provider checkout; only a verified backend callback may credit funds.
+                    _events.send(TopUpEvent.NavigateToPaymentGateway(checkoutUrl))
                 }
                 .onFailure { error->
                     val message = error.localizedMessage ?: "To'lovni amalga oshirishda xatolik yuz berdi"

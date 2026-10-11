@@ -23,5 +23,4 @@ sealed interface TopUpIntent {
 sealed interface TopUpEvent {
     data class NavigateToPaymentGateway(val url: String) : TopUpEvent
     data class ShowError(val message: String) : TopUpEvent
-    data object PaymentSuccess: TopUpEvent
 }

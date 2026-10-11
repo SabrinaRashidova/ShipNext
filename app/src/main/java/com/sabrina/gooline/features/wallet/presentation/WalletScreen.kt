@@ -72,8 +72,9 @@ fun WalletScreenRoot(
     LaunchedEffect(Unit) {
         viewModel.events.collect { event ->
             when (event) {
-                is WalletEvent.WithdrawSuccess -> {
-                    Toast.makeText(context, "Mablag' muvaffaqiyatli yechib olindi", Toast.LENGTH_SHORT).show()
+                is WalletEvent.WithdrawRequestCreated -> {
+                    // report the actual pending state instead of claiming a payout completed.
+                    Toast.makeText(context, "Yechib olish so'rovi yuborildi", Toast.LENGTH_SHORT).show()
                 }
                 is WalletEvent.ShowError -> {
                     Toast.makeText(context, event.message, Toast.LENGTH_LONG).show()
@@ -237,10 +238,11 @@ fun WalletScreen(
         WithdrawBottomSheet(
             sheetState = sheetState,
             currentBalance = state.balance,
+            cards = state.cards,
             currency = state.currency,
             onDismiss = { showWithdrawSheet = false },
-            onConfirmWithdraw = { amount, cardNumber ->
-                onIntent(WalletIntent.Withdraw(amount, cardNumber))
+            onConfirmWithdraw = { amount, cardId ->
+                onIntent(WalletIntent.Withdraw(amount, cardId))
                 showWithdrawSheet = false
             }
         )
