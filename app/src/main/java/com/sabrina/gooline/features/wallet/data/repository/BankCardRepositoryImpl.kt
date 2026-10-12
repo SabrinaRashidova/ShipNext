@@ -26,7 +26,7 @@ class BankCardRepositoryImpl @Inject constructor(
 
     override fun observeCards(): Flow<List<BankCard>> {
         val userId = supabaseClient.auth.currentUserOrNull()?.id.orEmpty()
-        //  scope the local cache stream to the signed-in account.
+        //  scopes the local cache stream to the signed-in account.
         return bankCardDao.getCardsStream(userId).map { rows -> rows.map { it.toDomain() } }
     }
 
@@ -37,7 +37,7 @@ class BankCardRepositoryImpl @Inject constructor(
                 filter { eq("user_id", userId) }
             }.decodeList<BankCardDto>()
             val entities = remote.map { it.toEntity(userId) }
-            //  replace this user's cache atomically, avoiding a blank cache on insert failure.
+            //  replaces this user's cache atomically, avoiding a blank cache on insert failure.
             bankCardDao.replaceForUser(userId, entities)
         }
     }
@@ -56,7 +56,7 @@ class BankCardRepositoryImpl @Inject constructor(
             val maskedPan = "${cleanPan.take(4)} **** **** ${cleanPan.takeLast(4)}"
             val cardId = UUID.randomUUID().toString()
             val safeName = cardholderName.ifBlank { "CARD HOLDER" }
-            //  atomically assign first-card primary status on the backend, scoped to auth.uid().
+            //  atomically assigns first-card primary status on the backend, scoped to auth.uid().
             supabaseClient.postgrest.rpc(
                 "add_bank_card_atomic",
                 buildJsonObject {
@@ -67,7 +67,7 @@ class BankCardRepositoryImpl @Inject constructor(
                     put("p_card_type", cardType)
                 }
             )
-            //  refresh the local copy from the server because it owns primary-card selection.
+            //  refreshes the local copy from the server because it owns primary-card selection.
             syncCards().getOrThrow()
         }
     }
@@ -75,7 +75,7 @@ class BankCardRepositoryImpl @Inject constructor(
     override suspend fun deleteCard(cardId: String): Result<Unit> = runCatching {
         withContext(Dispatchers.IO) {
             val userId = requireUserId()
-            //  delete and promote a replacement primary card atomically on the server.
+            //  deletes and promote a replacement primary card atomically on the server.
             supabaseClient.postgrest.rpc(
                 "delete_bank_card_atomic",
                 buildJsonObject { put("p_card_id", cardId) }
