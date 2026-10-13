@@ -2,7 +2,7 @@ package com.sabrina.gooline.features.wallet.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.sabrina.gooline.features.wallet.domain.TransactionType
+import com.sabrina.gooline.features.wallet.domain.enum.TransactionType
 import com.sabrina.gooline.features.wallet.domain.repository.BankCardRepository
 import com.sabrina.gooline.features.wallet.domain.repository.WalletRepository
 import dagger.hilt.android.lifecycle.HiltViewModel

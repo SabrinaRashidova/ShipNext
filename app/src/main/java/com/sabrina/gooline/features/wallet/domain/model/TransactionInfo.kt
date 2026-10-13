@@ -1,6 +1,6 @@
 package com.sabrina.gooline.features.wallet.domain.model
 
-import com.sabrina.gooline.features.wallet.domain.TransactionType
+import com.sabrina.gooline.features.wallet.domain.enum.TransactionType
 
 data class TransactionInfo(
     val id: String,

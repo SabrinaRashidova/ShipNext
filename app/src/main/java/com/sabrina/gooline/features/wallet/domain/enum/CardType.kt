@@ -1,4 +1,4 @@
-package com.sabrina.gooline.features.wallet.domain
+package com.sabrina.gooline.features.wallet.domain.enum
 
 enum class CardType(val displayName: String) {
     UZCARD("UzCard"),
