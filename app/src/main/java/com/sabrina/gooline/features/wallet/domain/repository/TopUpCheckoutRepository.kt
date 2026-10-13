@@ -1,5 +1,13 @@
 package com.sabrina.gooline.features.wallet.domain.repository
 
+import com.sabrina.gooline.features.wallet.domain.enum.DemoTopUpOutcome
+import com.sabrina.gooline.features.wallet.domain.model.DemoTopUpPayment
+
 interface TopUpCheckoutRepository {
-    suspend fun createCheckout(amount: Long, provider: String): Result<String>
+    suspend fun createDemoPayment(amount: Long, provider: String): Result<DemoTopUpPayment>
+
+    suspend fun resoveDemoPayment(
+        paymentId: String,
+        outcome: DemoTopUpOutcome
+    ): Result<String>
 }
