@@ -136,10 +136,7 @@ class MainActivity : ComponentActivity() {
                             composable<TopUpRoute> {
                                 TopUpScreenRoot(
                                     onBackClick = {rootNavController.popBackStack()},
-                                    onNavigateToWebCheckout = { url ->
-                                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
-                                        this@MainActivity.startActivity(intent)
-                                    }
+                                    onPaymentCompleted = { rootNavController.popBackStack()}
                                 )
                             }
                         }
