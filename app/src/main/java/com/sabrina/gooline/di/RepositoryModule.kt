@@ -10,7 +10,7 @@ import com.sabrina.gooline.features.orders.data.SupabaseOrdersRepositoryImpl
 import com.sabrina.gooline.features.orders.domain.OrdersRepository
 import com.sabrina.gooline.features.wallet.data.repository.FakePaymentGatewayImpl
 import com.sabrina.gooline.features.wallet.data.repository.BankCardRepositoryImpl
-import com.sabrina.gooline.features.wallet.data.repository.UnconfiguredTopUpCheckoutRepository
+import com.sabrina.gooline.features.wallet.data.repository.SupabaseDemoTopUpCheckoutRepository
 import com.sabrina.gooline.features.wallet.data.repository.WalletRepositoryImpl
 import com.sabrina.gooline.features.wallet.domain.repository.BankCardRepository
 import com.sabrina.gooline.features.wallet.domain.repository.PaymentGatewayRepository
@@ -67,7 +67,7 @@ abstract class RepositoryModule {
     @Binds
     @Singleton
     abstract fun bindTopUpCheckoutRepository(
-        implementation: UnconfiguredTopUpCheckoutRepository
+        supabaseDemoTopUpCheckoutRepository: SupabaseDemoTopUpCheckoutRepository
     ): TopUpCheckoutRepository
 
     @Binds
