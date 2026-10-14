@@ -12,7 +12,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 fun TopUpScreenRoot(
     viewmodel: TopUpViewModel = hiltViewModel(),
     onBackClick: () -> Unit = {},
-    onNavigateToWebCheckout: (url: String) -> Unit = {}
+    onPaymentCompleted: () -> Unit = {}
 ) {
     val state by viewmodel.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
@@ -20,8 +20,29 @@ fun TopUpScreenRoot(
     LaunchedEffect(Unit) {
         viewmodel.events.collect { event ->
             when(event) {
-                is TopUpEvent.NavigateToPaymentGateway ->{
-                    onNavigateToWebCheckout(event.url)
+                is TopUpEvent.PaymentResolved -> {
+                    when(event.status){
+                        "COMPLETED" -> {
+                            Toast.makeText(
+                                context,
+                                "Demo top-up approved",
+                                Toast.LENGTH_SHORT
+                            ).show()
+                            onPaymentCompleted()
+                        }
+
+                        "DECLINED" -> Toast.makeText(
+                            context,
+                            "Demo payment declined",
+                            Toast.LENGTH_SHORT
+                        ).show()
+
+                        "CANCELLED" -> Toast.makeText(
+                            context,
+                            "Demo payment cancelled",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
                 }
                 is TopUpEvent.ShowError -> {
                     Toast.makeText(context,event.message, Toast.LENGTH_LONG).show()
@@ -30,11 +51,22 @@ fun TopUpScreenRoot(
         }
     }
 
-    TopUpScreen(
-        state = state,
-        onIntent = viewmodel::onIntent,
-        onBackClick = onBackClick
-    )
+    val payment = state.checkoutPayment
+    if (payment == null){
+        TopUpScreen(
+            state = state,
+            onIntent = viewmodel::onIntent,
+            onBackClick = onBackClick
+        )
+    } else {
+        DemoCheckoutScreen(
+            payment = payment,
+            isResolving = state.isResolvingPayment,
+            onOutcome = { outcome ->
+                viewmodel.onIntent(TopUpIntent.ResolveDemoPayment(outcome))
+            }
+        )
+    }
 }
 
 
