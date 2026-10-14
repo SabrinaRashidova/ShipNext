@@ -2,6 +2,8 @@ package com.sabrina.gooline.features.wallet.presentation.topup
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.sabrina.gooline.features.wallet.domain.enum.DemoTopUpOutcome
+import com.sabrina.gooline.features.wallet.domain.model.DemoTopUpPayment
 import com.sabrina.gooline.features.wallet.domain.repository.TopUpCheckoutRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
@@ -39,32 +41,69 @@ class TopUpViewModel @Inject constructor(
             is TopUpIntent.SelectPresetAmount -> {
                 _state.update { it.copy(amountText = intent.amount.toString()) }
             }
-            TopUpIntent.InitiatePayment -> initiatePayment()
+            TopUpIntent.InitiatePayment -> createDemoPayment()
+            is TopUpIntent.ResolveDemoPayment -> resolveDemoPayment(intent.outcome)
         }
     }
 
 
-    private fun initiatePayment() {
+    private fun createDemoPayment() {
         val currentState = _state.value
         if (!currentState.isValidAmount || currentState.isLoading) return
 
         // mark loading before launch so rapid taps cannot start duplicate checkout requests.
         _state.update { it.copy(isLoading = true, errorMessage = null) }
+
         viewModelScope.launch {
-            topUpCheckoutRepository.createCheckout(
+            topUpCheckoutRepository.createDemoPayment(
                 currentState.parsedAmount,
                 currentState.selectedProvider.displayName
             )
-                .onSuccess { checkoutUrl ->
-                    _state.update { it.copy(isLoading = false) }
-                    // navigate to provider checkout; only a verified backend callback may credit funds.
-                    _events.send(TopUpEvent.NavigateToPaymentGateway(checkoutUrl))
+                .onSuccess { payment ->
+                    _state.update { it.copy(isLoading = false, checkoutPayment = payment, errorMessage = null) }
                 }
                 .onFailure { error->
-                    val message = error.localizedMessage ?: "To'lovni amalga oshirishda xatolik yuz berdi"
-                    _state.update { it.copy(isLoading = false, errorMessage = message) }
-                    _events.send(TopUpEvent.ShowError(message))
+                    showError(
+                        error.localizedMessage ?: "Could not start the demo payment."
+                    )
                 }
         }
+    }
+
+    private fun resolveDemoPayment(outcome: DemoTopUpOutcome) {
+        val payment = _state.value.checkoutPayment ?: return
+        if (_state.value.isResolvingPayment) return
+
+        _state.update {
+            it.copy(isResolvingPayment = true, errorMessage = null)
+        }
+
+        viewModelScope.launch {
+            topUpCheckoutRepository.resoveDemoPayment(
+                paymentId = payment.id,
+                outcome = outcome
+            )
+                .onSuccess { status->
+                    _state.update {
+                        it.copy(
+                            isResolvingPayment = false,
+                            checkoutPayment = null,
+                            errorMessage = null
+                        )
+                    }
+                    _events.send(TopUpEvent.PaymentResolved(status))
+                }
+                .onFailure { error->
+                    _state.update { it.copy(isResolvingPayment = false) }
+                    _events.send(
+                        TopUpEvent.ShowError(error.localizedMessage ?:  "Could not resolve the demo payment.")
+                    )
+                }
+        }
+    }
+
+    private suspend fun showError(message: String){
+        _state.update { it.copy(isLoading = false, errorMessage = message) }
+        _events.send(TopUpEvent.ShowError(message))
     }
 }
