@@ -50,13 +50,13 @@ class TopUpViewModel @Inject constructor(
         val currentState = _state.value
         if (!currentState.isValidAmount || currentState.isLoading) return
 
-        // mark loading before launch so rapid taps cannot start duplicate checkout requests.
+        // marks loading before launch so rapid taps cannot start duplicate checkout requests.
         _state.update { it.copy(isLoading = true, errorMessage = null) }
 
         viewModelScope.launch {
             topUpCheckoutRepository.createDemoPayment(
                 currentState.parsedAmount,
-                currentState.selectedProvider.displayName
+                currentState.selectedProvider.name
             )
                 .onSuccess { payment ->
                     _state.update { it.copy(isLoading = false, checkoutPayment = payment, errorMessage = null) }

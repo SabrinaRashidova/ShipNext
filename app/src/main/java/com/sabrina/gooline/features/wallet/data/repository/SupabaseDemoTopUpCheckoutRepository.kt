@@ -39,7 +39,7 @@ class SupabaseDemoTopUpCheckoutRepository @Inject constructor(
     ): Result<String> = runCatching {
         checkSignedIn()
 
-        val response = supabaseClient.postgrest.rpc(
+        supabaseClient.postgrest.rpc(
             "resolve_demo_topup",
             buildJsonObject {
                 put("p_payment_id", paymentId)
@@ -47,7 +47,11 @@ class SupabaseDemoTopUpCheckoutRepository @Inject constructor(
             }
         )
 
-        response.decodeSingle<String>()
+        when (outcome) {
+            DemoTopUpOutcome.APPROVE -> "COMPLETED"
+            DemoTopUpOutcome.DECLINE -> "DECLINED"
+            DemoTopUpOutcome.CANCEL -> "CANCELLED"
+        }
     }
 
     private fun checkSignedIn(){
