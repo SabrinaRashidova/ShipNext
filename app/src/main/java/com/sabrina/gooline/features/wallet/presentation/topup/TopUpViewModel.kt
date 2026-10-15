@@ -2,8 +2,7 @@ package com.sabrina.gooline.features.wallet.presentation.topup
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.sabrina.gooline.features.wallet.domain.enum.DemoTopUpOutcome
-import com.sabrina.gooline.features.wallet.domain.model.DemoTopUpPayment
+import com.sabrina.gooline.features.wallet.domain.model.DemoTopUpOutcome
 import com.sabrina.gooline.features.wallet.domain.repository.TopUpCheckoutRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel

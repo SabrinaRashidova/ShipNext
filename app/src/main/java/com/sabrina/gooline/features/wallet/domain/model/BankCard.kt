@@ -1,7 +1,5 @@
 package com.sabrina.gooline.features.wallet.domain.model
 
-import com.sabrina.gooline.features.wallet.domain.enum.CardType
-
 data class BankCard(
     val id: String,
     val panMasked: String,
@@ -10,3 +8,11 @@ data class BankCard(
     val cardType: CardType = CardType.UZCARD,
     val isPrimary: Boolean = false
 )
+
+enum class CardType(val displayName: String) {
+    UZCARD("UzCard"),
+    HUMO("Humo"),
+    VISA("Visa"),
+    MASTERCARD("Mastercard"),
+    UNKNOWN("Karta"),
+}

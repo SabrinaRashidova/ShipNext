@@ -1,6 +1,6 @@
 package com.sabrina.gooline.features.wallet.presentation.topup
 
-import com.sabrina.gooline.features.wallet.domain.enum.DemoTopUpOutcome
+import com.sabrina.gooline.features.wallet.domain.model.DemoTopUpOutcome
 import com.sabrina.gooline.features.wallet.domain.model.DemoTopUpPayment
 
 data class TopUpState(

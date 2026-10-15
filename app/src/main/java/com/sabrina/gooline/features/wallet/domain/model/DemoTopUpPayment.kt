@@ -6,3 +6,9 @@ data class DemoTopUpPayment(
     val amount: Long,
     val provider: String
 )
+
+enum class DemoTopUpOutcome {
+    APPROVE,
+    DECLINE,
+    CANCEL
+}
