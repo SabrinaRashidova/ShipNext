@@ -30,6 +30,11 @@ fun HistoryTabContent(
     decimalFormatter: DecimalFormat,
     modifier: Modifier = Modifier
 ) {
+    val visibleTransactions = transactions.filter { transaction ->
+        transaction.statusText.equals("COMPLETED", ignoreCase = true) ||
+                transaction.title.startsWith("Pul yechib olish", ignoreCase = true)
+    }
+
     Column(modifier = modifier.fillMaxWidth()) {
         Text(
             text = "Barcha amallar tarixi",
@@ -39,7 +44,7 @@ fun HistoryTabContent(
             modifier = Modifier.padding(vertical = 8.dp)
         )
 
-        if (transactions.isEmpty()){
+        if (visibleTransactions.isEmpty()){
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(16.dp),
@@ -63,7 +68,7 @@ fun HistoryTabContent(
                 verticalArrangement = Arrangement.spacedBy(12.dp),
                 modifier = Modifier.fillMaxWidth()
             ) {
-                items(transactions, key = { it.id }){transaction ->
+                items(visibleTransactions, key = { it.id }){transaction ->
                     TransactionItemRow(
                         transaction = transaction,
                         decimalFormatter = decimalFormatter
