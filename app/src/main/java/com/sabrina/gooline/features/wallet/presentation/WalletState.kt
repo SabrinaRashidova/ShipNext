@@ -7,7 +7,6 @@ import com.sabrina.gooline.features.wallet.presentation.tab.weeklyearning.DayEar
 data class WalletState(
     val balance: Double = 0.0,
     val currency: String = "UZS",
-    val weeklyGrowthPercentage: Int = 0,
     val selectionTab: WalletTab = WalletTab.MAIN,
     val transactions: List<TransactionInfo> =  emptyList(),
     val cards: List<BankCard> = emptyList(),

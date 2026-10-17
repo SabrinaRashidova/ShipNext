@@ -98,15 +98,11 @@ class WalletViewModel @Inject constructor(
                 val wallet = walletResult.getOrThrow()
                 val initialTransactions = transactionResult.getOrThrow()
 
-                val incomeSum = initialTransactions.filter { it.type == TransactionType.INCOME }.sumOf { it.amount }
-                val calculatedGrowth = if (wallet.balance > 0) ((incomeSum / wallet.balance) * 100).toInt().coerceIn(1, 99) else 12
-
                 _state.update {
                     it.copy(
                         isLoading = false,
                         balance = wallet.balance,
                         currency = wallet.currency,
-                        weeklyGrowthPercentage = calculatedGrowth,
                         transactions = initialTransactions,
                         isEndReached = initialTransactions.size < pageSize,
                         error = null,

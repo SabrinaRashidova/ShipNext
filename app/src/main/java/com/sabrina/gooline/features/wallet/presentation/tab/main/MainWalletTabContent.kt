@@ -201,19 +201,6 @@ fun MainWalletTabContent(
                             fontSize = 16.sp,
                             fontWeight = FontWeight.Bold
                         )
-                        Box(
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(8.dp))
-                                .background(GooLineBadgeBgAmber)
-                                .padding(horizontal = 8.dp, vertical = 4.dp)
-                        ) {
-                            Text(
-                                text = "+${state.weeklyGrowthPercentage}%",
-                                color = GooLineWarningAmber,
-                                fontSize = 12.sp,
-                                fontWeight = FontWeight.Bold
-                            )
-                        }
                     }
 
                     Spacer(modifier = Modifier.height(16.dp))
