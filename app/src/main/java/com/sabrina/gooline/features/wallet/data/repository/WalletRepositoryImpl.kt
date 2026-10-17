@@ -2,9 +2,11 @@ package com.sabrina.gooline.features.wallet.data.repository
 
 import com.sabrina.gooline.features.wallet.data.dto.WalletDto
 import com.sabrina.gooline.features.wallet.data.dto.WalletTransactionDto
+import com.sabrina.gooline.features.wallet.data.dto.WeeklyWalletCreditDto
 import com.sabrina.gooline.features.wallet.data.mapper.toDomain
 import com.sabrina.gooline.features.wallet.domain.model.TransactionInfo
 import com.sabrina.gooline.features.wallet.domain.model.WalletAccount
+import com.sabrina.gooline.features.wallet.domain.model.WeeklyWalletCredit
 import com.sabrina.gooline.features.wallet.domain.repository.WalletRepository
 import io.github.jan.supabase.SupabaseClient
 import io.github.jan.supabase.auth.auth
@@ -63,5 +65,13 @@ class WalletRepositoryImpl @Inject constructor(
                 }
             )
         }
+    }
+
+    override suspend fun fetchWeeklyWalletCredits(): Result<List<WeeklyWalletCredit>> = runCatching {
+        supabaseClient.auth.currentUserOrNull() ?: throw IllegalStateException("User not authenticated")
+        supabaseClient.postgrest
+            .rpc("get_weekly_wallet_credits")
+            .decodeList<WeeklyWalletCreditDto>()
+            .map { it.toDomain() }
     }
 }
