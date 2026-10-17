@@ -218,17 +218,7 @@ fun MainWalletTabContent(
 
                     Spacer(modifier = Modifier.height(16.dp))
 
-                    val dynamicChartData = listOf(
-                        DayEarning("Du", 1200000.0),
-                        DayEarning("Se", 800000.0),
-                        DayEarning("Ch", 4200000.0, isToday = true),
-                        DayEarning("Pa", 1500000.0),
-                        DayEarning("Ju", 2100000.0),
-                        DayEarning("Sha", 3000000.0),
-                        DayEarning("Ya", 0.0)
-                    )
-
-                    WeeklyEarningsChart(weeklyData = dynamicChartData)
+                    WeeklyEarningsChart(weeklyData = state.weeklyEarnings)
                 }
             }
         }
