@@ -3,8 +3,10 @@ package com.sabrina.gooline.features.wallet.presentation
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.sabrina.gooline.features.wallet.domain.model.TransactionType
+import com.sabrina.gooline.features.wallet.domain.model.WeeklyWalletCredit
 import com.sabrina.gooline.features.wallet.domain.repository.BankCardRepository
 import com.sabrina.gooline.features.wallet.domain.repository.WalletRepository
+import com.sabrina.gooline.features.wallet.presentation.tab.weeklyearning.DayEarning
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -84,10 +86,15 @@ class WalletViewModel @Inject constructor(
                 )
             }
 
+            val weeklyResult =repository.fetchWeeklyWalletCredits()
             val walletResult = repository.fetchWallet()
             val transactionResult = repository.fetchTransactions(page = currentPage, pageSize = pageSize)
 
             if (walletResult.isSuccess && transactionResult.isSuccess) {
+                val chartData = weeklyResult
+                    .getOrDefault(emptyList())
+                    .sortedBy { it.dayOffset }
+                    .map { it.toDayEarning() }
                 val wallet = walletResult.getOrThrow()
                 val initialTransactions = transactionResult.getOrThrow()
 
@@ -102,7 +109,8 @@ class WalletViewModel @Inject constructor(
                         weeklyGrowthPercentage = calculatedGrowth,
                         transactions = initialTransactions,
                         isEndReached = initialTransactions.size < pageSize,
-                        error = null
+                        error = null,
+                        weeklyEarnings = chartData
                     )
                 }
             } else {
@@ -203,5 +211,15 @@ class WalletViewModel @Inject constructor(
                     )
                 }
         }
+    }
+
+    private fun WeeklyWalletCredit.toDayEarning(): DayEarning {
+        val dayLabels = listOf("Du", "Se", "Ch", "Pa", "Ju", "Sha", "Ya")
+
+        return DayEarning(
+            dayLabel = dayLabels.getOrElse(weekdayNumber - 1) { "" },
+            amount = amount,
+            isToday = isToday
+        )
     }
 }

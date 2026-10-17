@@ -2,6 +2,7 @@ package com.sabrina.gooline.features.wallet.presentation
 
 import com.sabrina.gooline.features.wallet.domain.model.BankCard
 import com.sabrina.gooline.features.wallet.domain.model.TransactionInfo
+import com.sabrina.gooline.features.wallet.presentation.tab.weeklyearning.DayEarning
 
 data class WalletState(
     val balance: Double = 0.0,
@@ -14,5 +15,6 @@ data class WalletState(
     val isWithdrawLoading: Boolean = false,
     val isLoadingMoreTransactions: Boolean = false,
     val isEndReached: Boolean = false,
-    val error: String? = null
+    val error: String? = null,
+    val weeklyEarnings: List<DayEarning> = emptyList()
 )
