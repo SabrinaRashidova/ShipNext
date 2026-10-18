@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.CreditCard
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -64,7 +65,12 @@ fun WithdrawBottomSheet(
     onConfirmWithdraw: (amount: Double, cardId: String) -> Unit
 ) {
     var amountText by remember { mutableStateOf("") }
-    val selectedCard = cards.firstOrNull { it.isPrimary } ?: cards.firstOrNull()
+    var selectedCardId by remember(cards) {
+        mutableStateOf(cards.firstOrNull {it.isPrimary}?.id ?: cards.firstOrNull()?.id)
+    }
+    val selectedCard = cards.firstOrNull {it.id == selectedCardId}
+        ?: cards.firstOrNull { it.isPrimary }
+        ?: cards.firstOrNull()
 
     val decimalFormatter = remember {
         DecimalFormat("#,###", DecimalFormatSymbols().apply { groupingSeparator = ' ' })
@@ -124,16 +130,67 @@ fun WithdrawBottomSheet(
                 }
                 Spacer(modifier = Modifier.width(12.dp))
                 Column {
-                    if (selectedCard == null) {
+                    Text(
+                        text = "Pul qaysi kartaga yechilsin?",
+                        color = TextSecondary,
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.SemiBold
+                    )
+
+                    Spacer(modifier = Modifier.height(8.dp))
+
+                    if (cards.isEmpty()) {
                         Text("Avval bank kartasini qo'shing", color = GooLineError, fontSize = 13.sp)
-                    } else {
-                        Text(
-                            text = if (selectedCard.isPrimary) "Asosiy karta" else "Bank kartasi",
-                            color = Color.White,
-                            fontSize = 14.sp,
-                            fontWeight = FontWeight.Bold
-                        )
-                        Text(text = selectedCard.panMasked, color = TextSecondary, fontSize = 12.sp)
+                    } else Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        cards.forEach { card ->
+                            val isSelected = card.id == selectedCard?.id
+
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .clip(RoundedCornerShape(16.dp))
+                                    .background(GooLineBackgroundDarker)
+                                    .border(
+                                        width = if (isSelected) 1.5.dp else 1.dp,
+                                        color = if (isSelected) GooLineSecondary else GooLineCardBorder,
+                                        shape = RoundedCornerShape(16.dp)
+                                    )
+                                    .clickable { selectedCardId = card.id }
+                                    .padding(horizontal = 14.dp, vertical = 12.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.CreditCard,
+                                    contentDescription = null,
+                                    tint = GooLineSecondary,
+                                    modifier = Modifier.size(40.dp)
+                                )
+
+                                Spacer(modifier = Modifier.width(12.dp))
+
+                                Column(modifier = Modifier.weight(1f)) {
+                                    Text(
+                                        text = if (card.isPrimary) "Asosiy karta" else card.cardType.displayName,
+                                        color = Color.White,
+                                        fontSize = 14.sp,
+                                        fontWeight = FontWeight.Bold
+                                    )
+                                    Text(
+                                        text = card.panMasked,
+                                        color = TextSecondary,
+                                        fontSize = 12.sp
+                                    )
+                                }
+
+                                if (isSelected) {
+                                    Icon(
+                                        imageVector = Icons.Default.CheckCircle,
+                                        contentDescription = "Tanlangan karta",
+                                        tint = GooLineSecondary
+                                    )
+                                }
+                            }
+                        }
                     }
                 }
             }
