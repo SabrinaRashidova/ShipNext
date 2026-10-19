@@ -1,5 +1,7 @@
 package com.sabrina.gooline.features.main.presentation
 
+import android.os.Build
+import androidx.annotation.RequiresApi
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -39,13 +41,16 @@ import com.sabrina.gooline.features.profile.presentation.ProfileScreen
 import com.sabrina.gooline.features.wallet.presentation.WalletScreen
 import com.sabrina.gooline.features.wallet.presentation.WalletScreenRoot
 import com.sabrina.gooline.features.wallet.presentation.WalletViewModel
+import com.sabrina.gooline.navigation.AuthGraph
 import com.sabrina.gooline.navigation.CargoDetailsRoute
+import com.sabrina.gooline.navigation.MainGraph
 import com.sabrina.gooline.navigation.OrdersRoute
 import com.sabrina.gooline.navigation.ProcessRoute
 import com.sabrina.gooline.navigation.ProfileRoute
 import com.sabrina.gooline.navigation.TopUpRoute
 import com.sabrina.gooline.navigation.WalletRoute
 
+@RequiresApi(Build.VERSION_CODES.O)
 @Composable
 fun MainScreen(
     rootNavController: NavHostController
@@ -153,7 +158,12 @@ fun MainScreen(
 
                     },
                     onLogoutClick = {
-
+                        rootNavController.navigate(AuthGraph){
+                            popUpTo<MainGraph> {
+                                inclusive = true
+                            }
+                            launchSingleTop = true
+                        }
                     }
                 )
             }
