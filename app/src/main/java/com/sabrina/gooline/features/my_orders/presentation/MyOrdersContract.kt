@@ -1,0 +1,8 @@
+package com.sabrina.gooline.features.my_orders.presentation
+
+import com.sabrina.gooline.domain.model.CargoInfo
+
+data class MyCargosState(
+    val isLoading: Boolean = true,
+    val cargos: List<CargoInfo> = emptyList()
+)
