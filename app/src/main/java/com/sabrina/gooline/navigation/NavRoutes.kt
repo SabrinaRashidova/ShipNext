@@ -45,6 +45,8 @@ data class CargoDetailsRoute(val cargoId: String)
 @Serializable
 object TopUpRoute
 
+@Serializable
+object MyCargosRoute
 
 
 

@@ -47,6 +47,7 @@ import com.sabrina.gooline.navigation.AuthGraph
 import com.sabrina.gooline.navigation.CargoDetailsRoute
 import com.sabrina.gooline.navigation.LoginRoute
 import com.sabrina.gooline.navigation.MainGraph
+import com.sabrina.gooline.navigation.MyCargosRoute
 import com.sabrina.gooline.navigation.OrdersRoute
 import com.sabrina.gooline.navigation.ProcessRoute
 import com.sabrina.gooline.navigation.ProfileRoute
@@ -154,7 +155,7 @@ fun MainScreen(
             composable<ProfileRoute>{
                 ProfileScreen(
                     onNavigateToMyCargo = {
-
+                        rootNavController.navigate(MyCargosRoute)
                     },
                     onNavigateToHistory = {
                         walletViewModel.onIntent(

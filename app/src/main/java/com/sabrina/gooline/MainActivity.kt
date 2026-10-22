@@ -2,10 +2,12 @@ package com.sabrina.gooline
 
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.annotation.RequiresApi
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.CircularProgressIndicator
@@ -28,11 +30,13 @@ import com.sabrina.gooline.features.auth.navigation.authNavGraph
 import com.sabrina.gooline.features.cargo_detail.presentation.CargoDetailsScreen
 import com.sabrina.gooline.features.cargo_detail.presentation.CargoDetailsViewModel
 import com.sabrina.gooline.features.main.presentation.MainScreen
+import com.sabrina.gooline.features.my_orders.presentation.MyCargosScreen
 import com.sabrina.gooline.features.wallet.presentation.topup.TopUpScreen
 import com.sabrina.gooline.features.wallet.presentation.topup.TopUpScreenRoot
 import com.sabrina.gooline.navigation.AuthGraph
 import com.sabrina.gooline.navigation.CargoDetailsRoute
 import com.sabrina.gooline.navigation.MainGraph
+import com.sabrina.gooline.navigation.MyCargosRoute
 import com.sabrina.gooline.navigation.TopUpRoute
 import dagger.hilt.android.AndroidEntryPoint
 import io.github.jan.supabase.SupabaseClient
@@ -46,6 +50,7 @@ class MainActivity : ComponentActivity() {
 
     @Inject lateinit var supabaseClient: SupabaseClient
 
+    @RequiresApi(Build.VERSION_CODES.O)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -130,6 +135,18 @@ class MainActivity : ComponentActivity() {
                                     viewModel = detailsViewModel,
                                     onBackClick = {
                                         rootNavController.popBackStack()
+                                    }
+                                )
+                            }
+                            composable<MyCargosRoute> {
+                                MyCargosScreen(
+                                    onBackClick = {
+                                        rootNavController.popBackStack()
+                                    },
+                                    onCargoClick = { cargoId ->
+                                        rootNavController.navigate(
+                                            CargoDetailsRoute(cargoId = cargoId)
+                                        )
                                     }
                                 )
                             }
