@@ -118,6 +118,25 @@ class SupabaseOrdersRepositoryImpl @Inject constructor(
         }
     }
 
+    override suspend fun getMyCargos(): List<CargoInfo> = withContext(Dispatchers.IO){
+        try {
+            val currentUserId = supabaseClient.auth.currentUserOrNull()?.id ?: return@withContext emptyList()
+
+            val response = supabaseClient
+                .from("cargos")
+                .select(columns = Columns.raw("*, profiles(*)")) {
+                    filter {
+                        eq("client_id",currentUserId)
+                    }
+                }
+                .decodeList<CargoDto>()
+            response.map { it.toCargoInfo() }
+        }catch (e: Exception){
+            e.printStackTrace()
+            emptyList()
+        }
+    }
+
     override suspend fun reportCargoIssue(
         cargoId: String,
         reason: String,
