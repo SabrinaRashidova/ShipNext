@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.sabrina.gooline.features.orders.domain.OrdersRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -13,7 +14,7 @@ import javax.inject.Inject
 @HiltViewModel
 class MyCargosViewModel @Inject constructor(private val ordersRepository: OrdersRepository): ViewModel() {
     private val _state = MutableStateFlow(MyCargosState())
-    val state = _state.asStateFlow()
+    val state: StateFlow<MyCargosState> = _state.asStateFlow()
 
     init {
         loadMyCargos()
@@ -28,6 +29,4 @@ class MyCargosViewModel @Inject constructor(private val ordersRepository: Orders
             }
         }
     }
-
-
 }
