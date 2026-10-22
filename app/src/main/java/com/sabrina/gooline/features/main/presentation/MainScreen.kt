@@ -38,8 +38,10 @@ import com.sabrina.gooline.features.orders.presentation.OrdersIntent
 import com.sabrina.gooline.features.orders.presentation.OrdersViewModel
 import com.sabrina.gooline.features.orders.presentation.OrdersScreen
 import com.sabrina.gooline.features.profile.presentation.ProfileScreen
+import com.sabrina.gooline.features.wallet.presentation.WalletIntent
 import com.sabrina.gooline.features.wallet.presentation.WalletScreen
 import com.sabrina.gooline.features.wallet.presentation.WalletScreenRoot
+import com.sabrina.gooline.features.wallet.presentation.WalletTab
 import com.sabrina.gooline.features.wallet.presentation.WalletViewModel
 import com.sabrina.gooline.navigation.AuthGraph
 import com.sabrina.gooline.navigation.CargoDetailsRoute
@@ -65,6 +67,7 @@ fun MainScreen(
     )
 
     val ordersViewModel: OrdersViewModel = hiltViewModel()
+    val walletViewModel: WalletViewModel = hiltViewModel()
 
     Scaffold(
         bottomBar = {
@@ -140,6 +143,7 @@ fun MainScreen(
             }
             composable<WalletRoute> {
                 WalletScreenRoot(
+                    viewModel = walletViewModel,
                     onTopUpClick = {
                         rootNavController.navigate(TopUpRoute)
                     },
@@ -153,7 +157,16 @@ fun MainScreen(
 
                     },
                     onNavigateToHistory = {
-                        rootNavController.navigate(WalletRoute)
+                        walletViewModel.onIntent(
+                            WalletIntent.SelectedTab(WalletTab.HISTORY)
+                        )
+                        bottomNavController.navigate(WalletRoute){
+                            popUpTo(bottomNavController.graph.findStartDestination().id){
+                                saveState = true
+                            }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
                     },
                     onSettingsClick = {
 
