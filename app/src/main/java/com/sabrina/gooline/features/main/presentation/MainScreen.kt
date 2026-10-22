@@ -43,6 +43,7 @@ import com.sabrina.gooline.features.wallet.presentation.WalletScreenRoot
 import com.sabrina.gooline.features.wallet.presentation.WalletViewModel
 import com.sabrina.gooline.navigation.AuthGraph
 import com.sabrina.gooline.navigation.CargoDetailsRoute
+import com.sabrina.gooline.navigation.LoginRoute
 import com.sabrina.gooline.navigation.MainGraph
 import com.sabrina.gooline.navigation.OrdersRoute
 import com.sabrina.gooline.navigation.ProcessRoute
@@ -158,7 +159,7 @@ fun MainScreen(
 
                     },
                     onLogoutClick = {
-                        rootNavController.navigate(AuthGraph){
+                        rootNavController.navigate(LoginRoute){
                             popUpTo<MainGraph> {
                                 inclusive = true
                             }
