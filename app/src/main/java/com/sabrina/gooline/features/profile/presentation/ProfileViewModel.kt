@@ -57,7 +57,7 @@ class ProfileViewModel @Inject constructor(
 
                 val userRole = userMetadata?.get("role")?.toString()?.replace("\"", "") ?: "Yuk beruvchi"
 
-                val activeCargos = ordersRepository.getActiveCargos()
+                val myCargos = ordersRepository.getMyCargos()
                 val walletResult = walletRepository.fetchWallet()
 
                 val formattedBalance = if (walletResult.isSuccess){
@@ -72,7 +72,7 @@ class ProfileViewModel @Inject constructor(
                         userRating = 4.9,
                         userRole = userRole,
                         balance = formattedBalance,
-                        activeCargoCount = activeCargos.size
+                        myCargoCount = myCargos.size
                     )
                 }
             } catch (e: Exception) {

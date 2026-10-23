@@ -513,7 +513,7 @@ fun ProfileScreen(
                     icon = Icons.Default.Inventory2,
                     iconTint = GooLineSecondary,
                     title = "Mening yuklarim",
-                    badge = "${state.activeCargoCount} ta faol",
+                    badge = "${state.myCargoCount} ta faol",
                     onClick = onNavigateToMyCargo
                 )
                 ProfileMenuItem(
