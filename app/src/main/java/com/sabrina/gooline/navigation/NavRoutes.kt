@@ -51,8 +51,8 @@ object MyCargosRoute
 @Serializable
 object AboutAppRoute
 
-
-
+@Serializable
+object SettingsRoute
 
 
 

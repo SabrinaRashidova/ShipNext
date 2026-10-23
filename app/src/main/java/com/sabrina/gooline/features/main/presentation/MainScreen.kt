@@ -54,6 +54,7 @@ import com.sabrina.gooline.navigation.MyCargosRoute
 import com.sabrina.gooline.navigation.OrdersRoute
 import com.sabrina.gooline.navigation.ProcessRoute
 import com.sabrina.gooline.navigation.ProfileRoute
+import com.sabrina.gooline.navigation.SettingsRoute
 import com.sabrina.gooline.navigation.TopUpRoute
 import com.sabrina.gooline.navigation.WalletRoute
 
@@ -190,7 +191,7 @@ fun MainScreen(
                         }
                     },
                     onSettingsClick = {
-                        rootNavController.navigate(AboutAppRoute)
+                        rootNavController.navigate(SettingsRoute)
                     },
                     onLogoutClick = {
                         rootNavController.navigate(LoginRoute){

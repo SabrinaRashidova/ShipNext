@@ -8,6 +8,7 @@ import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.annotation.RequiresApi
+import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.CircularProgressIndicator
@@ -32,6 +33,7 @@ import com.sabrina.gooline.features.cargo_detail.presentation.CargoDetailsViewMo
 import com.sabrina.gooline.features.main.presentation.MainScreen
 import com.sabrina.gooline.features.my_orders.presentation.MyCargosScreen
 import com.sabrina.gooline.features.settings.presentation.AboutAppScreen
+import com.sabrina.gooline.features.settings.presentation.SettingsScreen
 import com.sabrina.gooline.features.wallet.presentation.topup.TopUpScreen
 import com.sabrina.gooline.features.wallet.presentation.topup.TopUpScreenRoot
 import com.sabrina.gooline.navigation.AboutAppRoute
@@ -39,6 +41,7 @@ import com.sabrina.gooline.navigation.AuthGraph
 import com.sabrina.gooline.navigation.CargoDetailsRoute
 import com.sabrina.gooline.navigation.MainGraph
 import com.sabrina.gooline.navigation.MyCargosRoute
+import com.sabrina.gooline.navigation.SettingsRoute
 import com.sabrina.gooline.navigation.TopUpRoute
 import dagger.hilt.android.AndroidEntryPoint
 import io.github.jan.supabase.SupabaseClient
@@ -48,7 +51,7 @@ import kotlinx.coroutines.cancel
 import javax.inject.Inject
 
 @AndroidEntryPoint
-class MainActivity : ComponentActivity() {
+class MainActivity : AppCompatActivity() {
 
     @Inject lateinit var supabaseClient: SupabaseClient
 
@@ -163,6 +166,12 @@ class MainActivity : ComponentActivity() {
                                     onBackClick = {
                                         rootNavController.popBackStack()
                                     }
+                                )
+                            }
+                            composable<SettingsRoute> {
+                                SettingsScreen(
+                                    onBackClick = { rootNavController.popBackStack() },
+                                    onAboutClick = { rootNavController.navigate(AboutAppRoute) }
                                 )
                             }
                         }

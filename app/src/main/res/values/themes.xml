@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <style name="Theme.GooLine" parent="android:Theme.Material.NoActionBar">
+    <style name="Theme.GooLine" parent="Theme.AppCompat.DayNight.NoActionBar">
         <!-- Sets the status bar color to match your dark background -->
         <item name="android:statusBarColor">@color/gooline_background</item>
 

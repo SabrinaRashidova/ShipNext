@@ -1,10 +1,6 @@
 <resources>
     <string name="app_name">GooLine</string>
 
-    <string name="about_title">Ilova haqida</string>
-    <string name="about_description">GooLine — buyurtmachilar va haydovchilarni bog‘laydigan logistika ilovasi.</string>
-    <string name="about_version">Versiya %1$s</string>
-
     <!-- App Navigation -->
     <string name="nav_orders">Yuklar</string>
     <string name="nav_process">Jarayon</string>
@@ -120,6 +116,17 @@
     <string name="enter_amount">Summani kiriting</string>
     <string name="pay_button">To‘lash</string>
 
+    <!-- Settings -->
+    <string name="settings_title">Sozlamalar</string>
+    <string name="settings_language">Til</string>
+    <string name="settings_about_app">Ilova haqida</string>
+    <string name="language_uzbek">O‘zbekcha</string>
+    <string name="language_russian">Русский</string>
+    <string name="language_english">English</string>
+
+    <string name="about_title">Ilova haqida</string>
+    <string name="about_description">GooLine — buyurtmachilar va haydovchilarni bog‘laydigan logistika ilovasi.</string>
+    <string name="about_version">Versiya %1$s</string>
 
 </resources>
 
