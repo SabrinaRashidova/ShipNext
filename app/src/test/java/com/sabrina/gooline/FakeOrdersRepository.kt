@@ -65,6 +65,10 @@ class FakeOrdersRepository: OrdersRepository {
         return activeCargosStateFlow.value
     }
 
+    override suspend fun getMyCargos(): List<CargoInfo> {
+        TODO("Not yet implemented")
+    }
+
     override suspend fun reportCargoIssue(
         cargoId: String,
         reason: String,
