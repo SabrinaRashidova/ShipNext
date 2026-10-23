@@ -1,6 +1,10 @@
 <resources>
     <string name="app_name">GooLine</string>
 
+    <string name="about_title">Ilova haqida</string>
+    <string name="about_description">GooLine — buyurtmachilar va haydovchilarni bog‘laydigan logistika ilovasi.</string>
+    <string name="about_version">Versiya %1$</string>
+
     <!-- App Navigation -->
     <string name="nav_orders">Yuklar</string>
     <string name="nav_process">Jarayon</string>
