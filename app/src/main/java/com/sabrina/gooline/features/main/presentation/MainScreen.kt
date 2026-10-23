@@ -43,6 +43,7 @@ import com.sabrina.gooline.features.wallet.presentation.WalletScreen
 import com.sabrina.gooline.features.wallet.presentation.WalletScreenRoot
 import com.sabrina.gooline.features.wallet.presentation.WalletTab
 import com.sabrina.gooline.features.wallet.presentation.WalletViewModel
+import com.sabrina.gooline.navigation.AboutAppRoute
 import com.sabrina.gooline.navigation.AuthGraph
 import com.sabrina.gooline.navigation.CargoDetailsRoute
 import com.sabrina.gooline.navigation.LoginRoute
@@ -170,7 +171,7 @@ fun MainScreen(
                         }
                     },
                     onSettingsClick = {
-
+                        rootNavController.navigate(AboutAppRoute)
                     },
                     onLogoutClick = {
                         rootNavController.navigate(LoginRoute){
