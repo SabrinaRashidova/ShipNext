@@ -31,8 +31,10 @@ import com.sabrina.gooline.features.cargo_detail.presentation.CargoDetailsScreen
 import com.sabrina.gooline.features.cargo_detail.presentation.CargoDetailsViewModel
 import com.sabrina.gooline.features.main.presentation.MainScreen
 import com.sabrina.gooline.features.my_orders.presentation.MyCargosScreen
+import com.sabrina.gooline.features.settings.presentation.AboutAppScreen
 import com.sabrina.gooline.features.wallet.presentation.topup.TopUpScreen
 import com.sabrina.gooline.features.wallet.presentation.topup.TopUpScreenRoot
+import com.sabrina.gooline.navigation.AboutAppRoute
 import com.sabrina.gooline.navigation.AuthGraph
 import com.sabrina.gooline.navigation.CargoDetailsRoute
 import com.sabrina.gooline.navigation.MainGraph
@@ -154,6 +156,13 @@ class MainActivity : ComponentActivity() {
                                 TopUpScreenRoot(
                                     onBackClick = {rootNavController.popBackStack()},
                                     onPaymentCompleted = { rootNavController.popBackStack()}
+                                )
+                            }
+                            composable<AboutAppRoute> {
+                                AboutAppScreen(
+                                    onBackClick = {
+                                        rootNavController.popBackStack()
+                                    }
                                 )
                             }
                         }

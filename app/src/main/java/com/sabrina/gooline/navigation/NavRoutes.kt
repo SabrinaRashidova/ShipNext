@@ -48,6 +48,8 @@ object TopUpRoute
 @Serializable
 object MyCargosRoute
 
+@Serializable
+object AboutAppRoute
 
 
 
