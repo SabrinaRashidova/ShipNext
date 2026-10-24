@@ -53,7 +53,7 @@ class ProfileViewModel @Inject constructor(
                     ?.replace("\"","")
                     ?: userMetadata?.get("name")?.toString()?.replace("\"", "")
                     ?: currentUser?.email?.substringBefore("@")
-                    ?: "Foydalanuvchi"
+                    .orEmpty()
 
                 val userRole = userMetadata?.get("role")?.toString()?.replace("\"", "") ?: "Yuk beruvchi"
 

@@ -53,6 +53,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
@@ -74,6 +75,22 @@ fun ProfileScreen(
 
     val state by viewModel.state.collectAsState()
     val context = LocalContext.current
+    val publishSuccessMessage = stringResource(R.string.profile_publish_success)
+    val shipperRoleLabel = stringResource(R.string.profile_role_shipper)
+    val driverRoleLabel = stringResource(R.string.profile_role_driver)
+    val profileNameFallback = stringResource(R.string.profile_name_fallback)
+    val profileErrorMessage = when (state.error) {
+        "Barcha maydonlarni to'ldiring" -> stringResource(R.string.profile_validation_error)
+        "Xatolik yuz berdi" -> stringResource(R.string.profile_load_error)
+        "Yukni joylashda xatolik" -> stringResource(R.string.profile_publish_error)
+        "Chiqishda xatolik yuz berdi" -> stringResource(R.string.profile_logout_error)
+        else -> state.error
+    }
+    val profileRoleLabel = when (state.userRole.trim().lowercase()) {
+        "", "shipper", "yuk beruvchi", "грузоотправитель" -> shipperRoleLabel
+        "driver", "haydovchi", "водитель" -> driverRoleLabel
+        else -> state.userRole
+    }
 
     var fromLocation by remember { mutableStateOf("") }
     var toLocation by remember { mutableStateOf("") }
@@ -82,7 +99,13 @@ fun ProfileScreen(
     var selectedTransport by remember { mutableStateOf("Tent") }
     var price by remember { mutableStateOf("") }
 
-    val transportTypes = listOf("Tent", "Refrigerator", "Bort", "Izoterm")
+    // Keep backend values stable; only localize the labels shown to the user.
+    val transportTypes = listOf(
+        "Tent" to R.string.transport_tent,
+        "Refrigerator" to R.string.transport_refrigerator,
+        "Bort" to R.string.transport_truck,
+        "Izoterm" to R.string.transport_isotherm
+    )
 
     LaunchedEffect(state.isLoggedOut) {
         if (state.isLoggedOut) {
@@ -96,7 +119,7 @@ fun ProfileScreen(
 
     LaunchedEffect(state.isCargoPublishedSuccess) {
         if (state.isCargoPublishedSuccess){
-            Toast.makeText(context,"Yuk muvaffaqiyatli e'lon qilindi!", Toast.LENGTH_LONG).show()
+            Toast.makeText(context, publishSuccessMessage, Toast.LENGTH_LONG).show()
             fromLocation = ""
             toLocation = ""
             price = ""
@@ -105,8 +128,8 @@ fun ProfileScreen(
     }
 
     LaunchedEffect(state.error) {
-        state.error?.let { err->
-            Toast.makeText(context, err, Toast.LENGTH_LONG).show()
+        profileErrorMessage?.let { errorMessage ->
+            Toast.makeText(context, errorMessage, Toast.LENGTH_LONG).show()
             viewModel.handleIntent(ProfileIntent.ResetPublishState)
         }
     }
@@ -132,7 +155,7 @@ fun ProfileScreen(
                 ){
                     Image(
                         painter = painterResource(id = R.drawable.bg_login),
-                        contentDescription = "Profile Avatar",
+                        contentDescription = stringResource(R.string.profile_avatar_desc),
                         modifier = Modifier.fillMaxSize(),
                         contentScale = ContentScale.Crop
                     )
@@ -140,7 +163,7 @@ fun ProfileScreen(
                 Spacer(modifier = Modifier.width(12.dp))
                 Column {
                     Text(
-                        text = state.userName.ifEmpty { "Azamat Karimov" },
+                        text = state.userName.ifEmpty { profileNameFallback },
                         color = TextPrimary,
                         fontSize = 18.sp,
                         fontWeight = FontWeight.Bold
@@ -148,7 +171,7 @@ fun ProfileScreen(
                     Spacer(modifier = Modifier.height(2.dp))
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(text = "⭐ ${ if (state.userRating > 0.0) state.userRating else 4.9}", color = Color(0xFFF59E0B),fontSize = 13.sp)
-                        Text(text = " • ${state.userRole.ifEmpty { "Yuk beruvchi" }}", color = TextSecondary, fontSize = 13.sp)
+                        Text(text = " • $profileRoleLabel", color = TextSecondary, fontSize = 13.sp)
                     }
                 }
             }
@@ -161,7 +184,7 @@ fun ProfileScreen(
             ) {
                 Icon(
                     imageVector = Icons.Default.Settings,
-                    contentDescription = "Settings",
+                    contentDescription = stringResource(R.string.profile_settings_desc),
                     tint = TextPrimary,
                     modifier = Modifier.size(20.dp)
                 )
@@ -193,7 +216,7 @@ fun ProfileScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "MENING BALANSIM",
+                            text = stringResource(R.string.profile_balance_title),
                             color = Color.White.copy(alpha = 0.8f),
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold,
@@ -208,7 +231,7 @@ fun ProfileScreen(
                     }
                     Spacer(modifier = Modifier.height(6.dp))
                     Text(
-                        text = "${state.balance.ifEmpty { "12,450,000" }} UZS",
+                        text = "${state.balance} UZS",
                         color = Color.White,
                         fontSize = 26.sp,
                         fontWeight = FontWeight.Bold
@@ -224,7 +247,7 @@ fun ProfileScreen(
                             shape = RoundedCornerShape(12.dp)
                         ) {
                             Text(
-                                text = "To'ldirish",
+                                text = stringResource(R.string.profile_top_up),
                                 color = Color(0xFFFF5722),
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 14.sp
@@ -240,7 +263,7 @@ fun ProfileScreen(
                             shape = RoundedCornerShape(12.dp)
                         ) {
                             Text(
-                                text = "Tarix",
+                                text = stringResource(R.string.profile_history),
                                 color = Color.White,
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 14.sp
@@ -255,7 +278,7 @@ fun ProfileScreen(
 
         // Create New Cargo Section Title
         Text(
-            text = "Yangi yuk qo'shish",
+            text = stringResource(R.string.profile_add_cargo),
             color = TextPrimary,
             fontSize = 18.sp,
             fontWeight = FontWeight.Bold
@@ -273,7 +296,7 @@ fun ProfileScreen(
                 OutlinedTextField(
                     value = fromLocation,
                     onValueChange = { fromLocation = it},
-                    placeholder = { Text("Qayerdan yuklanadi?", color = TextSecondary, fontSize = 14.sp) },
+                    placeholder = { Text(stringResource(R.string.profile_from_placeholder), color = TextSecondary, fontSize = 14.sp) },
                     leadingIcon = {
                         Box(modifier = Modifier.size(24.dp), contentAlignment = Alignment.Center){
                             Box(
@@ -301,7 +324,7 @@ fun ProfileScreen(
                 OutlinedTextField(
                     value = toLocation,
                     onValueChange = {toLocation = it},
-                    placeholder = { Text("Qayerga yetkaziladi?", color = TextSecondary, fontSize = 14.sp) },
+                    placeholder = { Text(stringResource(R.string.profile_to_placeholder), color = TextSecondary, fontSize = 14.sp) },
                     leadingIcon = {
                         Box(modifier = Modifier.size(24.dp), contentAlignment = Alignment.Center){
                             Box(
@@ -329,7 +352,7 @@ fun ProfileScreen(
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "YUK OG'IRLIGI (TON)",
+                            text = stringResource(R.string.profile_weight_tons),
                             color = TextSecondary,
                             fontSize = 10.sp,
                             fontWeight = FontWeight.Bold,
@@ -354,7 +377,7 @@ fun ProfileScreen(
 
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "HAJMI (M³)",
+                            text = stringResource(R.string.profile_volume),
                             color = TextSecondary,
                             fontSize = 10.sp,
                             fontWeight = FontWeight.Bold,
@@ -382,7 +405,7 @@ fun ProfileScreen(
 
                 // Transport Type Selection
                 Text(
-                    text = "TRANSPORT TURI",
+                    text = stringResource(R.string.profile_transport_type),
                     color = TextSecondary,
                     fontSize = 10.sp,
                     fontWeight = FontWeight.Bold,
@@ -392,7 +415,7 @@ fun ProfileScreen(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
-                    transportTypes.forEach { type->
+                    transportTypes.forEach { (type, labelRes)->
                         val isSelected = selectedTransport == type
                         Button(
                             onClick = { selectedTransport = type },
@@ -406,7 +429,7 @@ fun ProfileScreen(
                             contentPadding = PaddingValues(0.dp)
                         ){
                             Text(
-                                text = type,
+                                text = stringResource(labelRes),
                                 color = if (isSelected) Color.White else TextSecondary,
                                 fontSize = 11.sp,
                                 fontWeight = FontWeight.Medium
@@ -419,7 +442,7 @@ fun ProfileScreen(
 
                 // Price Offer Field
                 Text(
-                    text = "TAKlif ETILAYOTGAN NARX",
+                    text = stringResource(R.string.profile_price_offer),
                     color = TextSecondary,
                     fontSize = 10.sp,
                     fontWeight = FontWeight.Bold,
@@ -429,7 +452,7 @@ fun ProfileScreen(
                     value = price,
                     onValueChange = { price = it },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                    placeholder = { Text("UZS 0.00", color = TextSecondary) },
+                    placeholder = { Text(stringResource(R.string.profile_price_placeholder), color = TextSecondary) },
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(12.dp),
                     colors = OutlinedTextFieldDefaults.colors(
@@ -483,7 +506,7 @@ fun ProfileScreen(
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = "Yukni e'lon qilish",
+                            text = stringResource(R.string.profile_publish_cargo),
                             color = Color(0xFF0B121F),
                             fontSize = 15.sp,
                             fontWeight = FontWeight.Bold
@@ -495,7 +518,7 @@ fun ProfileScreen(
 
         Spacer(modifier = Modifier.height(24.dp))
         Text(
-            text = "BOSHQARUV",
+            text = stringResource(R.string.profile_management),
             color = TextSecondary,
             fontSize = 11.sp,
             fontWeight = FontWeight.Bold,
@@ -512,20 +535,20 @@ fun ProfileScreen(
                 ProfileMenuItem(
                     icon = Icons.Default.Inventory2,
                     iconTint = GooLineSecondary,
-                    title = "Mening yuklarim",
-                    badge = "${state.myCargoCount} ta faol",
+                    title = stringResource(R.string.profile_my_cargos),
+                    badge = stringResource(R.string.profile_active_badge, state.myCargoCount),
                     onClick = onNavigateToMyCargo
                 )
                 ProfileMenuItem(
                     icon = Icons.Default.History,
                     iconTint = Color(0xFF9333EA),
-                    title = "To'lovlar tarixi",
+                    title = stringResource(R.string.profile_payment_history),
                     onClick = onNavigateToHistory
                 )
                 ProfileMenuItem(
                     icon = Icons.AutoMirrored.Filled.ExitToApp,
                     iconTint = Color(0xFFEF4444),
-                    title = "Chiqish",
+                    title = stringResource(R.string.profile_logout),
                     titleColor = Color(0xFFEF4444),
                     showChevron = false,
                     onClick = {viewModel.handleIntent(ProfileIntent.Logout)}

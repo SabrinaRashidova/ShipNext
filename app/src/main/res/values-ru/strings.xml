@@ -20,4 +20,37 @@
     <string name="cargo_status_loading">Загрузка</string>
     <string name="cargo_status_in_transit">В пути</string>
     <string name="cargo_status_delivered">Доставлено</string>
+
+    <!-- Profile screen -->
+    <string name="profile_avatar_desc">Фото профиля</string>
+    <string name="profile_settings_desc">Настройки</string>
+    <string name="profile_role_shipper">Грузоотправитель</string>
+    <string name="profile_role_driver">Водитель</string>
+    <string name="profile_name_fallback">Пользователь</string>
+    <string name="profile_balance_title">МОЙ БАЛАНС</string>
+    <string name="profile_top_up">Пополнить</string>
+    <string name="profile_history">История</string>
+    <string name="profile_add_cargo">Добавить новый груз</string>
+    <string name="profile_from_placeholder">Откуда забрать груз?</string>
+    <string name="profile_to_placeholder">Куда доставить груз?</string>
+    <string name="profile_weight_tons">ВЕС ГРУЗА (ТОНН)</string>
+    <string name="profile_volume">ОБЪЁМ (М³)</string>
+    <string name="profile_transport_type">ТИП ТРАНСПОРТА</string>
+    <string name="profile_price_offer">ПРЕДЛАГАЕМАЯ ЦЕНА</string>
+    <string name="profile_price_placeholder">UZS 0.00</string>
+    <string name="profile_publish_cargo">Опубликовать груз</string>
+    <string name="profile_publish_success">Груз успешно опубликован!</string>
+    <string name="profile_validation_error">Заполните все поля</string>
+    <string name="profile_load_error">Произошла ошибка</string>
+    <string name="profile_publish_error">Не удалось опубликовать груз</string>
+    <string name="profile_logout_error">Не удалось выйти</string>
+    <string name="profile_management">УПРАВЛЕНИЕ</string>
+    <string name="profile_my_cargos">Мои грузы</string>
+    <string name="profile_active_badge">Активных: %1$d</string>
+    <string name="profile_payment_history">История платежей</string>
+    <string name="profile_logout">Выйти</string>
+    <string name="transport_tent">Тент</string>
+    <string name="transport_refrigerator">Рефрижератор</string>
+    <string name="transport_truck">Бортовой</string>
+    <string name="transport_isotherm">Изотерм</string>
 </resources>
