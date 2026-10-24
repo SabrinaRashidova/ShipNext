@@ -11,5 +11,13 @@
     <string name="about_description">GooLine is a logistics app that connects shippers and drivers.</string>
     <string name="about_version">Version %1$s</string>
 
-
+    <!-- My Cargos -->
+    <string name="navigate_back">Back</string>
+    <string name="my_cargos_title">My cargos</string>
+    <string name="my_cargos_empty">You haven\'t posted any cargos yet</string>
+    <string name="cargo_status_waiting_driver">Waiting for a driver</string>
+    <string name="cargo_status_driver_found">Driver found</string>
+    <string name="cargo_status_loading">Loading</string>
+    <string name="cargo_status_in_transit">In transit</string>
+    <string name="cargo_status_delivered">Delivered</string>
 </resources>

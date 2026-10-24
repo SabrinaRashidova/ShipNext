@@ -1,11 +1,8 @@
 package com.sabrina.gooline
 
-import android.content.Intent
-import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.util.Log
-import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatActivity
@@ -31,10 +28,9 @@ import com.sabrina.gooline.features.auth.navigation.authNavGraph
 import com.sabrina.gooline.features.cargo_detail.presentation.CargoDetailsScreen
 import com.sabrina.gooline.features.cargo_detail.presentation.CargoDetailsViewModel
 import com.sabrina.gooline.features.main.presentation.MainScreen
-import com.sabrina.gooline.features.my_orders.presentation.MyCargosScreen
+import com.sabrina.gooline.features.my_cargos.presentation.MyCargosScreen
 import com.sabrina.gooline.features.settings.presentation.AboutAppScreen
 import com.sabrina.gooline.features.settings.presentation.SettingsScreen
-import com.sabrina.gooline.features.wallet.presentation.topup.TopUpScreen
 import com.sabrina.gooline.features.wallet.presentation.topup.TopUpScreenRoot
 import com.sabrina.gooline.navigation.AboutAppRoute
 import com.sabrina.gooline.navigation.AuthGraph

@@ -1,4 +1,4 @@
-package com.sabrina.gooline.features.my_orders.presentation
+package com.sabrina.gooline.features.my_cargos.presentation
 
 import com.sabrina.gooline.domain.model.CargoInfo
 

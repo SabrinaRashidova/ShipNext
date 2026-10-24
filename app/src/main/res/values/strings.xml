@@ -30,7 +30,7 @@
     <string name="timeline_en_route_to_format">%1$s tomonga yo\'l olingan</string>
     <string name="timeline_default_location_note">Jizzax viloyatidan o\'tmoqda</string>
     <string name="timeline_progress_sample">45% bosib o\'tildi</string>
-    <string name="timeline_unloading_destination">Tushirish manzili</string>
+    <string name="timeline_unloading_destination" translatable="false">Tushirish manzili</string>
     <string name="pending_status">Kutilmoqda</string>
 
     <!-- Buttons & Actions -->
@@ -127,6 +127,16 @@
     <string name="about_title">Ilova haqida</string>
     <string name="about_description">GooLine — buyurtmachilar va haydovchilarni bog‘laydigan logistika ilovasi.</string>
     <string name="about_version">Versiya %1$s</string>
+
+    <!-- My Cargos -->
+    <string name="navigate_back">Orqaga</string>
+    <string name="my_cargos_title">Mening yuklarim</string>
+    <string name="my_cargos_empty">Siz hali yuk e\'lon qilmagansiz</string>
+    <string name="cargo_status_waiting_driver">Haydovchi kutilmoqda</string>
+    <string name="cargo_status_driver_found">Haydovchi topildi</string>
+    <string name="cargo_status_loading">Yuklanmoqda</string>
+    <string name="cargo_status_in_transit">Yo\'lda</string>
+    <string name="cargo_status_delivered">Yetkazildi</string>
 
 </resources>
 

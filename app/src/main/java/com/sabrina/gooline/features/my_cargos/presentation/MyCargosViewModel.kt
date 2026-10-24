@@ -1,4 +1,4 @@
-package com.sabrina.gooline.features.my_orders.presentation
+package com.sabrina.gooline.features.my_cargos.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope

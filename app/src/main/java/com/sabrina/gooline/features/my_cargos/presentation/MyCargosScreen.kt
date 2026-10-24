@@ -1,5 +1,6 @@
-package com.sabrina.gooline.features.my_orders.presentation
+package com.sabrina.gooline.features.my_cargos.presentation
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -21,11 +22,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.sabrina.gooline.R
 import com.sabrina.gooline.core.components.cargo.CargoCard
 import com.sabrina.gooline.core.theme.GooLineBackground
 import com.sabrina.gooline.core.theme.GooLineSecondary
@@ -53,12 +56,12 @@ fun MyCargosScreen(
             IconButton(onClick = onBackClick) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                    contentDescription = "Orqaga",
+                    contentDescription =stringResource(R.string.navigate_back),
                     tint = Color.White
                 )
             }
             Text(
-                text = "Mening yuklarim",
+                text =  stringResource(R.string.my_cargos_title),
                 color = Color.White,
                 fontSize = 22.sp,
                 fontWeight = FontWeight.Bold
@@ -75,7 +78,7 @@ fun MyCargosScreen(
             }
             state.cargos.isEmpty() -> {
                 Text(
-                    text = "Siz hali yuk e'lon qilmagansiz",
+                    text = stringResource(R.string.my_cargos_empty),
                     color = TextSecondary,
                     modifier = Modifier
                         .align(Alignment.CenterHorizontally)
@@ -91,7 +94,7 @@ fun MyCargosScreen(
                     items(state.cargos, key = { it.id }) { cargo ->
                         Column {
                             Text(
-                                text = cargo.status.toMyCargoStatusLabel(),
+                                text = cargo.status.toMyCargoStatusRes()?.let { stringResource(it) } ?: cargo.status,
                                 color = GooLineSecondary,
                                 fontSize = 13.sp,
                                 fontWeight = FontWeight.SemiBold,
@@ -109,11 +112,12 @@ fun MyCargosScreen(
     }
 }
 
-private fun String.toMyCargoStatusLabel(): String = when (uppercase()){
-    "AVAILABLE", "ACTIVE" -> "Haydovchi kutilmoqda"
-    "ACCEPTED" -> "Haydovchi topildi"
-    "LOADING" -> "Yuklanmoqda"
-    "IN_TRANSIT", "IN-TRANSIT", "IN TRANSIT" -> "Yo'lda"
-    "COMPLETED", "DELIVERED" -> "Yetkazildi"
-    else -> this
+@StringRes
+private fun String.toMyCargoStatusRes(): Int? = when (uppercase()) {
+    "AVAILABLE", "ACTIVE" -> R.string.cargo_status_waiting_driver
+    "ACCEPTED" -> R.string.cargo_status_driver_found
+    "LOADING" -> R.string.cargo_status_loading
+    "IN_TRANSIT", "IN-TRANSIT", "IN TRANSIT" -> R.string.cargo_status_in_transit
+    "COMPLETED", "DELIVERED" -> R.string.cargo_status_delivered
+    else -> null
 }
