@@ -209,13 +209,9 @@ class WalletViewModel @Inject constructor(
         }
     }
 
-    private fun WeeklyWalletCredit.toDayEarning(): DayEarning {
-        val dayLabels = listOf("Du", "Se", "Ch", "Pa", "Ju", "Sha", "Ya")
-
-        return DayEarning(
-            dayLabel = dayLabels.getOrElse(weekdayNumber - 1) { "" },
-            amount = amount,
-            isToday = isToday
-        )
-    }
+    private fun WeeklyWalletCredit.toDayEarning() = DayEarning(
+        weekdayNumber = weekdayNumber,
+        amount = amount,
+        isToday = isToday
+    )
 }

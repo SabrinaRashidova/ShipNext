@@ -166,6 +166,14 @@
     <string name="transaction_status_cancelled">BEKOR QILINDI</string>
     <string name="transaction_status_failed">XATOLIK</string>
 
+    <string name="weekday_mon_short">Du</string>
+    <string name="weekday_tue_short">Se</string>
+    <string name="weekday_wed_short">Ch</string>
+    <string name="weekday_thu_short">Pa</string>
+    <string name="weekday_fri_short">Ju</string>
+    <string name="weekday_sat_short">Sha</string>
+    <string name="weekday_sun_short">Ya</string>
+
     <!-- Withdraw Bottom Sheet Strings -->
     <string name="withdraw_title">Pul yechib olish</string>
     <string name="withdraw_available_balance">Mavjud balans: %1$s %2$s</string>

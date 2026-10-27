@@ -145,4 +145,12 @@
     <string name="transaction_status_cancelled">CANCELLED</string>
     <string name="transaction_status_failed">FAILED</string>
 
+    <string name="weekday_mon_short">Mon</string>
+    <string name="weekday_tue_short">Tue</string>
+    <string name="weekday_wed_short">Wed</string>
+    <string name="weekday_thu_short">Thu</string>
+    <string name="weekday_fri_short">Fri</string>
+    <string name="weekday_sat_short">Sat</string>
+    <string name="weekday_sun_short">Sun</string>
+
 </resources>

@@ -33,6 +33,8 @@ import androidx.compose.ui.unit.sp
 import com.sabrina.gooline.core.theme.GooLineCardBorder
 import com.sabrina.gooline.core.theme.GooLineSecondary
 import com.sabrina.gooline.core.theme.TextSecondary
+import androidx.compose.ui.res.stringResource
+import com.sabrina.gooline.R
 
 @Composable
 fun WeeklyEarningsChart(
@@ -79,6 +81,16 @@ fun WeeklyEarningsChart(
             verticalAlignment = Alignment.Bottom
         ) {
             weeklyData.forEachIndexed { index, dayEarning ->
+                val dayLabelRes = when (dayEarning.weekdayNumber) {
+                    1 -> R.string.weekday_mon_short
+                    2 -> R.string.weekday_tue_short
+                    3 -> R.string.weekday_wed_short
+                    4 -> R.string.weekday_thu_short
+                    5 -> R.string.weekday_fri_short
+                    6 -> R.string.weekday_sat_short
+                    7 -> R.string.weekday_sun_short
+                    else -> null
+                }
                 val isSelected = index == selectedIndex
                 val fillRatio = (dayEarning.amount / maxAmount).toFloat().coerceIn(0.08f, 1f)
 
@@ -121,7 +133,7 @@ fun WeeklyEarningsChart(
 
                     // Day Label
                     Text(
-                        text = dayEarning.dayLabel,
+                        text = dayLabelRes?.let { stringResource(it) } ?: "",
                         color = if (isSelected) GooLineSecondary else TextSecondary,
                         fontSize = 12.sp,
                         fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal
