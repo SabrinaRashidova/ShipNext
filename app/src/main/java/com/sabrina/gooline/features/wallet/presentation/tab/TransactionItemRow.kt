@@ -24,9 +24,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.sabrina.gooline.R
 import com.sabrina.gooline.core.theme.GooLineBackgroundDarker
 import com.sabrina.gooline.core.theme.GooLineCardBorder
 import com.sabrina.gooline.core.theme.GooLineError
@@ -40,6 +42,32 @@ fun TransactionItemRow(
     transaction: TransactionInfo,
     decimalFormatter: android.icu.text.DecimalFormat
 ) {
+
+    val localizedTitle = when {
+        transaction.title.startsWith("Demo top-up: ", ignoreCase = true) ->
+            stringResource(
+                R.string.wallet_demo_topup_transaction_title,
+                transaction.title.substringAfter(": ").trim()
+            )
+
+        transaction.title.startsWith("Pul yechib olish (", ignoreCase = true) ->
+            stringResource(
+                R.string.wallet_withdraw_transaction_title,
+                transaction.title.substringAfter("(").removeSuffix(")")
+            )
+
+        else -> transaction.title
+    }
+
+    val localizedStatus = when (transaction.statusText.uppercase()) {
+        "COMPLETED" -> stringResource(R.string.transaction_status_completed)
+        "PENDING" -> stringResource(R.string.transaction_status_pending)
+        "DECLINED" -> stringResource(R.string.transaction_status_declined)
+        "CANCELLED" -> stringResource(R.string.transaction_status_cancelled)
+        "FAILED" -> stringResource(R.string.transaction_status_failed)
+        else -> transaction.statusText
+    }
+
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
@@ -72,7 +100,7 @@ fun TransactionItemRow(
                 modifier = Modifier.weight(1f)
             ) {
                 Text(
-                    text = transaction.title,
+                    text = localizedTitle,
                     color = Color.White,
                     fontSize = 15.sp,
                     fontWeight = FontWeight.Bold
@@ -99,7 +127,7 @@ fun TransactionItemRow(
                 )
                 Spacer(modifier = Modifier.height(2.dp))
                 Text(
-                    text = transaction.statusText,
+                    text = localizedStatus,
                     color = TextSecondary,
                     fontSize = 11.sp
                 )

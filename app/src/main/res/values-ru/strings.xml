@@ -138,4 +138,12 @@
     <string name="demo_topup_approved">Демо-оплата подтверждена</string>
     <string name="demo_payment_declined">Демо-оплата отклонена</string>
     <string name="demo_payment_cancelled">Демо-оплата отменена</string>
+
+    <string name="wallet_demo_topup_transaction_title">Демо-пополнение: %1$s</string>
+    <string name="wallet_withdraw_transaction_title">Вывод средств (%1$s)</string>
+    <string name="transaction_status_completed">ВЫПОЛНЕНО</string>
+    <string name="transaction_status_pending">ОЖИДАЕТСЯ</string>
+    <string name="transaction_status_declined">ОТКЛОНЕНО</string>
+    <string name="transaction_status_cancelled">ОТМЕНЕНО</string>
+    <string name="transaction_status_failed">ОШИБКА</string>
 </resources>

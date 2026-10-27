@@ -137,4 +137,12 @@
     <string name="demo_payment_declined">Demo payment declined</string>
     <string name="demo_payment_cancelled">Demo payment cancelled</string>
 
+    <string name="wallet_demo_topup_transaction_title">Demo top-up: %1$s</string>
+    <string name="wallet_withdraw_transaction_title">Withdrawal (%1$s)</string>
+    <string name="transaction_status_completed">COMPLETED</string>
+    <string name="transaction_status_pending">PENDING</string>
+    <string name="transaction_status_declined">DECLINED</string>
+    <string name="transaction_status_cancelled">CANCELLED</string>
+    <string name="transaction_status_failed">FAILED</string>
+
 </resources>

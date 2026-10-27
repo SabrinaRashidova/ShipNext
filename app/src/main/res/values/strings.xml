@@ -158,6 +158,14 @@
     <string name="demo_payment_declined">Demo to\'lov rad etildi</string>
     <string name="demo_payment_cancelled">Demo to\'lov bekor qilindi</string>
 
+    <string name="wallet_demo_topup_transaction_title">Demo to\'lov: %1$s</string>
+    <string name="wallet_withdraw_transaction_title">Pul yechib olish (%1$s)</string>
+    <string name="transaction_status_completed">YAKUNLANDI</string>
+    <string name="transaction_status_pending">KUTILMOQDA</string>
+    <string name="transaction_status_declined">RAD ETILDI</string>
+    <string name="transaction_status_cancelled">BEKOR QILINDI</string>
+    <string name="transaction_status_failed">XATOLIK</string>
+
     <!-- Withdraw Bottom Sheet Strings -->
     <string name="withdraw_title">Pul yechib olish</string>
     <string name="withdraw_available_balance">Mavjud balans: %1$s %2$s</string>
