@@ -76,6 +76,22 @@ fun WalletScreenRoot(
     val lifecycleOwner = LocalLifecycleOwner.current
 
     val withdrawRequestSent = stringResource(R.string.withdraw_request_sent)
+    val walletErrorTranslations = mapOf(
+        "Kartalarni sinxronlashda xatolik" to
+                stringResource(R.string.wallet_cards_sync_error),
+        "Summani to'g'ri kiriting" to
+                stringResource(R.string.wallet_invalid_amount),
+        "Mablag' yetarli emas" to
+                stringResource(R.string.insufficient_funds),
+        "Mablag' yechib olishda xatolik" to
+                stringResource(R.string.wallet_withdraw_error),
+        "Tarixni yuklab bo'lmadi" to
+                stringResource(R.string.wallet_history_load_error),
+        "Kartani o'chirishda xatolik yuz berdi" to
+                stringResource(R.string.wallet_card_delete_error),
+        "Asosiy kartani o'zgartirishda xatolik yuz berdi" to
+                stringResource(R.string.wallet_primary_card_error)
+    )
 
     DisposableEffect(lifecycleOwner,viewModel) {
         val observer = LifecycleEventObserver{_,event ->
@@ -99,7 +115,8 @@ fun WalletScreenRoot(
                     makeText(context, withdrawRequestSent, Toast.LENGTH_SHORT).show()
                 }
                 is WalletEvent.ShowError -> {
-                    makeText(context, event.message, Toast.LENGTH_LONG).show()
+                    val message = walletErrorTranslations[event.message] ?: event.message
+                    makeText(context, message, Toast.LENGTH_LONG).show()
                 }
             }
         }

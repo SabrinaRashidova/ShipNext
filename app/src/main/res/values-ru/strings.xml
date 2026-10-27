@@ -154,4 +154,11 @@
     <string name="weekday_fri_short">Пт</string>
     <string name="weekday_sat_short">Сб</string>
     <string name="weekday_sun_short">Вс</string>
+
+    <string name="wallet_cards_sync_error">Не удалось синхронизировать карты</string>
+    <string name="wallet_invalid_amount">Введите корректную сумму</string>
+    <string name="wallet_withdraw_error">Не удалось вывести средства</string>
+    <string name="wallet_history_load_error">Не удалось загрузить историю операций</string>
+    <string name="wallet_card_delete_error">Не удалось удалить карту</string>
+    <string name="wallet_primary_card_error">Не удалось изменить основную карту</string>
 </resources>
