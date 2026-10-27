@@ -3,7 +3,7 @@
     <string name="settings_title">Settings</string>
     <string name="settings_language">Language</string>
     <string name="settings_about_app">About the app</string>
-    <string name="language_uzbek">O‘zbekcha</string>
+    <string name="language_uzbek">O\‘zbekcha</string>
     <string name="language_russian">Русский</string>
     <string name="language_english">English</string>
 
@@ -72,4 +72,18 @@
     <string name="withdraw_request_sent">Withdrawal request submitted</string>
     <string name="wallet_history_heading">Transaction history</string>
     <string name="wallet_history_empty">No transactions found</string>
+
+    <string name="wallet_cards_title">My cards</string>
+    <string name="wallet_add_card">Add a new card</string>
+    <string name="wallet_cards_empty_title">No cards linked</string>
+    <string name="wallet_cards_empty_description">Add a bank card to withdraw funds and make payments</string>
+    <string name="wallet_card_primary">Primary</string>
+    <string name="wallet_card_make_primary">Set as primary card</string>
+    <string name="wallet_card_delete">Delete</string>
+    <string name="wallet_cardholder_fallback">Cardholder</string>
+    <string name="wallet_unknown_card">Card</string>
+    <plurals name="wallet_card_count">
+        <item quantity="one">%1$d card</item>
+        <item quantity="other">%1$d cards</item>
+    </plurals>
 </resources>

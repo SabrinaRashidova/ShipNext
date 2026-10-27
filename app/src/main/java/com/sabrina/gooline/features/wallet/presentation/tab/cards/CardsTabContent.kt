@@ -21,9 +21,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.sabrina.gooline.R
 import com.sabrina.gooline.core.theme.GooLineCardBorder
 import com.sabrina.gooline.core.theme.TextSecondary
 import com.sabrina.gooline.features.wallet.domain.model.BankCard
@@ -46,7 +49,7 @@ fun CardsTabContent(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = "Mening kartalarim",
+                text = stringResource(R.string.wallet_cards_title),
                 color = Color.White,
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Bold
@@ -54,7 +57,11 @@ fun CardsTabContent(
 
             if (cards.isNotEmpty()) {
                 Text(
-                    text = "${cards.size} ta karta",
+                    text = pluralStringResource(
+                        R.plurals.wallet_card_count,
+                        cards.size,
+                        cards.size
+                    ),
                     color = TextSecondary,
                     fontSize = 13.sp
                 )
@@ -94,7 +101,7 @@ fun CardsTabContent(
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = "Yangi karta qo'shish",
+                            text = stringResource(R.string.wallet_add_card),
                             color = Color.White,
                             fontWeight = FontWeight.Bold,
                             fontSize = 14.sp

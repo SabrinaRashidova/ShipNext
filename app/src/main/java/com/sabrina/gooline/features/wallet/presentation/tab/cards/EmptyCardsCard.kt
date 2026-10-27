@@ -26,9 +26,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.sabrina.gooline.R
 import com.sabrina.gooline.core.theme.GooLineBackgroundDarker
 import com.sabrina.gooline.core.theme.GooLineCardBorder
 import com.sabrina.gooline.core.theme.GooLineSecondary
@@ -68,7 +70,7 @@ fun EmptyCardsCard(
             Spacer(modifier = Modifier.height(16.dp))
 
             Text(
-                text = "Birorta ham karta ulangan emas",
+                text = stringResource(R.string.wallet_cards_empty_title),
                 color = Color.White,
                 fontSize = 16.sp,
                 fontWeight = FontWeight.Bold
@@ -77,7 +79,7 @@ fun EmptyCardsCard(
             Spacer(modifier = Modifier.height(6.dp))
 
             Text(
-                text = "Mablag'larni yechib olish va to'lovlarni amalga oshirish uchun bank kartangizni qo'shing",
+                text = stringResource(R.string.wallet_cards_empty_description),
                 color = TextSecondary,
                 fontSize = 13.sp,
                 modifier = Modifier.padding(horizontal = 8.dp),

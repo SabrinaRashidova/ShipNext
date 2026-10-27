@@ -27,14 +27,17 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.sabrina.gooline.R
 import com.sabrina.gooline.core.theme.GooLineBackgroundDarker
 import com.sabrina.gooline.core.theme.GooLineBadgeBgAmber
 import com.sabrina.gooline.core.theme.GooLineWarningAmber
 import com.sabrina.gooline.core.theme.TextSecondary
 import com.sabrina.gooline.features.wallet.domain.model.BankCard
+import com.sabrina.gooline.features.wallet.domain.model.CardType
 
 @Composable
 fun BankCardItem(
@@ -72,7 +75,11 @@ fun BankCardItem(
                     )
                     Spacer(modifier = Modifier.width(10.dp))
                     Text(
-                        text = card.cardType.displayName,
+                        text = if (card.cardType == CardType.UNKNOWN) {
+                            stringResource(R.string.wallet_unknown_card)
+                        } else {
+                            card.cardType.displayName
+                        },
                         color = Color.White,
                         fontSize = 15.sp,
                         fontWeight = FontWeight.Bold
@@ -88,7 +95,7 @@ fun BankCardItem(
                                 .padding(horizontal = 8.dp, vertical = 4.dp)
                         ) {
                             Text(
-                                text = "Asosiy",
+                                text = stringResource(R.string.wallet_card_primary),
                                 color = GooLineWarningAmber,
                                 fontSize = 11.sp,
                                 fontWeight = FontWeight.Bold
@@ -98,7 +105,7 @@ fun BankCardItem(
                         IconButton(onClick = onSetPrimary, modifier = Modifier.size(32.dp)) {
                             Icon(
                                 imageVector = Icons.Outlined.StarBorder,
-                                contentDescription = "Asosiy qilish",
+                                contentDescription = stringResource(R.string.wallet_card_make_primary),
                                 tint = TextSecondary,
                                 modifier = Modifier.size(20.dp)
                             )
@@ -110,7 +117,7 @@ fun BankCardItem(
                     IconButton(onClick = onDelete, modifier = Modifier.size(32.dp)) {
                         Icon(
                             imageVector = Icons.Default.DeleteOutline,
-                            contentDescription = "O'chirish",
+                            contentDescription = stringResource(R.string.wallet_card_delete),
                             tint = Color(0xFFFF5252),
                             modifier = Modifier.size(20.dp)
                         )
@@ -138,7 +145,7 @@ fun BankCardItem(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = card.cardholderName ?: "Karta egasi",
+                    text = card.cardholderName ?: stringResource(R.string.wallet_cardholder_fallback),
                     color = TextSecondary,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Medium

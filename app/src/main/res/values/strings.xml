@@ -100,10 +100,24 @@
     <string name="support_needed_subtitle">To\'lovlar bo\'yicha savollaringiz bo\'lsa bizga yozing.</string>
     <string name="contact_operator">Operator bilan bog\'lanish</string>
     <string name="wallet_statement_desc">Hisobot</string>
-    <string name="wallet_add_funds_desc">Mablag\' qo'shish</string>
+    <string name="wallet_add_funds_desc">Mablag\' qo\'shish</string>
     <string name="withdraw_request_sent">Pul yechish so\'rovi yuborildi</string>
     <string name="wallet_history_heading">Barcha amallar tarixi</string>
     <string name="wallet_history_empty">Tarixda operatsiyalar topilmadi</string>
+
+    <string name="wallet_cards_title">Mening kartalarim</string>
+    <string name="wallet_add_card">Yangi karta qo\'shish</string>
+    <string name="wallet_cards_empty_title">Birorta ham karta ulanmagan</string>
+    <string name="wallet_cards_empty_description">Pul yechib olish va to\'lov qilish uchun bank kartangizni qo\'shing</string>
+    <string name="wallet_card_primary">Asosiy</string>
+    <string name="wallet_card_make_primary">Asosiy karta qilish</string>
+    <string name="wallet_card_delete">O\'chirish</string>
+    <string name="wallet_cardholder_fallback">Karta egasi</string>
+    <string name="wallet_unknown_card">Karta</string>
+    <plurals name="wallet_card_count">
+        <item quantity="one">%1$d ta karta</item>
+        <item quantity="other">%1$d ta karta</item>
+    </plurals>
 
     <!-- Withdraw Bottom Sheet Strings -->
     <string name="withdraw_title">Pul yechib olish</string>

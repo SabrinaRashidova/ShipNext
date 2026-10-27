@@ -72,4 +72,20 @@
     <string name="withdraw_request_sent">Запрос на вывод отправлен</string>
     <string name="wallet_history_heading">История операций</string>
     <string name="wallet_history_empty">Операции не найдены</string>
+
+    <string name="wallet_cards_title">Мои карты</string>
+    <string name="wallet_add_card">Добавить новую карту</string>
+    <string name="wallet_cards_empty_title">Нет привязанных карт</string>
+    <string name="wallet_cards_empty_description">Добавьте банковскую карту для вывода средств и оплаты</string>
+    <string name="wallet_card_primary">Основная</string>
+    <string name="wallet_card_make_primary">Сделать основной картой</string>
+    <string name="wallet_card_delete">Удалить</string>
+    <string name="wallet_cardholder_fallback">Владелец карты</string>
+    <string name="wallet_unknown_card">Карта</string>
+    <plurals name="wallet_card_count">
+        <item quantity="one">%1$d карта</item>
+        <item quantity="few">%1$d карты</item>
+        <item quantity="many">%1$d карт</item>
+        <item quantity="other">%1$d карты</item>
+    </plurals>
 </resources>
