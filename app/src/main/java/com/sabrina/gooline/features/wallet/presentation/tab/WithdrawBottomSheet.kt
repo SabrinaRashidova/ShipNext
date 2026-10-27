@@ -51,6 +51,7 @@ import com.sabrina.gooline.core.theme.GooLineError
 import com.sabrina.gooline.core.theme.GooLineSecondary
 import com.sabrina.gooline.core.theme.TextSecondary
 import com.sabrina.gooline.features.wallet.domain.model.BankCard
+import com.sabrina.gooline.features.wallet.domain.model.CardType
 import java.text.DecimalFormat
 import java.text.DecimalFormatSymbols
 
@@ -131,7 +132,7 @@ fun WithdrawBottomSheet(
                 Spacer(modifier = Modifier.width(12.dp))
                 Column {
                     Text(
-                        text = "Pul qaysi kartaga yechilsin?",
+                        text = stringResource(R.string.withdraw_select_card),
                         color = TextSecondary,
                         fontSize = 13.sp,
                         fontWeight = FontWeight.SemiBold
@@ -140,7 +141,11 @@ fun WithdrawBottomSheet(
                     Spacer(modifier = Modifier.height(8.dp))
 
                     if (cards.isEmpty()) {
-                        Text("Avval bank kartasini qo'shing", color = GooLineError, fontSize = 13.sp)
+                        Text(
+                            stringResource(R.string.withdraw_no_cards),
+                            color = GooLineError,
+                            fontSize = 13.sp
+                        )
                     } else Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         cards.forEach { card ->
                             val isSelected = card.id == selectedCard?.id
@@ -170,10 +175,13 @@ fun WithdrawBottomSheet(
 
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(
-                                        text = if (card.isPrimary) "Asosiy karta" else card.cardType.displayName,
-                                        color = Color.White,
-                                        fontSize = 14.sp,
-                                        fontWeight = FontWeight.Bold
+                                        text = if (card.isPrimary) {
+                                            stringResource(R.string.withdraw_primary_card)
+                                        } else if (card.cardType == CardType.UNKNOWN) {
+                                            stringResource(R.string.wallet_unknown_card)
+                                        } else {
+                                            card.cardType.displayName
+                                        },
                                     )
                                     Text(
                                         text = card.panMasked,
@@ -185,7 +193,7 @@ fun WithdrawBottomSheet(
                                 if (isSelected) {
                                     Icon(
                                         imageVector = Icons.Default.CheckCircle,
-                                        contentDescription = "Tanlangan karta",
+                                        contentDescription =  stringResource(R.string.withdraw_selected_card_desc),
                                         tint = GooLineSecondary
                                     )
                                 }

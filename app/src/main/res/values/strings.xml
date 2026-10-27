@@ -137,6 +137,11 @@
     <string name="otp_verify_button">Tasdiqlash</string>
     <string name="otp_invalid">SMS kod noto\'g\'ri (Demo: 123456)</string>
 
+    <string name="withdraw_select_card">Pul qaysi kartaga yechilsin?</string>
+    <string name="withdraw_no_cards">Avval bank kartasini qo\'shing</string>
+    <string name="withdraw_primary_card">Asosiy karta</string>
+    <string name="withdraw_selected_card_desc">Tanlangan karta</string>
+
     <!-- Withdraw Bottom Sheet Strings -->
     <string name="withdraw_title">Pul yechib olish</string>
     <string name="withdraw_available_balance">Mavjud balans: %1$s %2$s</string>

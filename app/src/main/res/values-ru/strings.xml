@@ -106,4 +106,16 @@
     <string name="otp_code_label">Код из SMS</string>
     <string name="otp_verify_button">Подтвердить</string>
     <string name="otp_invalid">Неверный SMS-код (демо: 123456)</string>
+
+    <string name="withdraw_title">Вывод средств</string>
+    <string name="withdraw_available_balance">Доступный баланс: %1$s %2$s</string>
+    <string name="enter_amount_label">Введите сумму</string>
+    <string name="insufficient_funds">Недостаточно средств</string>
+    <string name="preset_max">Максимум</string>
+    <string name="preset_thousand_format">%1$d тыс.</string>
+    <string name="confirm_and_transfer">Подтвердить и перевести</string>
+    <string name="withdraw_select_card">Выберите карту для вывода</string>
+    <string name="withdraw_no_cards">Сначала добавьте банковскую карту</string>
+    <string name="withdraw_primary_card">Основная карта</string>
+    <string name="withdraw_selected_card_desc">Выбранная карта</string>
 </resources>

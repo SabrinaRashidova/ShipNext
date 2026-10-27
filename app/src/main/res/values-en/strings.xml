@@ -104,4 +104,17 @@
     <string name="otp_code_label">SMS code</string>
     <string name="otp_verify_button">Verify</string>
     <string name="otp_invalid">Incorrect SMS code (Demo: 123456)</string>
+
+    <string name="withdraw_title">Withdraw money</string>
+    <string name="withdraw_available_balance">Available balance: %1$s %2$s</string>
+    <string name="enter_amount_label">Enter amount</string>
+    <string name="insufficient_funds">Insufficient funds</string>
+    <string name="preset_max">Maximum</string>
+    <string name="preset_thousand_format">%1$dk</string>
+    <string name="confirm_and_transfer">Confirm and transfer</string>
+    <string name="withdraw_select_card">Choose a card for withdrawal</string>
+    <string name="withdraw_no_cards">Add a bank card first</string>
+    <string name="withdraw_primary_card">Primary card</string>
+    <string name="withdraw_selected_card_desc">Selected card</string>
+
 </resources>
