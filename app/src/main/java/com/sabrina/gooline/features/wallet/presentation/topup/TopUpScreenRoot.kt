@@ -5,8 +5,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.sabrina.gooline.R
 
 @Composable
 fun TopUpScreenRoot(
@@ -17,6 +19,10 @@ fun TopUpScreenRoot(
     val state by viewmodel.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
 
+    val approvedMessage = stringResource(R.string.demo_topup_approved)
+    val declinedMessage = stringResource(R.string.demo_payment_declined)
+    val cancelledMessage = stringResource(R.string.demo_payment_cancelled)
+
     LaunchedEffect(Unit) {
         viewmodel.events.collect { event ->
             when(event) {
@@ -25,7 +31,7 @@ fun TopUpScreenRoot(
                         "COMPLETED" -> {
                             Toast.makeText(
                                 context,
-                                "Demo top-up approved",
+                                approvedMessage,
                                 Toast.LENGTH_SHORT
                             ).show()
                             onPaymentCompleted()
@@ -33,13 +39,13 @@ fun TopUpScreenRoot(
 
                         "DECLINED" -> Toast.makeText(
                             context,
-                            "Demo payment declined",
+                            declinedMessage,
                             Toast.LENGTH_SHORT
                         ).show()
 
                         "CANCELLED" -> Toast.makeText(
                             context,
-                            "Demo payment cancelled",
+                            cancelledMessage,
                             Toast.LENGTH_SHORT
                         ).show()
                     }

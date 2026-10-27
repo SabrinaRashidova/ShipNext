@@ -142,6 +142,22 @@
     <string name="withdraw_primary_card">Asosiy karta</string>
     <string name="withdraw_selected_card_desc">Tanlangan karta</string>
 
+    <string name="top_up_back_desc">Orqaga</string>
+    <string name="top_up_provider_selected_desc">Tanlangan</string>
+    <string name="demo_checkout_title">Demo to\'lov</string>
+    <string name="demo_checkout_cancel_desc">Demo to\'lovdan chiqish</string>
+    <string name="demo_payment_notice">DEMO TO\'LOV — HAQIQIY TO\'LOV EMAS</string>
+    <string name="demo_provider_format">To\'lov tizimi: %1$s</string>
+    <string name="demo_amount_format">Summa: %1$s UZS</string>
+    <string name="demo_reference_format">Raqam: %1$s</string>
+    <string name="demo_no_charge">Bu portfolio uchun demo. Kartadan pul yechilmaydi.</string>
+    <string name="demo_approve">Demo to\'lovni tasdiqlash</string>
+    <string name="demo_decline">Rad etish</string>
+    <string name="demo_cancel">Bekor qilish</string>
+    <string name="demo_topup_approved">Demo to\'lov tasdiqlandi</string>
+    <string name="demo_payment_declined">Demo to\'lov rad etildi</string>
+    <string name="demo_payment_cancelled">Demo to\'lov bekor qilindi</string>
+
     <!-- Withdraw Bottom Sheet Strings -->
     <string name="withdraw_title">Pul yechib olish</string>
     <string name="withdraw_available_balance">Mavjud balans: %1$s %2$s</string>

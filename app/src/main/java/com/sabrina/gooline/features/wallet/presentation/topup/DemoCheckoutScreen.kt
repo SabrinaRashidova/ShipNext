@@ -27,9 +27,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.sabrina.gooline.R
 import com.sabrina.gooline.core.theme.GooLineBackground
 import com.sabrina.gooline.core.theme.GooLineButtonTextDark
 import com.sabrina.gooline.core.theme.GooLineSecondary
@@ -95,16 +97,16 @@ fun DemoCheckoutScreen(
                     .padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                Text("Provider: ${payment.provider}", color = Color.White)
+                Text(stringResource(R.string.demo_provider_format, payment.provider), color = Color.White)
                 Text(
-                    "Amount: ${formatter.format(payment.amount)} UZS",
+                    stringResource(R.string.demo_amount_format, formatter.format(payment.amount)),
                     color = Color.White,
                     fontSize = 22.sp,
                     fontWeight = FontWeight.Bold
                 )
-                Text("Reference: ${payment.reference}", color = TextSecondary)
+                Text(stringResource(R.string.demo_reference_format, payment.reference), color = TextSecondary)
                 Text(
-                    "This is a portfolio demo. No card is charged.",
+                    stringResource(R.string.demo_no_charge),
                     color = TextSecondary
                 )
             }

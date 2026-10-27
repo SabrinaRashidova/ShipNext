@@ -86,7 +86,7 @@ fun TopUpScreen(
                     IconButton(onClick = onBackClick) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back",
+                            contentDescription = stringResource(R.string.top_up_back_desc),
                             tint = Color.White
                         )
                     }
@@ -167,7 +167,7 @@ fun TopUpScreen(
                                 if (isSelected) {
                                     Icon(
                                         imageVector = Icons.Default.CheckCircle,
-                                        contentDescription = "Selected",
+                                        contentDescription = stringResource(R.string.top_up_provider_selected_desc),
                                         tint = GooLineSecondary,
                                         modifier = Modifier.size(22.dp)
                                     )

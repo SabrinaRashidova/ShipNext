@@ -118,4 +118,24 @@
     <string name="withdraw_no_cards">Сначала добавьте банковскую карту</string>
     <string name="withdraw_primary_card">Основная карта</string>
     <string name="withdraw_selected_card_desc">Выбранная карта</string>
+
+    <string name="top_up_title">Пополнить баланс</string>
+    <string name="select_payment_method">Выберите платёжную систему</string>
+    <string name="enter_amount">Введите сумму</string>
+    <string name="pay_button">Оплатить</string>
+    <string name="top_up_back_desc">Назад</string>
+    <string name="top_up_provider_selected_desc">Выбрано</string>
+    <string name="demo_checkout_title">Демо-оплата</string>
+    <string name="demo_checkout_cancel_desc">Выйти из демо-оплаты</string>
+    <string name="demo_payment_notice">ДЕМО-ОПЛАТА — БЕЗ РЕАЛЬНОГО СПИСАНИЯ</string>
+    <string name="demo_provider_format">Платёжная система: %1$s</string>
+    <string name="demo_amount_format">Сумма: %1$s UZS</string>
+    <string name="demo_reference_format">Номер: %1$s</string>
+    <string name="demo_no_charge">Это демонстрация для портфолио. Списание с карты не производится.</string>
+    <string name="demo_approve">Подтвердить демо-оплату</string>
+    <string name="demo_decline">Отклонить</string>
+    <string name="demo_cancel">Отмена</string>
+    <string name="demo_topup_approved">Демо-оплата подтверждена</string>
+    <string name="demo_payment_declined">Демо-оплата отклонена</string>
+    <string name="demo_payment_cancelled">Демо-оплата отменена</string>
 </resources>

@@ -117,4 +117,24 @@
     <string name="withdraw_primary_card">Primary card</string>
     <string name="withdraw_selected_card_desc">Selected card</string>
 
+    <string name="top_up_title">Add funds</string>
+    <string name="select_payment_method">Choose a payment provider</string>
+    <string name="enter_amount">Enter amount</string>
+    <string name="pay_button">Pay</string>
+    <string name="top_up_back_desc">Back</string>
+    <string name="top_up_provider_selected_desc">Selected</string>
+    <string name="demo_checkout_title">Demo checkout</string>
+    <string name="demo_checkout_cancel_desc">Exit demo checkout</string>
+    <string name="demo_payment_notice">DEMO PAYMENT — NO REAL CHARGE</string>
+    <string name="demo_provider_format">Provider: %1$s</string>
+    <string name="demo_amount_format">Amount: %1$s UZS</string>
+    <string name="demo_reference_format">Reference: %1$s</string>
+    <string name="demo_no_charge">This is a portfolio demo. No card is charged.</string>
+    <string name="demo_approve">Approve demo payment</string>
+    <string name="demo_decline">Decline</string>
+    <string name="demo_cancel">Cancel</string>
+    <string name="demo_topup_approved">Demo payment approved</string>
+    <string name="demo_payment_declined">Demo payment declined</string>
+    <string name="demo_payment_cancelled">Demo payment cancelled</string>
+
 </resources>
