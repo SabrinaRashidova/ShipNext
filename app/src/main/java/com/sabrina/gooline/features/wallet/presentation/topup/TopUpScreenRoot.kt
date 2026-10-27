@@ -23,6 +23,9 @@ fun TopUpScreenRoot(
     val declinedMessage = stringResource(R.string.demo_payment_declined)
     val cancelledMessage = stringResource(R.string.demo_payment_cancelled)
 
+    val startPaymentError = stringResource(R.string.top_up_start_error)
+    val resolvePaymentError = stringResource(R.string.top_up_resolve_error)
+
     LaunchedEffect(Unit) {
         viewmodel.events.collect { event ->
             when(event) {
@@ -51,7 +54,12 @@ fun TopUpScreenRoot(
                     }
                 }
                 is TopUpEvent.ShowError -> {
-                    Toast.makeText(context,event.message, Toast.LENGTH_LONG).show()
+                    val message = when (event.message) {
+                        "Could not start the demo payment." -> startPaymentError
+                        "Could not resolve the demo payment." -> resolvePaymentError
+                        else -> event.message
+                    }
+                    Toast.makeText(context,message, Toast.LENGTH_LONG).show()
                 }
             }
         }

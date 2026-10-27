@@ -181,6 +181,9 @@
     <string name="wallet_card_delete_error">Kartani o\'chirishda xatolik yuz berdi</string>
     <string name="wallet_primary_card_error">Asosiy kartani o\'zgartirishda xatolik yuz berdi</string>
 
+    <string name="top_up_start_error">Demo to\'lovni boshlashda xatolik yuz berdi</string>
+    <string name="top_up_resolve_error">Demo to\'lov natijasini qayta ishlashda xatolik yuz berdi</string>
+
     <!-- Withdraw Bottom Sheet Strings -->
     <string name="withdraw_title">Pul yechib olish</string>
     <string name="withdraw_available_balance">Mavjud balans: %1$s %2$s</string>

@@ -161,4 +161,7 @@
     <string name="wallet_history_load_error">Не удалось загрузить историю операций</string>
     <string name="wallet_card_delete_error">Не удалось удалить карту</string>
     <string name="wallet_primary_card_error">Не удалось изменить основную карту</string>
+
+    <string name="top_up_start_error">Не удалось начать демо-оплату</string>
+    <string name="top_up_resolve_error">Не удалось обработать результат демо-оплаты</string>
 </resources>
