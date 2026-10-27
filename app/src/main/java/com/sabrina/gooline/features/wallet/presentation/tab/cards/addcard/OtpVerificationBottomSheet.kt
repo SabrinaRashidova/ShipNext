@@ -19,10 +19,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.sabrina.gooline.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -43,18 +45,18 @@ fun OtpVerificationBottomSheet(
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(
-                text = "SMS Tasdiqlash",
+                text = stringResource(R.string.otp_title),
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "$maskedPhone raqamiga yuborilgan 6 xonali kodni kiriting",
+                text = stringResource(R.string.otp_prompt, maskedPhone),
                 style = MaterialTheme.typography.bodyMedium,
                 textAlign = TextAlign.Center
             )
             Text(
-                text = "(Demo kod: 123456)",
+                text = stringResource(R.string.otp_demo_note),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.primary
             )

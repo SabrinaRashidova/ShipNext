@@ -34,6 +34,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
@@ -41,6 +42,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.sabrina.gooline.R
 import com.sabrina.gooline.core.theme.GooLineBackground
 import com.sabrina.gooline.core.theme.GooLineSecondary
 import com.sabrina.gooline.core.theme.GooLineWarningAmber
@@ -62,11 +64,24 @@ fun AddCardBottomSheet(
     var expiryDate by remember { mutableStateOf("") }
     var cardholderName by remember { mutableStateOf("") }
 
+    val cardAddedMessage = stringResource(R.string.card_added_success)
+    val cardNumberLengthError = stringResource(R.string.card_number_invalid_length)
+    val expiryIncompleteError = stringResource(R.string.card_expiry_incomplete)
+
+    val cardErrorMessage = when ((state as? AddCardUiState.Error)?.message) {
+        "Karta raqami noto'g'ri" -> stringResource(R.string.card_number_invalid)
+        "Amal qilish muddati noto'g'ri" -> stringResource(R.string.card_expiry_invalid)
+        "SMS yuborishda xatolik" -> stringResource(R.string.card_sms_send_error)
+        "Kartani saqlashda xatolik" -> stringResource(R.string.card_save_error)
+        "SMS kod noto'g'ri (Demo: 123456)" -> stringResource(R.string.otp_invalid)
+        else -> (state as? AddCardUiState.Error)?.message
+    }
+
     // React to UI State changes
     LaunchedEffect(state) {
         when (state) {
             is AddCardUiState.Success -> {
-                Toast.makeText(context, "Karta muvaffaqiyatli qo'shildi!", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, cardAddedMessage, Toast.LENGTH_SHORT).show()
                 cardNumber = ""
                 expiryDate = ""
                 cardholderName = ""
@@ -75,7 +90,7 @@ fun AddCardBottomSheet(
             }
             is AddCardUiState.Error -> {
                 val errorMsg = (state as AddCardUiState.Error).message
-                Toast.makeText(context, errorMsg, Toast.LENGTH_LONG).show()
+                Toast.makeText(context, cardErrorMessage ?: errorMsg, Toast.LENGTH_LONG).show()
             }
             else -> {}
         }
@@ -97,7 +112,7 @@ fun AddCardBottomSheet(
                 .padding(horizontal = 24.dp, vertical = 16.dp)
         ) {
             Text(
-                text = "Yangi karta qo'shish",
+                text = stringResource(R.string.wallet_add_card),
                 color = Color.White,
                 fontSize = 20.sp,
                 fontWeight = FontWeight.Bold
@@ -112,7 +127,7 @@ fun AddCardBottomSheet(
                     val digits = input.filter { it.isDigit() }
                     if (digits.length <= 16) cardNumber = digits
                 },
-                label = { Text("Karta raqami (16 xona)", color = TextSecondary) },
+                label = { Text(stringResource(R.string.card_number_label), color = TextSecondary) },
                 placeholder = { Text("8600 0000 0000 0000", color = TextSecondary.copy(alpha = 0.5f)) },
                 singleLine = true,
                 visualTransformation = CardNumberVisualTransformation(),
@@ -149,7 +164,7 @@ fun AddCardBottomSheet(
                         val digits = input.filter { it.isDigit() }
                         if (digits.length <= 4) expiryDate = digits
                     },
-                    label = { Text("Amal qilish muddati", color = TextSecondary) },
+                    label = { Text(stringResource(R.string.card_expiry_label), color = TextSecondary) },
                     placeholder = { Text("MM/YY", color = TextSecondary.copy(alpha = 0.5f)) },
                     singleLine = true,
                     visualTransformation = ExpiryDateVisualTransformation(),
@@ -170,8 +185,10 @@ fun AddCardBottomSheet(
                 OutlinedTextField(
                     value = cardholderName,
                     onValueChange = { cardholderName = it.uppercase() },
-                    label = { Text("Karta egasi", color = TextSecondary) },
-                    placeholder = { Text("ISM FAMILIYA", color = TextSecondary.copy(alpha = 0.5f)) },
+                    label = { Text(stringResource(R.string.cardholder_label), color = TextSecondary) },
+                    placeholder = {
+                        Text(stringResource(R.string.cardholder_placeholder), color = TextSecondary.copy(alpha = 0.5f))
+                    },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(
                         keyboardType = KeyboardType.Text,
@@ -192,11 +209,11 @@ fun AddCardBottomSheet(
             Button(
                 onClick = {
                     if (cardNumber.length < 16) {
-                        Toast.makeText(context, "Karta raqami 16 ta raqam bo'lishi kerak", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, cardNumberLengthError, Toast.LENGTH_SHORT).show()
                         return@Button
                     }
                     if (expiryDate.length < 4) {
-                        Toast.makeText(context, "Amal qilish muddatini to'liq kiriting (MM/YY)", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, expiryIncompleteError, Toast.LENGTH_SHORT).show()
                         return@Button
                     }
                     viewModel.submitCard(cardNumber, expiryDate, cardholderName)

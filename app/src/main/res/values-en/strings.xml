@@ -86,4 +86,22 @@
         <item quantity="one">%1$d card</item>
         <item quantity="other">%1$d cards</item>
     </plurals>
+
+    <string name="card_number_label">Card number (16 digits)</string>
+    <string name="card_number_invalid_length">Card number must contain 16 digits</string>
+    <string name="card_number_invalid">Invalid card number</string>
+    <string name="card_expiry_label">Expiry date</string>
+    <string name="card_expiry_invalid">Invalid expiry date</string>
+    <string name="card_expiry_incomplete">Enter the full expiry date (MM/YY)</string>
+    <string name="cardholder_label">Cardholder name</string>
+    <string name="cardholder_placeholder">FULL NAME</string>
+    <string name="card_added_success">Card added successfully!</string>
+    <string name="card_sms_send_error">Could not send SMS</string>
+    <string name="card_save_error">Could not save card</string>
+    <string name="otp_title">SMS verification</string>
+    <string name="otp_prompt">Enter the 6-digit code sent to %1$s</string>
+    <string name="otp_demo_note">(Demo code: 123456)</string>
+    <string name="otp_code_label">SMS code</string>
+    <string name="otp_verify_button">Verify</string>
+    <string name="otp_invalid">Incorrect SMS code (Demo: 123456)</string>
 </resources>

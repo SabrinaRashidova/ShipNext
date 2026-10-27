@@ -119,6 +119,24 @@
         <item quantity="other">%1$d ta karta</item>
     </plurals>
 
+    <string name="card_number_label">Karta raqami (16 xona)</string>
+    <string name="card_number_invalid_length">Karta raqami 16 ta raqam bo\'lishi kerak</string>
+    <string name="card_number_invalid">Karta raqami noto\'g\'ri</string>
+    <string name="card_expiry_label">Amal qilish muddati</string>
+    <string name="card_expiry_invalid">Amal qilish muddati noto\'g\'ri</string>
+    <string name="card_expiry_incomplete">Amal qilish muddatini to\'liq kiriting (MM/YY)</string>
+    <string name="cardholder_label">Karta egasi</string>
+    <string name="cardholder_placeholder">ISM FAMILIYA</string>
+    <string name="card_added_success">Karta muvaffaqiyatli qo\'shildi!</string>
+    <string name="card_sms_send_error">SMS yuborishda xatolik</string>
+    <string name="card_save_error">Kartani saqlashda xatolik</string>
+    <string name="otp_title">SMS tasdiqlash</string>
+    <string name="otp_prompt">%1$s raqamiga yuborilgan 6 xonali kodni kiriting</string>
+    <string name="otp_demo_note">(Demo kod: 123456)</string>
+    <string name="otp_code_label">SMS kod</string>
+    <string name="otp_verify_button">Tasdiqlash</string>
+    <string name="otp_invalid">SMS kod noto\'g\'ri (Demo: 123456)</string>
+
     <!-- Withdraw Bottom Sheet Strings -->
     <string name="withdraw_title">Pul yechib olish</string>
     <string name="withdraw_available_balance">Mavjud balans: %1$s %2$s</string>

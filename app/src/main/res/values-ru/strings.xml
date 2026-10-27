@@ -88,4 +88,22 @@
         <item quantity="many">%1$d карт</item>
         <item quantity="other">%1$d карты</item>
     </plurals>
+
+    <string name="card_number_label">Номер карты (16 цифр)</string>
+    <string name="card_number_invalid_length">Номер карты должен содержать 16 цифр</string>
+    <string name="card_number_invalid">Неверный номер карты</string>
+    <string name="card_expiry_label">Срок действия</string>
+    <string name="card_expiry_invalid">Неверный срок действия</string>
+    <string name="card_expiry_incomplete">Введите срок действия полностью (ММ/ГГ)</string>
+    <string name="cardholder_label">Владелец карты</string>
+    <string name="cardholder_placeholder">ИМЯ И ФАМИЛИЯ</string>
+    <string name="card_added_success">Карта успешно добавлена!</string>
+    <string name="card_sms_send_error">Не удалось отправить SMS</string>
+    <string name="card_save_error">Не удалось сохранить карту</string>
+    <string name="otp_title">Подтверждение по SMS</string>
+    <string name="otp_prompt">Введите 6-значный код, отправленный на номер %1$s</string>
+    <string name="otp_demo_note">(Демо-код: 123456)</string>
+    <string name="otp_code_label">Код из SMS</string>
+    <string name="otp_verify_button">Подтвердить</string>
+    <string name="otp_invalid">Неверный SMS-код (демо: 123456)</string>
 </resources>
