@@ -16,9 +16,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.sabrina.gooline.R
 import com.sabrina.gooline.core.theme.GooLineBackgroundDarker
 import com.sabrina.gooline.core.theme.TextSecondary
 import com.sabrina.gooline.features.wallet.domain.model.TransactionInfo
@@ -37,7 +39,7 @@ fun HistoryTabContent(
 
     Column(modifier = modifier.fillMaxWidth()) {
         Text(
-            text = "Barcha amallar tarixi",
+            text =stringResource(R.string.wallet_history_heading),
             color = Color.White,
             fontSize = 18.sp,
             fontWeight = FontWeight.Bold,
@@ -57,7 +59,7 @@ fun HistoryTabContent(
                     contentAlignment = Alignment.Center
                 ){
                     Text(
-                        text = "Tarixda operatsiyalar topilmadi",
+                        text =stringResource(R.string.wallet_history_empty),
                         color = TextSecondary,
                         fontSize = 14.sp
                     )

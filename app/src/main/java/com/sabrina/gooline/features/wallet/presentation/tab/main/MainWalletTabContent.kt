@@ -173,7 +173,7 @@ fun MainWalletTabContent(
                         ){
                             Icon(
                                 imageVector = Icons.Default.Add,
-                                contentDescription = "Add",
+                                contentDescription = stringResource(R.string.wallet_add_funds_desc),
                                 tint = Color.White,
                                 modifier = Modifier.size(24.dp)
                             )

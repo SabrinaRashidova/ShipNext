@@ -4,6 +4,7 @@ import android.icu.text.DecimalFormat
 import android.icu.text.DecimalFormatSymbols
 import android.os.Build
 import android.widget.Toast
+import android.widget.Toast.makeText
 import androidx.annotation.RequiresApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -74,6 +75,8 @@ fun WalletScreenRoot(
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
 
+    val withdrawRequestSent = stringResource(R.string.withdraw_request_sent)
+
     DisposableEffect(lifecycleOwner,viewModel) {
         val observer = LifecycleEventObserver{_,event ->
             if (event == Lifecycle.Event.ON_RESUME) {
@@ -87,15 +90,16 @@ fun WalletScreenRoot(
         }
     }
 
+
     LaunchedEffect(Unit) {
         viewModel.events.collect { event ->
             when (event) {
                 is WalletEvent.WithdrawRequestCreated -> {
                     // report the actual pending state instead of claiming a payout completed.
-                    Toast.makeText(context, "Yechib olish so'rovi yuborildi", Toast.LENGTH_SHORT).show()
+                    makeText(context, withdrawRequestSent, Toast.LENGTH_SHORT).show()
                 }
                 is WalletEvent.ShowError -> {
-                    Toast.makeText(context, event.message, Toast.LENGTH_LONG).show()
+                    makeText(context, event.message, Toast.LENGTH_LONG).show()
                 }
             }
         }
@@ -186,7 +190,7 @@ fun WalletScreen(
                 ) {
                     Icon(
                         imageVector = Icons.Default.Description,
-                        contentDescription = "Statement",
+                        contentDescription = stringResource(R.string.wallet_statement_desc),
                         tint = Color.White,
                         modifier = Modifier.size(20.dp)
                     )

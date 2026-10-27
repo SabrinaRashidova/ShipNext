@@ -53,4 +53,23 @@
     <string name="transport_refrigerator">Refrigerated</string>
     <string name="transport_truck">Flatbed</string>
     <string name="transport_isotherm">Insulated</string>
+
+    <!-- Wallet -->
+    <string name="finance_label">FINANCE</string>
+    <string name="wallet_title">Wallet</string>
+    <string name="tab_main">Overview</string>
+    <string name="tab_history">History</string>
+    <string name="tab_cards">My cards</string>
+    <string name="total_balance_title">TOTAL BALANCE</string>
+    <string name="withdraw_button">Withdraw</string>
+    <string name="weekly_earnings">Weekly earnings</string>
+    <string name="recent_transactions">Recent transactions</string>
+    <string name="support_needed_title">Need help?</string>
+    <string name="support_needed_subtitle">Contact us if you have questions about payments.</string>
+    <string name="contact_operator">Contact support</string>
+    <string name="wallet_statement_desc">Statement</string>
+    <string name="wallet_add_funds_desc">Add funds</string>
+    <string name="withdraw_request_sent">Withdrawal request submitted</string>
+    <string name="wallet_history_heading">Transaction history</string>
+    <string name="wallet_history_empty">No transactions found</string>
 </resources>

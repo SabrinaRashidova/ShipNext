@@ -99,6 +99,11 @@
     <string name="support_needed_title">Yordam kerakmi?</string>
     <string name="support_needed_subtitle">To\'lovlar bo\'yicha savollaringiz bo\'lsa bizga yozing.</string>
     <string name="contact_operator">Operator bilan bog\'lanish</string>
+    <string name="wallet_statement_desc">Hisobot</string>
+    <string name="wallet_add_funds_desc">Mablag\' qo'shish</string>
+    <string name="withdraw_request_sent">Pul yechish so\'rovi yuborildi</string>
+    <string name="wallet_history_heading">Barcha amallar tarixi</string>
+    <string name="wallet_history_empty">Tarixda operatsiyalar topilmadi</string>
 
     <!-- Withdraw Bottom Sheet Strings -->
     <string name="withdraw_title">Pul yechib olish</string>

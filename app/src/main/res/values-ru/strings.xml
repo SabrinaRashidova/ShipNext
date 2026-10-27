@@ -53,4 +53,23 @@
     <string name="transport_refrigerator">Рефрижератор</string>
     <string name="transport_truck">Бортовой</string>
     <string name="transport_isotherm">Изотерм</string>
+
+    <!-- Wallet -->
+    <string name="finance_label">ФИНАНСЫ</string>
+    <string name="wallet_title">Кошелёк</string>
+    <string name="tab_main">Главная</string>
+    <string name="tab_history">История</string>
+    <string name="tab_cards">Мои карты</string>
+    <string name="total_balance_title">ОБЩИЙ БАЛАНС</string>
+    <string name="withdraw_button">Вывести</string>
+    <string name="weekly_earnings">Доход за неделю</string>
+    <string name="recent_transactions">Последние операции</string>
+    <string name="support_needed_title">Нужна помощь?</string>
+    <string name="support_needed_subtitle">Напишите нам, если у вас есть вопросы об оплатах.</string>
+    <string name="contact_operator">Связаться с поддержкой</string>
+    <string name="wallet_statement_desc">Выписка</string>
+    <string name="wallet_add_funds_desc">Пополнить баланс</string>
+    <string name="withdraw_request_sent">Запрос на вывод отправлен</string>
+    <string name="wallet_history_heading">История операций</string>
+    <string name="wallet_history_empty">Операции не найдены</string>
 </resources>
