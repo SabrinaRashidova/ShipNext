@@ -44,32 +44,43 @@ fun OrdersScreen(
 ) {
     val defaultCategory = stringResource(R.string.orders_category_all)
     val categories = listOf(
-        CategoryItem(stringResource(R.string.orders_category_all), null),
-        CategoryItem("Tent", Icons.Outlined.Inventory2),
-        CategoryItem("Refrijerator", Icons.Default.AcUnit),
-        CategoryItem("Bort", Icons.Default.LocalShipping)
+        CategoryItem(null, R.string.orders_category_all, null),
+        CategoryItem("Tent", R.string.transport_tent, Icons.Outlined.Inventory2),
+        CategoryItem("Refrigerator", R.string.transport_refrigerator, Icons.Default.AcUnit),
+        CategoryItem("Bort", R.string.transport_truck, Icons.Default.LocalShipping)
     )
-    var selectedCategory by remember { mutableStateOf(defaultCategory) }
     var activeFilter by remember { mutableStateOf(CargoFilterState()) }
     var showFilterSheet by remember { mutableStateOf(false) }
 
+    var selectedCategory by remember { mutableStateOf<String?>(null) }
+
     val filteredCargos = remember(state.cargos, selectedCategory, activeFilter) {
         state.cargos.filter { cargo ->
-            val matchesCategory = if (selectedCategory == defaultCategory) {
-                true
-            } else {
-                cargo.transportType.contains(selectedCategory, ignoreCase = true) ||
-                        (selectedCategory.equals("Refrijerator", ignoreCase = true) && cargo.transportType.contains("Ref", ignoreCase = true))
+            val categoryFilter = selectedCategory
+            val matchesCategory = when (categoryFilter) {
+                null -> true
+                "Refrigerator" ->
+                    cargo.transportType.contains("Ref", ignoreCase = true)
+                else ->
+                    cargo.transportType.contains(categoryFilter, ignoreCase = true)
             }
 
-            val cargoWeightFloat = cargo.weight
+            val cargoWeight = cargo.weight
                 .replace(Regex("[^0-9.]"), "")
                 .toFloatOrNull() ?: 0f
 
-            val matchesWeight = cargoWeightFloat >= activeFilter.minWeight && cargoWeightFloat <= activeFilter.maxWeight
+            val matchesWeight =
+                cargoWeight >= activeFilter.minWeight &&
+                        cargoWeight <= activeFilter.maxWeight
 
             matchesCategory && matchesWeight
         }
+    }
+
+    val displayedError = when (state.error) {
+        "Ulanishda xatolik yuz berdi" ->
+            stringResource(R.string.orders_connection_error)
+        else -> state.error
     }
 
     LaunchedEffect(Unit) {
@@ -140,12 +151,13 @@ fun OrdersScreen(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 items(categories) { category ->
-                    val isSelected = category.name == selectedCategory
+                    val isSelected = category.filterValue == selectedCategory
+
                     Row(
                         modifier = Modifier
                             .clip(RoundedCornerShape(14.dp))
                             .background(if (isSelected) GooLineSecondary else GooLineBackgroundDarker)
-                            .clickable { selectedCategory = category.name }
+                            .clickable { selectedCategory = category.filterValue }
                             .padding(horizontal = 20.dp, vertical = 12.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
@@ -158,8 +170,9 @@ fun OrdersScreen(
                             )
                             Spacer(modifier = Modifier.width(6.dp))
                         }
+
                         Text(
-                            text = category.name,
+                            text = stringResource(category.labelRes),
                             color = if (isSelected) Color(0xFF0B121F) else Color.White,
                             fontWeight = FontWeight.Bold,
                             fontSize = 14.sp
@@ -181,9 +194,9 @@ fun OrdersScreen(
                             modifier = Modifier.testTag("loading_indicator")
                         )
                     }
-                    state.error != null -> {
+                    displayedError != null -> {
                         Text(
-                            text = state.error,
+                            text = displayedError,
                             color = MaterialTheme.colorScheme.error,
                             fontSize = 14.sp,
                             modifier = Modifier.testTag("error_text")

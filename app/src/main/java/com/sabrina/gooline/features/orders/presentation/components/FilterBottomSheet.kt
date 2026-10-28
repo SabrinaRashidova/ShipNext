@@ -27,9 +27,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.sabrina.gooline.R
 import com.sabrina.gooline.domain.model.CargoFilterState
 import com.sabrina.gooline.domain.model.SortOption
 
@@ -68,13 +70,13 @@ fun FilterBottomSheet(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "Filtrlash",
+                    text = stringResource(R.string.orders_filter_title),
                     fontSize = 20.sp,
                     fontWeight = FontWeight.Bold,
                     color = Color.White
                 )
                 Text(
-                    text = "Tozalash",
+                    text = stringResource(R.string.orders_filter_reset),
                     fontSize = 14.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = Color(0xFFEF4444),
@@ -88,7 +90,7 @@ fun FilterBottomSheet(
 
             // sort options
             Text(
-                text = "Saralash",
+                text = stringResource(R.string.orders_sort_title),
                 fontSize = 14.sp,
                 fontWeight = FontWeight.SemiBold,
                 color = Color(0xFF8E9BAE)
@@ -100,19 +102,19 @@ fun FilterBottomSheet(
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 SortChip(
-                    label = "Yangi",
+                    label = stringResource(R.string.orders_sort_newest),
                     isSelected = filterState.sortBy == SortOption.NEWEST,
                     onClick = { filterState = filterState.copy(sortBy = SortOption.NEWEST)},
                     modifier = Modifier.weight(1f)
                 )
                 SortChip(
-                    label = "Qimmatroq",
+                    label = stringResource(R.string.orders_sort_highest_price),
                     isSelected = filterState.sortBy == SortOption.HIGHEST_PRICE,
                     onClick = { filterState = filterState.copy(sortBy = SortOption.HIGHEST_PRICE) },
                     modifier = Modifier.weight(1f)
                 )
                 SortChip(
-                    label = "Arzonroq",
+                    label = stringResource(R.string.orders_sort_lowest_price),
                     isSelected = filterState.sortBy == SortOption.LOWEST_PRICE,
                     onClick = { filterState = filterState.copy(sortBy = SortOption.LOWEST_PRICE) },
                     modifier = Modifier.weight(1f)
@@ -123,7 +125,11 @@ fun FilterBottomSheet(
 
             // Weight Range Slider
             Text(
-                text = "Vazn (Ton): ${filterState.minWeight.toInt()} - ${filterState.maxWeight.toInt()} Ton",
+                text = stringResource(
+                    R.string.orders_weight_range_format,
+                    filterState.minWeight.toInt(),
+                    filterState.maxWeight.toInt()
+                ),
                 fontSize = 14.sp,
                 fontWeight = FontWeight.SemiBold,
                 color = Color(0xFF8E9BAE)
@@ -160,7 +166,7 @@ fun FilterBottomSheet(
                 shape = RoundedCornerShape(14.dp)
             ) {
                 Text(
-                    text = "Natijalarni ko'rsatish",
+                    text = stringResource(R.string.orders_apply_filter),
                     fontWeight = FontWeight.Bold,
                     fontSize = 16.sp
                 )

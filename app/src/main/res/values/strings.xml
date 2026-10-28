@@ -7,6 +7,17 @@
     <string name="nav_wallet">Hamyon</string>
     <string name="nav_profile">Profil</string>
 
+    <!-- Orders screen -->
+    <string name="orders_connection_error">Ulanishda xatolik yuz berdi</string>
+    <string name="orders_filter_title">Filtrlash</string>
+    <string name="orders_filter_reset">Tozalash</string>
+    <string name="orders_sort_title">Saralash</string>
+    <string name="orders_sort_newest">Yangi</string>
+    <string name="orders_sort_highest_price">Qimmatroq</string>
+    <string name="orders_sort_lowest_price">Arzonroq</string>
+    <string name="orders_weight_range_format">Vazn (tonna): %1$d–%2$d tonna</string>
+    <string name="orders_apply_filter">Natijalarni ko\'rsatish</string>
+
     <!-- Active Orders Screen -->
     <string name="active_orders_pager_format">Faol yuklar: %1$d / %2$d</string>
     <string name="issue_reported_success">Muammo muvaffaqiyatli yuborildi</string>
