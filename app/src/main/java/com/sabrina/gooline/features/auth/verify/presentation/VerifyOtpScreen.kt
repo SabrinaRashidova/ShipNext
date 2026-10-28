@@ -13,6 +13,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.platform.LocalContext
+import com.sabrina.gooline.R
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
@@ -24,6 +26,7 @@ fun VerifyOtpScreen(
 ){
     val state by viewModel.state.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
+    val context = LocalContext.current
 
     LaunchedEffect(phone) {
         viewModel.initialize(phone)
@@ -37,9 +40,13 @@ fun VerifyOtpScreen(
                 }
 
                 is VerifyOtpEffect.ShowMessage -> {
-                    snackbarHostState.showSnackbar(
-                        message = effect.message
-                    )
+                    val message = when (effect.message) {
+                        "6 xonali kodni kiriting" -> context.getString(R.string.auth_otp_length_error)
+                        "Tasdiqlash kodi noto'g'ri" -> context.getString(R.string.auth_otp_invalid_error)
+                        "Yangi kod yuborildi" -> context.getString(R.string.auth_otp_resent_message)
+                        else -> context.getString(R.string.auth_verification_error)
+                    }
+                    snackbarHostState.showSnackbar(message = message)
                 }
             }
         }

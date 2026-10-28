@@ -18,6 +18,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.res.stringResource
+import com.sabrina.gooline.R
 
 @Composable
 fun CompanyCard(
@@ -72,7 +74,7 @@ fun CompanyCard(
         ) {
             Icon(
                 imageVector = Icons.Default.Call,
-                contentDescription = "Call",
+                contentDescription = stringResource(R.string.cargo_detail_call),
                 tint = Color.White,
                 modifier = Modifier.size(18.dp)
             )

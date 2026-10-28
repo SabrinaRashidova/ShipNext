@@ -29,18 +29,21 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.res.stringResource
+import com.sabrina.gooline.R
+import com.sabrina.gooline.core.components.cargo.localizedTransportType
 import com.sabrina.gooline.domain.model.CargoInfo
 
 @Composable
 fun SpecsGrid(cargo: CargoInfo) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
-            SpecBox(modifier = Modifier.weight(1f), title = "Yuk turi", value = cargo.cargoType, icon = Icons.Outlined.Inventory2, iconColor = Color(0xFFF59E0B))
-            SpecBox(modifier = Modifier.weight(1f), title = "To'lov turi", value = cargo.paymentType, icon = Icons.Outlined.AccountBalanceWallet,iconColor = Color(0xFF10B981))
+            SpecBox(modifier = Modifier.weight(1f), title = stringResource(R.string.cargo_detail_type_label), value = cargo.cargoType, icon = Icons.Outlined.Inventory2, iconColor = Color(0xFFF59E0B))
+            SpecBox(modifier = Modifier.weight(1f), title = stringResource(R.string.cargo_detail_payment_type_label), value = cargo.paymentType, icon = Icons.Outlined.AccountBalanceWallet,iconColor = Color(0xFF10B981))
         }
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
-            SpecBox(modifier = Modifier.weight(1f), title = "Og'irlik", value = cargo.weight, icon = Icons.Outlined.FitnessCenter, iconColor = Color(0xFF3B82F6))
-            SpecBox(modifier = Modifier.weight(1f), title = "Transport", value = cargo.transportType, icon = Icons.Outlined.LocalShipping,iconColor = Color(0xFF8B5CF6))
+            SpecBox(modifier = Modifier.weight(1f), title = stringResource(R.string.cargo_detail_weight_label), value = cargo.weight, icon = Icons.Outlined.FitnessCenter, iconColor = Color(0xFF3B82F6))
+            SpecBox(modifier = Modifier.weight(1f), title = stringResource(R.string.cargo_detail_transport_label), value = localizedTransportType(cargo.transportType), icon = Icons.Outlined.LocalShipping,iconColor = Color(0xFF8B5CF6))
         }
     }
 }

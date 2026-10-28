@@ -22,6 +22,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.sabrina.gooline.features.cargo_detail.presentation.components.AcceptCargoButton
 import com.sabrina.gooline.features.cargo_detail.presentation.components.AdditionalNotesCard
@@ -30,6 +31,7 @@ import com.sabrina.gooline.features.cargo_detail.presentation.components.Details
 import com.sabrina.gooline.features.cargo_detail.presentation.components.MainRouteCard
 import com.sabrina.gooline.features.cargo_detail.presentation.components.RouteTimelineVisual
 import com.sabrina.gooline.features.cargo_detail.presentation.components.SpecsGrid
+import com.sabrina.gooline.R
 import java.util.Locale
 import androidx.core.net.toUri
 
@@ -42,6 +44,11 @@ fun CargoDetailsScreen(
 
     val state by viewModel.state.collectAsState()
     val context = LocalContext.current
+    val displayedError = when (state.error) {
+        "Yuk ma'lumotlarini yuklashda xatolik yuz berdi" -> stringResource(R.string.cargo_detail_load_error)
+        "Yukni qabul qilishda xatolik yuz berdi. Tarmoqni tekshiring." -> stringResource(R.string.cargo_detail_accept_error)
+        else -> state.error?.let { stringResource(R.string.error_unknown) }
+    }
 
     LaunchedEffect(state.isAcceptedSuccess) {
         if (state.isAcceptedSuccess) {
@@ -64,9 +71,9 @@ fun CargoDetailsScreen(
                     CircularProgressIndicator(color = Color(0xFFF59E0B))
                 }
             }
-            state.error != null -> {
+            displayedError != null -> {
                 Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    Text(text = state.error!!, color = Color.Red)
+                    Text(text = displayedError, color = Color.Red)
                 }
             }
             state.cargo != null -> {
@@ -92,9 +99,9 @@ fun CargoDetailsScreen(
                         SpecsGrid(cargo = cargo)
 
                         CompanyCard(
-                            companyName = cargo.clientName ?: "Noma'lum Buyurtmachi",
+                            companyName = cargo.clientName ?: stringResource(R.string.cargo_detail_unknown_customer),
                             rating = String.format(Locale.US, "%.1f", cargo.clientRating ?: 5.0),
-                            trips = "${cargo.clientTrips ?: 0} yuk",
+                            trips = stringResource(R.string.cargo_detail_trips_format, cargo.clientTrips ?: 0),
                             onCallClick = {
                                 cargo.clientPhone?.let { phone->
                                     val intent = Intent(Intent.ACTION_DIAL, "tel:$phone".toUri())

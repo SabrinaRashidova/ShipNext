@@ -84,7 +84,7 @@ fun ProfileScreen(
         "Xatolik yuz berdi" -> stringResource(R.string.profile_load_error)
         "Yukni joylashda xatolik" -> stringResource(R.string.profile_publish_error)
         "Chiqishda xatolik yuz berdi" -> stringResource(R.string.profile_logout_error)
-        else -> state.error
+        else -> state.error?.let { stringResource(R.string.error_unknown) }
     }
     val profileRoleLabel = when (state.userRole.trim().lowercase()) {
         "", "shipper", "yuk beruvchi", "грузоотправитель" -> shipperRoleLabel

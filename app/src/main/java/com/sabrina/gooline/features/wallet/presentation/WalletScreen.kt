@@ -90,7 +90,9 @@ fun WalletScreenRoot(
         "Kartani o'chirishda xatolik yuz berdi" to
                 stringResource(R.string.wallet_card_delete_error),
         "Asosiy kartani o'zgartirishda xatolik yuz berdi" to
-                stringResource(R.string.wallet_primary_card_error)
+                stringResource(R.string.wallet_primary_card_error),
+        "Ma'lumotlarni yuklashda xatolik yuz berdi" to
+                stringResource(R.string.wallet_data_load_error)
     )
 
     DisposableEffect(lifecycleOwner,viewModel) {
@@ -115,7 +117,8 @@ fun WalletScreenRoot(
                     makeText(context, withdrawRequestSent, Toast.LENGTH_SHORT).show()
                 }
                 is WalletEvent.ShowError -> {
-                    val message = walletErrorTranslations[event.message] ?: event.message
+                    val message = walletErrorTranslations[event.message]
+                        ?: context.getString(R.string.error_unknown)
                     makeText(context, message, Toast.LENGTH_LONG).show()
                 }
             }

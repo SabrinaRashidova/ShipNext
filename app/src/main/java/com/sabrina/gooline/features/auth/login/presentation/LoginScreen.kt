@@ -23,6 +23,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -44,15 +45,20 @@ fun LoginScreen(
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
+    val context = LocalContext.current
 
     LaunchedEffect(Unit) {
         viewModel.effect.collect { effect ->
             when (effect) {
                 LoginEffect.NavigateToHome -> onLoginSuccess()
                 is LoginEffect.ShowMessage -> {
-                    snackbarHostState.showSnackbar(
-                        message = effect.message
-                    )
+                    val message = when (effect.message) {
+                        "Telefon raqami va maxfiy kalitni kiriting" -> context.getString(R.string.login_phone_password_required)
+                        "Telefon raqamini to'g'ri kiriting" -> context.getString(R.string.login_phone_invalid_error)
+                        "Maxfiy kalitni kiriting" -> context.getString(R.string.login_password_required)
+                        else -> context.getString(R.string.auth_unknown_error)
+                    }
+                    snackbarHostState.showSnackbar(message = message)
                 }
             }
         }
@@ -82,6 +88,11 @@ fun LoginContent(
     onForgotPasswordClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val displayedError = when (state.errorMessage) {
+        "Iltimos, ma'lumotlarni to'g'ri kiriting" -> stringResource(R.string.login_credentials_invalid)
+        "Noma'lum xatolik yuz berdi" -> stringResource(R.string.auth_unknown_error)
+        else -> state.errorMessage?.let { stringResource(R.string.auth_unknown_error) }
+    }
     Box(modifier = Modifier.fillMaxSize()) {
         Image(
             painter = painterResource(id = R.drawable.bg_login),
@@ -174,7 +185,7 @@ fun LoginContent(
                             modifier = Modifier.padding(start = 16.dp, end = 8.dp)
                         )
                     },
-                    errorText = state.errorMessage
+                    errorText = displayedError
                 )
 
                 Spacer(modifier = Modifier.height(20.dp))

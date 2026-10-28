@@ -22,6 +22,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.res.stringResource
+import com.sabrina.gooline.R
 
 @Composable
 fun DetailsHeader(
@@ -42,12 +44,12 @@ fun DetailsHeader(
             onClick = onBackClick,
             modifier = Modifier.background(Color(0xFF1E293B).copy(alpha = 0.6f), CircleShape)
         ) {
-            Icon(Icons.Default.ArrowBack, contentDescription = "Orqaga", tint = Color.White)
+            Icon(Icons.Default.ArrowBack, contentDescription = stringResource(R.string.cargo_detail_back), tint = Color.White)
         }
 
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Text("BUYURTMA", fontSize = 11.sp, color = Color.Gray, fontWeight = FontWeight.SemiBold)
-            Text("Yuk #$cargoId", fontSize = 18.sp, color = Color.White, fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.cargo_detail_header_tag), fontSize = 11.sp, color = Color.Gray, fontWeight = FontWeight.SemiBold)
+            Text(stringResource(R.string.cargo_detail_title_format, cargoId), fontSize = 18.sp, color = Color.White, fontWeight = FontWeight.Bold)
         }
 
         IconButton(
@@ -59,15 +61,15 @@ fun DetailsHeader(
                         type = "text/plain"
                         putExtra(
                             Intent.EXTRA_TEXT,
-                            "GooLine ilovasida yangi yuk buyurtmasi!\nYuk ID: #$cargoId"
+                            context.getString(R.string.cargo_detail_share_text, cargoId)
                         )
                     }
-                    context.startActivity(Intent.createChooser(shareIntent, "Yukni ulashish"))
+                    context.startActivity(Intent.createChooser(shareIntent, context.getString(R.string.cargo_detail_share_chooser)))
                 }
             },
             modifier = Modifier.background(Color(0xFF1E293B).copy(alpha = 0.6f), CircleShape)
         ) {
-            Icon(Icons.Default.Share, contentDescription = "Ulashish", tint = Color.White)
+            Icon(Icons.Default.Share, contentDescription = stringResource(R.string.cargo_detail_share), tint = Color.White)
         }
     }
 }

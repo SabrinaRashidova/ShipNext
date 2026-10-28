@@ -14,6 +14,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.res.stringResource
+import com.sabrina.gooline.R
 import com.sabrina.gooline.core.components.GooLineButton
 import com.sabrina.gooline.core.components.GooLineTextField
 import com.sabrina.gooline.core.theme.GooLineSecondary
@@ -34,7 +36,7 @@ fun VerifyOtpContent(
         verticalArrangement = Arrangement.Center
     ) {
         Text(
-            text = "Telefonni tasdiqlash",
+            text = stringResource(R.string.auth_phone_verification_title),
             color = TextPrimary,
             fontSize = 28.sp,
             fontWeight = FontWeight.Bold
@@ -49,14 +51,14 @@ fun VerifyOtpContent(
                     VerifyOtpIntent.OnOtpChanged(it)
                 )
             },
-            label = "Tasdiqlash kodi",
+            label = stringResource(R.string.auth_otp_label),
             placeholder = "123456"
         )
 
         Spacer(modifier = Modifier.height(24.dp))
 
         GooLineButton(
-            text = "Tasdiqlash",
+            text = stringResource(R.string.auth_verify_button),
             isLoading = state.isLoading,
             onClick = {
                 onIntent(VerifyOtpIntent.OnVerifyClicked)
@@ -67,7 +69,7 @@ fun VerifyOtpContent(
 
         if (state.resendSeconds > 0){
             Text(
-                text = "Kodni qayta yuborish: ${state.resendSeconds}s",
+                text = stringResource(R.string.auth_otp_resend_format, state.resendSeconds),
                 color = TextSecondary,
                 fontSize = 14.sp
             )
@@ -80,9 +82,9 @@ fun VerifyOtpContent(
             ) {
                 Text(
                     text = if (state.isResending) {
-                        "Yuborilmoqda..."
+                        stringResource(R.string.auth_otp_resending)
                     }else{
-                        "Kodni qayta yuborish"
+                        stringResource(R.string.auth_otp_resend)
                     },
                     color = GooLineSecondary
                 )
@@ -92,7 +94,7 @@ fun VerifyOtpContent(
         Spacer(modifier = Modifier.height(24.dp))
 
         Text(
-            text = "Demo mode: kod 123456",
+            text = stringResource(R.string.auth_otp_demo_note),
             color = TextSecondary,
             fontSize = 12.sp
         )

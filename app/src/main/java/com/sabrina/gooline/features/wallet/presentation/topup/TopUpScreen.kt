@@ -244,7 +244,7 @@ fun TopUpScreen(
                             contentAlignment = Alignment.Center
                         ){
                             Text(
-                                text = "${amount / 1000}k",
+                                text = stringResource(R.string.preset_thousand_format, amount / 1000),
                                 color = if (isPresetSelected) GooLineButtonTextDark else Color.White,
                                 fontSize = 13.sp,
                                 fontWeight = FontWeight.Bold

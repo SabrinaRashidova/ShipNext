@@ -21,6 +21,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.res.stringResource
+import com.sabrina.gooline.R
+import com.sabrina.gooline.core.components.cargo.localizedCargoDate
 import com.sabrina.gooline.domain.model.CargoInfo
 
 @Composable
@@ -37,9 +40,9 @@ fun MainRouteCard(cargo: CargoInfo) {
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Column {
-                    Text("YUKLASH", fontSize = 10.sp, color = Color.Gray, fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.cargo_detail_loading_label), fontSize = 10.sp, color = Color.Gray, fontWeight = FontWeight.Bold)
                     Text(cargo.fromCity, fontSize = 20.sp, color = Color.White, fontWeight = FontWeight.ExtraBold)
-                    Text(cargo.fromDate, fontSize = 12.sp, color = Color(0xFFF59E0B))
+                    Text(localizedCargoDate(cargo.fromDate), fontSize = 12.sp, color = Color(0xFFF59E0B))
                 }
 
                 Box(
@@ -51,9 +54,9 @@ fun MainRouteCard(cargo: CargoInfo) {
                 }
 
                 Column(horizontalAlignment = Alignment.End) {
-                    Text("TUSHIRISH", fontSize = 10.sp, color = Color.Gray, fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.cargo_detail_unloading_label), fontSize = 10.sp, color = Color.Gray, fontWeight = FontWeight.Bold)
                     Text(cargo.toCity, fontSize = 20.sp, color = Color.White, fontWeight = FontWeight.ExtraBold)
-                    Text(cargo.toDate, fontSize = 12.sp, color = Color.LightGray)
+                    Text(localizedCargoDate(cargo.toDate), fontSize = 12.sp, color = Color.LightGray)
                 }
             }
 
@@ -66,7 +69,7 @@ fun MainRouteCard(cargo: CargoInfo) {
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text("Taklif narxi:", color = Color.LightGray, fontSize = 14.sp)
+                Text(stringResource(R.string.cargo_detail_price_label), color = Color.LightGray, fontSize = 14.sp)
                 Text(cargo.price, color = Color(0xFFF59E0B), fontSize = 22.sp, fontWeight = FontWeight.Black)
             }
         }

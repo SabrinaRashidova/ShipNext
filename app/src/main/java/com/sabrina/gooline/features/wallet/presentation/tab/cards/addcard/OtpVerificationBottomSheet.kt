@@ -65,7 +65,7 @@ fun OtpVerificationBottomSheet(
             OutlinedTextField(
                 value = code,
                 onValueChange = { if (it.length <= 6) code = it },
-                label = { Text("SMS Kod") },
+                label = { Text(stringResource(R.string.otp_code_label)) },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                 singleLine = true
             )
@@ -76,7 +76,7 @@ fun OtpVerificationBottomSheet(
                 enabled = code.length == 6,
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Text("Tasdiqlash")
+                Text(stringResource(R.string.otp_verify_button))
             }
         }
     }

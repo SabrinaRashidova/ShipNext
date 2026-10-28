@@ -25,6 +25,8 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.res.stringResource
+import com.sabrina.gooline.R
 import com.sabrina.gooline.core.theme.TextPrimary
 import com.sabrina.gooline.core.theme.TextSecondary
 import com.sabrina.gooline.domain.model.StepState
@@ -131,7 +133,7 @@ fun TimelineItem(
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = "${(progressPercentage * 100).toInt()}% bosib o'tildi",
+                        text = stringResource(R.string.active_orders_timeline_progress_format, (progressPercentage * 100).toInt()),
                         color = TextSecondary,
                         fontSize = 11.sp
                     )

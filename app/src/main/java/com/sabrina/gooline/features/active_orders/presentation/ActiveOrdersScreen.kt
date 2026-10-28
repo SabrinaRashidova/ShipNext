@@ -64,6 +64,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -73,6 +74,8 @@ import com.sabrina.gooline.R
 import com.sabrina.gooline.core.theme.GooLineSecondary
 import com.sabrina.gooline.core.theme.TextPrimary
 import com.sabrina.gooline.core.theme.TextSecondary
+import com.sabrina.gooline.core.components.cargo.localizedTransportType
+import com.sabrina.gooline.core.components.cargo.localizedCargoDate
 import com.sabrina.gooline.features.active_orders.presentation.components.ReportProblemBottomSheet
 import com.sabrina.gooline.features.active_orders.presentation.components.TimelineItem
 import androidx.core.net.toUri
@@ -86,6 +89,11 @@ fun ActiveOrdersScreen(
 ) {
     val state by viewModel.state.collectAsState()
     val context = LocalContext.current
+    val displayedError = when (state.error) {
+        "Ulanishda xatolik yuz berdi" -> stringResource(R.string.active_orders_connection_error)
+        "Hozircha faol yuklar yo'q" -> stringResource(R.string.active_orders_empty)
+        else -> state.error?.let { stringResource(R.string.error_unknown) }
+    }
 
     var showProblemSheet by remember { mutableStateOf(false) }
 
@@ -95,14 +103,19 @@ fun ActiveOrdersScreen(
 
     LaunchedEffect(state.isIssueReportedSuccess) {
         if (state.isIssueReportedSuccess) {
-            Toast.makeText(context, "Muammo muvaffaqiyatli yuborildi", Toast.LENGTH_LONG).show()
+            Toast.makeText(context, context.getString(R.string.active_orders_problem_reported), Toast.LENGTH_LONG).show()
             viewModel.handleIntent(ActiveOrdersIntent.ResetReportState)
         }
     }
 
     LaunchedEffect(state.issueReportError) {
         state.issueReportError?.let { err ->
-            Toast.makeText(context, err, Toast.LENGTH_LONG).show()
+            val displayedIssueError = when (err) {
+                "Statusni o'zgartirishda xatolik" -> context.getString(R.string.active_orders_status_error)
+                "Xatolik yuz berdi" -> context.getString(R.string.active_orders_generic_error)
+                else -> context.getString(R.string.error_unknown)
+            }
+            Toast.makeText(context, displayedIssueError, Toast.LENGTH_LONG).show()
             viewModel.handleIntent(ActiveOrdersIntent.ResetReportState)
         }
     }
@@ -125,7 +138,7 @@ fun ActiveOrdersScreen(
 
                 state.error != null && state.activeCargos.isEmpty() -> {
                     Text(
-                        text = state.error ?: "",
+                        text = displayedError ?: "",
                         style = MaterialTheme.typography.bodyLarge,
                         color = TextSecondary
                     )
@@ -133,7 +146,7 @@ fun ActiveOrdersScreen(
 
                 state.activeCargos.isEmpty() -> {
                     Text(
-                        text = "Faol jarayonlar mavjud emas",
+                        text = stringResource(R.string.no_active_orders),
                         style = MaterialTheme.typography.bodyLarge,
                         color = TextSecondary
                     )
@@ -162,7 +175,7 @@ fun ActiveOrdersScreen(
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Text(
-                                    text = "Faol yuklar: ${pagerState.currentPage + 1} / ${state.activeCargos.size}",
+                                    text = stringResource(R.string.active_orders_pager_format, pagerState.currentPage + 1, state.activeCargos.size),
                                     color = Color.White,
                                     fontSize = 13.sp,
                                     fontWeight = FontWeight.Bold
@@ -204,7 +217,7 @@ fun ActiveOrdersScreen(
                                 ) {
                                     Column {
                                         Text(
-                                            text = "BUYURTMA #${activeCargo.id.takeLast(5).uppercase()}",
+                                            text = stringResource(R.string.order_id_format, activeCargo.id.takeLast(5).uppercase()),
                                             color = GooLineSecondary,
                                             fontSize = 12.sp,
                                             fontWeight = FontWeight.Bold,
@@ -212,7 +225,7 @@ fun ActiveOrdersScreen(
                                         )
                                         Spacer(modifier = Modifier.height(2.dp))
                                         Text(
-                                            text = "Faol Jarayon",
+                                            text = stringResource(R.string.active_process_title),
                                             color = TextPrimary,
                                             fontSize = 24.sp,
                                             fontWeight = FontWeight.Bold
@@ -231,7 +244,7 @@ fun ActiveOrdersScreen(
                                     ) {
                                         Icon(
                                             imageVector = Icons.Default.Call,
-                                            contentDescription = "Call Client",
+                                            contentDescription = stringResource(R.string.active_orders_call_client),
                                             tint = TextPrimary
                                         )
                                     }
@@ -251,7 +264,7 @@ fun ActiveOrdersScreen(
                                         ) {
                                             Column {
                                                 Text(
-                                                    "YUKLASH",
+                                                    stringResource(R.string.loading_label),
                                                     color = TextSecondary,
                                                     fontSize = 11.sp,
                                                     fontWeight = FontWeight.Bold
@@ -262,7 +275,7 @@ fun ActiveOrdersScreen(
                                                     fontSize = 18.sp,
                                                     fontWeight = FontWeight.Bold
                                                 )
-                                                Text("Yakunlandi", color = Color(0xFF10B981), fontSize = 13.sp)
+                                                Text(stringResource(R.string.completed_status), color = Color(0xFF10B981), fontSize = 13.sp)
                                             }
                                             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                                                 Text(activeCargo.distance, color = TextSecondary, fontSize = 11.sp)
@@ -270,7 +283,7 @@ fun ActiveOrdersScreen(
                                             }
                                             Column(horizontalAlignment = Alignment.End) {
                                                 Text(
-                                                    "TUSHIRISH",
+                                                    stringResource(R.string.unloading_label),
                                                     color = TextSecondary,
                                                     fontSize = 11.sp,
                                                     fontWeight = FontWeight.Bold
@@ -281,7 +294,7 @@ fun ActiveOrdersScreen(
                                                     fontSize = 18.sp,
                                                     fontWeight = FontWeight.Bold
                                                 )
-                                                Text(activeCargo.toDate, color = TextSecondary, fontSize = 13.sp)
+                                                Text(localizedCargoDate(activeCargo.toDate), color = TextSecondary, fontSize = 13.sp)
                                             }
                                         }
 
@@ -308,9 +321,9 @@ fun ActiveOrdersScreen(
                                                 }
                                                 Spacer(modifier = Modifier.width(10.dp))
                                                 Column(modifier = Modifier.weight(1f)) {
-                                                    Text("YUK TURI", color = TextSecondary, fontSize = 12.sp)
+                                                    Text(stringResource(R.string.cargo_type_label), color = TextSecondary, fontSize = 12.sp)
                                                     Text(
-                                                        "${activeCargo.transportType}, ${activeCargo.weight}",
+                                                        "${localizedTransportType(activeCargo.transportType)}, ${activeCargo.weight}",
                                                         color = TextPrimary,
                                                         fontSize = 14.sp,
                                                         fontWeight = FontWeight.Bold,
@@ -341,7 +354,7 @@ fun ActiveOrdersScreen(
                                                 }
                                                 Column(modifier = Modifier.weight(1f),
                                                     horizontalAlignment = Alignment.End) {
-                                                    Text("NARX", color = TextSecondary, fontSize = 12.sp)
+                                                    Text(stringResource(R.string.price_label), color = TextSecondary, fontSize = 12.sp)
                                                     Text(
                                                         formatShortPrice(activeCargo.price),
                                                         color = TextPrimary,
@@ -366,7 +379,7 @@ fun ActiveOrdersScreen(
                                 ) {
                                     Image(
                                         painter = painterResource(id = R.drawable.bg_login),
-                                        contentDescription = "Map tracking view",
+                                        contentDescription = stringResource(R.string.active_orders_map_tracking),
                                         modifier = Modifier.fillMaxSize(),
                                         contentScale = ContentScale.Crop
                                     )
@@ -395,7 +408,7 @@ fun ActiveOrdersScreen(
                                         )
                                         Spacer(modifier = Modifier.width(6.dp))
                                         Text(
-                                            text = "${activeCargo.toCity} yo'nalishida",
+                                            text = stringResource(R.string.active_orders_route_format, activeCargo.toCity),
                                             color = TextPrimary,
                                             fontSize = 13.sp,
                                             fontWeight = FontWeight.Medium
@@ -412,7 +425,7 @@ fun ActiveOrdersScreen(
                                 ) {
                                     Column(modifier = Modifier.padding(16.dp)) {
                                         Text(
-                                            text = "STATUS TARIXI",
+                                            text = stringResource(R.string.status_history_label),
                                             color = TextSecondary,
                                             fontSize = 12.sp,
                                             fontWeight = FontWeight.Bold,
@@ -421,26 +434,30 @@ fun ActiveOrdersScreen(
                                         Spacer(modifier = Modifier.height(16.dp))
 
                                         TimelineItem(
-                                            title = "Yuklash yakunlandi",
+                                            title = stringResource(R.string.timeline_loading_completed),
                                             description = activeCargo.fromCity,
-                                            timeText = activeCargo.fromDate.ifEmpty { "Yakunlandi" },
+                                            timeText = if (activeCargo.fromDate.isBlank()) {
+                                                stringResource(R.string.completed_status)
+                                            } else {
+                                                localizedCargoDate(activeCargo.fromDate)
+                                            },
                                             stepState = timelineSteps.step1State,
                                             icon = Icons.Outlined.CheckCircle
                                         )
 
                                         TimelineItem(
-                                            title = "Yo'lda (Harakatda)",
-                                            description = "${activeCargo.toCity} tomonga yo'l olingan",
-                                            timeText = "Harakatda",
+                                            title = stringResource(R.string.timeline_in_transit),
+                                            description = stringResource(R.string.timeline_en_route_to_format, activeCargo.toCity),
+                                            timeText = stringResource(R.string.timeline_in_transit),
                                             stepState = timelineSteps.step2State,
                                             icon = Icons.Outlined.LocalShipping,
                                             progressPercentage = if (timelineSteps.step2State == StepState.ACTIVE) activeCargo.progressPercentage else null
                                         )
 
                                         TimelineItem(
-                                            title = "Tushirish manzili",
+                                            title = stringResource(R.string.timeline_unloading_destination),
                                             description = activeCargo.toCity,
-                                            timeText = "Kutilmoqda",
+                                            timeText = stringResource(R.string.pending_status),
                                             stepState = timelineSteps.step3State,
                                             icon = Icons.Outlined.LocationOn,
                                             isLast = true
@@ -462,8 +479,8 @@ fun ActiveOrdersScreen(
                                         Icon(Icons.Default.Navigation, contentDescription = null, tint = Color.White)
                                         Spacer(modifier = Modifier.width(6.dp))
                                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                            Text("Navigator", color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold)
-                                            Text("Xaritani ochish", color = Color.White.copy(alpha = 0.8f), fontSize = 10.sp)
+                                            Text(stringResource(R.string.btn_navigator), color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                                            Text(stringResource(R.string.btn_open_map), color = Color.White.copy(alpha = 0.8f), fontSize = 10.sp)
                                         }
                                     }
 
@@ -481,8 +498,8 @@ fun ActiveOrdersScreen(
                                         Icon(Icons.Default.WarningAmber, contentDescription = null, tint = Color(0xFFEF4444))
                                         Spacer(modifier = Modifier.width(6.dp))
                                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                            Text("Muammo", color = Color(0xFFEF4444), fontSize = 14.sp, fontWeight = FontWeight.Bold)
-                                            Text("Xabar berish", color = TextSecondary, fontSize = 10.sp)
+                                            Text(stringResource(R.string.btn_problem), color = Color(0xFFEF4444), fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                                            Text(stringResource(R.string.btn_report), color = TextSecondary, fontSize = 10.sp)
                                         }
                                     }
                                 }

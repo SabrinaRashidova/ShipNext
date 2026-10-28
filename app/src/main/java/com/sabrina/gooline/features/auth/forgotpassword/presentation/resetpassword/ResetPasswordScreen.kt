@@ -9,12 +9,19 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.res.stringResource
+import com.sabrina.gooline.R
 
 @Composable
 fun ResetPasswordScreen(
@@ -22,6 +29,8 @@ fun ResetPasswordScreen(
     onNavigateToLogin: () -> Unit
 ) {
     val state by viewModel.state.collectAsState()
+    val snackbarHostState = remember { SnackbarHostState() }
+    val context = LocalContext.current
 
     LaunchedEffect(Unit) {
         viewModel.effect.collect { effect ->
@@ -33,22 +42,26 @@ fun ResetPasswordScreen(
                 }
 
                 is ResetPasswordEffect.ShowMessage -> {
-                    //  SnackbarHostState here,
-                    // same pattern as VerifyOtpScreen.
+                    val message = when (effect.message) {
+                        "Parol kamida 6 ta belgidan iborat bo'lishi kerak" -> context.getString(R.string.reset_password_min_length)
+                        "Parollar mos kelmadi" -> context.getString(R.string.reset_password_mismatch)
+                        "Parolni yangilashda xatolik yuz berdi" -> context.getString(R.string.reset_password_error)
+                        else -> context.getString(R.string.reset_password_error)
+                    }
+                    snackbarHostState.showSnackbar(message)
                 }
             }
         }
     }
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(24.dp),
+    Scaffold(snackbarHost = { SnackbarHost(snackbarHostState) }) { paddingValues ->
+      Column(
+        modifier = Modifier.fillMaxSize().padding(paddingValues).padding(24.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
-    ) {
+      ) {
 
         Text(
-            text = "Yangi parol"
+            text = stringResource(R.string.reset_password_title)
         )
 
         OutlinedTextField(
@@ -60,7 +73,7 @@ fun ResetPasswordScreen(
             },
             modifier = Modifier.fillMaxWidth(),
             label = {
-                Text("Yangi parol")
+                Text(stringResource(R.string.reset_password_title))
             }
         )
 
@@ -73,7 +86,7 @@ fun ResetPasswordScreen(
             },
             modifier = Modifier.fillMaxWidth(),
             label = {
-                Text("Yangi parolni takrorlang")
+                Text(stringResource(R.string.reset_password_confirm_label))
             }
         )
 
@@ -90,8 +103,9 @@ fun ResetPasswordScreen(
             if (state.isLoading) {
                 CircularProgressIndicator()
             } else {
-                Text("Parolni yangilash")
+                Text(stringResource(R.string.reset_password_submit))
             }
         }
+      }
     }
 }

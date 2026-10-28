@@ -57,7 +57,7 @@ fun ReportProblemBottomSheet(
                     fontWeight = FontWeight.Bold
                 )
                 IconButton(onClick = onDismiss) {
-                    Icon(Icons.Default.Close, contentDescription = "Close", tint = TextSecondary)
+                    Icon(Icons.Default.Close, contentDescription = stringResource(R.string.close), tint = TextSecondary)
                 }
             }
 

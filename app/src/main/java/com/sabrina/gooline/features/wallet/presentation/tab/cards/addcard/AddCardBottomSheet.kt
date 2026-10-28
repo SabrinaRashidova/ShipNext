@@ -74,7 +74,9 @@ fun AddCardBottomSheet(
         "SMS yuborishda xatolik" -> stringResource(R.string.card_sms_send_error)
         "Kartani saqlashda xatolik" -> stringResource(R.string.card_save_error)
         "SMS kod noto'g'ri (Demo: 123456)" -> stringResource(R.string.otp_invalid)
-        else -> (state as? AddCardUiState.Error)?.message
+        else -> (state as? AddCardUiState.Error)?.message?.let {
+            stringResource(R.string.error_unknown)
+        }
     }
 
     // React to UI State changes
@@ -235,7 +237,7 @@ fun AddCardBottomSheet(
                         color = Color.White
                     )
                 } else {
-                    Text("Karta qo'shish", fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.wallet_add_card), fontWeight = FontWeight.Bold)
                 }
             }
 

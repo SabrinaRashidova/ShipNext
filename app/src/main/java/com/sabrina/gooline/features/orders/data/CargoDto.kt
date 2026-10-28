@@ -8,6 +8,7 @@ import kotlinx.serialization.Serializable
 data class CargoDto(
     @SerialName("id") val id: String? = null,
     @SerialName("from_city") val fromCity: String,
+    // New values should be ISO-8601 timestamps; the UI formatter also accepts existing month-name text.
     @SerialName("from_date") val fromDate: String? = null,
     @SerialName("to_city") val toCity: String,
     @SerialName("to_date") val toDate: String? = null,
@@ -37,18 +38,18 @@ data class ClientProfileDto(
 fun CargoDto.toCargoInfo(): CargoInfo {
     return CargoInfo(
         id = this.id ?: "",
-        fromCity = this.fromCity ?: "Noma'lum",
+        fromCity = this.fromCity,
         fromDate = this.fromDate ?: "-",
-        toCity = this.toCity ?: "Noma'lum",
+        toCity = this.toCity,
         toDate = this.toDate ?: "-",
         distance = if (this.distance != null) "${this.distance} km" else "-",
         weight = "${this.weight} Ton",
         volume = "${this.volume} m³",
-        transportType = this.transportType ?: "Oddiy",
+        transportType = this.transportType,
         price = String.format("%,.0f UZS", this.price ?: 0.0),
         cargoType = this.cargoType ?: "",
         paymentType = this.paymentType ?: "",
-        clientName = this.profiles?.name ?: "Noma'lum Buyurtmachi",
+        clientName = this.profiles?.name,
         clientRating = this.profiles?.rating ?: 5.0,
         clientTrips = this.profiles?.trips ?: 0,
         clientPhone = this.profiles?.phone,

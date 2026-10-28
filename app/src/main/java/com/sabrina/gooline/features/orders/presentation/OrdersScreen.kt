@@ -80,7 +80,7 @@ fun OrdersScreen(
     val displayedError = when (state.error) {
         "Ulanishda xatolik yuz berdi" ->
             stringResource(R.string.orders_connection_error)
-        else -> state.error
+        else -> state.error?.let { stringResource(R.string.error_unknown) }
     }
 
     LaunchedEffect(Unit) {

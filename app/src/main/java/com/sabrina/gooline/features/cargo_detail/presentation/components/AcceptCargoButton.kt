@@ -27,6 +27,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.res.stringResource
+import com.sabrina.gooline.R
 
 @Composable
 fun AcceptCargoButton(
@@ -77,7 +79,7 @@ fun AcceptCargoButton(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = if (isLoading) "Qabul qilinmoqda..." else "Yukni Qabul Qilish",
+                text = stringResource(if (isLoading) R.string.cargo_detail_accept_loading else R.string.cargo_detail_accept_button),
                 color = Color.White,
                 fontSize = 16.sp,
                 fontWeight = FontWeight.ExtraBold
@@ -85,7 +87,7 @@ fun AcceptCargoButton(
             if (!isLoading) {
                 Spacer(modifier = Modifier.width(6.dp))
                 Text(
-                    text = ">>",
+                    text = "→",
                     color = Color.White.copy(alpha = 0.6f),
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Bold

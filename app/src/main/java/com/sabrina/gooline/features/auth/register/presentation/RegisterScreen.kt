@@ -40,6 +40,14 @@ fun RegisterScreen(
     onNavigateToLogin: () -> Unit
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
+    val displayedError = when (state.errorMessage) {
+        "Ismingizni kiriting" -> stringResource(R.string.auth_enter_name_error)
+        "Telefon raqamingizni to'g'ri kiriting" -> stringResource(R.string.auth_phone_invalid_error)
+        "Maxfiy kalit kamida 6 ta belgidan iborat bo'lishi kerak" -> stringResource(R.string.auth_password_min_error)
+        "Kiritilgan maxfiy kalitlar bir-biriga mos kelmadi!" -> stringResource(R.string.auth_password_mismatch_error)
+        "Ro'yxatdan o'tishda xatolik yuz berdi" -> stringResource(R.string.auth_register_error)
+        else -> state.errorMessage?.let { stringResource(R.string.auth_unknown_error) }
+    }
 
     Box(modifier = Modifier.fillMaxSize()) {
         Image(
@@ -161,9 +169,9 @@ fun RegisterScreen(
                     }
                 )
 
-                if (state.errorMessage != null) {
+                if (displayedError != null) {
                     Text(
-                        text = state.errorMessage,
+                        text = displayedError,
                         color = MaterialTheme.colorScheme.error,
                         fontSize = 13.sp,
                         modifier = Modifier.padding(top = 12.dp, start = 4.dp)

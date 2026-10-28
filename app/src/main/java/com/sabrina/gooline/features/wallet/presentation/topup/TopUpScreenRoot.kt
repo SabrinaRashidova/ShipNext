@@ -57,7 +57,7 @@ fun TopUpScreenRoot(
                     val message = when (event.message) {
                         "Could not start the demo payment." -> startPaymentError
                         "Could not resolve the demo payment." -> resolvePaymentError
-                        else -> event.message
+                        else -> context.getString(R.string.error_unknown)
                     }
                     Toast.makeText(context,message, Toast.LENGTH_LONG).show()
                 }

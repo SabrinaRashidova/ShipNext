@@ -34,6 +34,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.sabrina.gooline.core.theme.GooLineSecondary
+import com.sabrina.gooline.R
 import com.sabrina.gooline.core.theme.TextPrimary
 import com.sabrina.gooline.core.theme.TextSecondary
 import com.sabrina.gooline.features.active_orders.presentation.ActiveOrdersScreen
@@ -166,7 +167,7 @@ fun MainScreen(
                         } catch (_: ActivityNotFoundException) {
                             Toast.makeText(
                                 context,
-                                "Telegram yoki brauzer o'rnatilmagan",
+                                context.getString(R.string.main_telegram_unavailable),
                                 Toast.LENGTH_LONG
                             ).show()
                         }

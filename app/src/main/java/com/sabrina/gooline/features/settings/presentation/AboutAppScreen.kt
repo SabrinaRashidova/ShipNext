@@ -49,7 +49,7 @@ fun AboutAppScreen(onBackClick: () -> Unit) {
             IconButton(onClick = onBackClick) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                    contentDescription = "Orqaga",
+                    contentDescription = stringResource(R.string.navigate_back),
                     tint = Color.White
                 )
             }

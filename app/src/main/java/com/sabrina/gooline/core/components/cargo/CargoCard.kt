@@ -24,6 +24,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.res.stringResource
+import com.sabrina.gooline.R
 import com.sabrina.gooline.core.theme.TextPrimary
 import com.sabrina.gooline.core.theme.TextSecondary
 import com.sabrina.gooline.domain.model.CargoInfo
@@ -49,11 +51,11 @@ fun CargoCard(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Column(modifier = Modifier.weight(1f)) {
-                Text(text = "YUKLASH", color = TextSecondary, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                Text(text = stringResource(R.string.loading_label), color = TextSecondary, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(text = cargo.fromCity, color = TextPrimary, fontSize = 20.sp, fontWeight = FontWeight.Bold)
                 Spacer(modifier = Modifier.height(4.dp))
-                Text(text = cargo.fromDate, color = TextSecondary, fontSize = 13.sp)
+                Text(text = localizedCargoDate(cargo.fromDate), color = TextSecondary, fontSize = 13.sp)
             }
 
             Column(
@@ -69,7 +71,7 @@ fun CargoCard(
                     Text(text = cargo.distance, color = TextSecondary, fontSize = 11.sp, fontWeight = FontWeight.Bold)
                 }
                 Text(
-                    text = "----->",
+                    text = "→",
                     color = Color(0xFF475569),
                     fontSize = 10.sp,
                     fontWeight = FontWeight.Bold
@@ -80,11 +82,11 @@ fun CargoCard(
                 modifier = Modifier.weight(1f),
                 horizontalAlignment = Alignment.End
             ) {
-                Text(text = "TUSHIRISH", color = TextSecondary, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                Text(text = stringResource(R.string.unloading_label), color = TextSecondary, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(text = cargo.toCity, color = TextPrimary, fontSize = 20.sp, fontWeight = FontWeight.Bold)
                 Spacer(modifier = Modifier.height(4.dp))
-                Text(text = cargo.toDate, color = TextSecondary, fontSize = 13.sp)
+                Text(text = localizedCargoDate(cargo.toDate), color = TextSecondary, fontSize = 13.sp)
             }
         }
 
@@ -138,7 +140,7 @@ fun CargoCard(
             verticalAlignment = Alignment.Bottom
         ) {
             Column {
-                Text(text = "Taklif narxi", color = TextSecondary, fontSize = 13.sp)
+                Text(text = stringResource(R.string.cargo_detail_price_label), color = TextSecondary, fontSize = 13.sp)
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
                     text = cargo.price,
@@ -158,7 +160,7 @@ fun CargoCard(
                 horizontalArrangement = Arrangement.Center
             ) {
                 Text(
-                    text = "Batafsil",
+                    text = stringResource(R.string.cargo_card_details),
                     color = Color(0xFF0B121F),
                     fontSize = 15.sp,
                     fontWeight = FontWeight.Bold

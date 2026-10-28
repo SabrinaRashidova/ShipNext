@@ -32,8 +32,29 @@
     <string name="status_history_label">STATUS TARIXI</string>
     <string name="direction_heading_format">%1$s yo\'nalishida</string>
     
-    <!-- Order Detail Screen -->
+    <!-- Cargo Detail Screen -->
     <string name="additional_notes_header">QO\'SHIMCHA IZOH</string>
+    <string name="cargo_detail_back">Orqaga</string>
+    <string name="cargo_detail_header_tag">BUYURTMA</string>
+    <string name="cargo_detail_title_format">Yuk #%1$s</string>
+    <string name="cargo_detail_share">Ulashish</string>
+    <string name="cargo_detail_share_text">GooLine ilovasidagi yangi yuk buyurtmasi!\nYuk ID: #%1$s</string>
+    <string name="cargo_detail_share_chooser">Yukni ulashish</string>
+    <string name="cargo_detail_loading">Yuklanmoqda...</string>
+    <string name="cargo_detail_load_error">Yuk ma\'lumotlarini yuklashda xatolik yuz berdi</string>
+    <string name="cargo_detail_accept_error">Yukni qabul qilishda xatolik yuz berdi. Tarmoqni tekshiring.</string>
+    <string name="cargo_detail_loading_label">YUKLASH</string>
+    <string name="cargo_detail_unloading_label">TUSHIRISH</string>
+    <string name="cargo_detail_price_label">Taklif narxi:</string>
+    <string name="cargo_detail_type_label">Yuk turi</string>
+    <string name="cargo_detail_payment_type_label">To\'lov turi</string>
+    <string name="cargo_detail_weight_label">Og\'irlik</string>
+    <string name="cargo_detail_transport_label">Transport</string>
+    <string name="cargo_detail_unknown_customer">Noma\'lum buyurtmachi</string>
+    <string name="cargo_detail_trips_format">%1$d ta yuk</string>
+    <string name="cargo_detail_call">Qo\'ng\'iroq qilish</string>
+    <string name="cargo_detail_accept_loading">Qabul qilinmoqda...</string>
+    <string name="cargo_detail_accept_button">Yukni qabul qilish</string>
 
     <!-- Timeline Items -->
     <string name="timeline_loading_completed">Yuklash yakunlandi</string>
@@ -265,6 +286,64 @@
     <string name="transport_refrigerator">Refrijerator</string>
     <string name="transport_truck">Bort</string>
     <string name="transport_isotherm">Izoterm</string>
+
+    <!-- Additional user-facing text found during the full localization audit -->
+    <string name="main_telegram_unavailable">Telegram yoki brauzer o‘rnatilmagan</string>
+    <string name="cargo_card_details">Batafsil</string>
+    <string name="auth_phone_verification_title">Telefonni tasdiqlash</string>
+    <string name="auth_otp_label">Tasdiqlash kodi</string>
+    <string name="auth_otp_prompt">Telefon raqamingizga yuborilgan 6 xonali kodni kiriting.</string>
+    <string name="auth_otp_resend_format">Kodni qayta yuborish: %1$ds</string>
+    <string name="auth_otp_resending">Yuborilmoqda...</string>
+    <string name="auth_otp_resend">Kodni qayta yuborish</string>
+    <string name="auth_otp_demo_note">Demo rejim: kod 123456</string>
+    <string name="auth_verify_button">Tasdiqlash</string>
+    <string name="forgot_password_title">Parolni tiklash</string>
+    <string name="forgot_password_description">Telefon raqamingizni kiriting. Sizga tasdiqlash kodi yuboramiz.</string>
+    <string name="forgot_password_phone_label">Telefon raqami</string>
+    <string name="forgot_password_send_code">Kodni yuborish</string>
+    <string name="forgot_password_back">Orqaga</string>
+    <string name="reset_password_title">Yangi parol</string>
+    <string name="reset_password_confirm_label">Yangi parolni takrorlang</string>
+    <string name="reset_password_submit">Parolni yangilash</string>
+    <string name="reset_password_min_length">Parol kamida 6 ta belgidan iborat bo‘lishi kerak</string>
+    <string name="reset_password_mismatch">Parollar mos kelmadi</string>
+    <string name="reset_password_error">Parolni yangilashda xatolik yuz berdi</string>
+    <string name="auth_enter_name_error">Ismingizni kiriting</string>
+    <string name="auth_phone_invalid_error">Telefon raqamingizni to‘g‘ri kiriting</string>
+    <string name="auth_password_min_error">Maxfiy kalit kamida 6 ta belgidan iborat bo‘lishi kerak</string>
+    <string name="auth_password_mismatch_error">Kiritilgan maxfiy kalitlar bir-biriga mos kelmadi!</string>
+    <string name="auth_register_error">Ro‘yxatdan o‘tishda xatolik yuz berdi</string>
+    <string name="auth_otp_length_error">6 xonali kodni kiriting</string>
+    <string name="auth_otp_invalid_error">Tasdiqlash kodi noto‘g‘ri</string>
+    <string name="auth_otp_resent_message">Yangi kod yuborildi</string>
+    <string name="auth_verification_error">Tasdiqlashda xatolik yuz berdi</string>
+    <string name="forgot_password_sms_error">SMS kodini yuborishda xatolik yuz berdi</string>
+    <string name="forgot_password_phone_invalid">Telefon raqamini to‘g‘ri kiriting</string>
+    <string name="forgot_password_otp_invalid">Noto‘g‘ri tasdiqlash kodi</string>
+    <string name="forgot_password_otp_error">Tasdiqlash kodi noto‘g‘ri</string>
+    <string name="wallet_data_load_error">Ma’lumotlarni yuklashda xatolik yuz berdi</string>
+    <string name="wallet_card_number_invalid_error">Karta raqami noto‘g‘ri</string>
+    <string name="wallet_expiry_invalid_error">Amal qilish muddati noto‘g‘ri</string>
+    <string name="wallet_card_save_error">Kartani saqlashda xatolik</string>
+    <string name="wallet_otp_send_error">SMS yuborishda xatolik</string>
+    <string name="wallet_demo_otp_invalid">SMS kod noto‘g‘ri (Demo: 123456)</string>
+    <string name="otp_add_card_button">Karta qo‘shish</string>
+    <string name="active_orders_connection_error">Ulanishda xatolik yuz berdi</string>
+    <string name="active_orders_status_error">Statusni o‘zgartirishda xatolik</string>
+    <string name="active_orders_empty">Hozircha faol yuklar yo‘q</string>
+    <string name="active_orders_generic_error">Xatolik yuz berdi</string>
+    <string name="active_orders_call_client">Mijozga qo‘ng‘iroq qilish</string>
+    <string name="active_orders_map_tracking">Xaritadagi kuzatuv</string>
+    <string name="active_orders_route_format">%1$s yo‘nalishida</string>
+    <string name="active_orders_timeline_progress_format">%1$d%% bosib o‘tildi</string>
+    <string name="active_orders_problem_reported">Muammo muvaffaqiyatli yuborildi</string>
+    <string name="close">Yopish</string>
+    <string name="login_phone_password_required">Telefon raqami va maxfiy kalitni kiriting</string>
+    <string name="login_phone_invalid_error">Telefon raqamini to‘g‘ri kiriting</string>
+    <string name="login_password_required">Maxfiy kalitni kiriting</string>
+    <string name="login_credentials_invalid">Iltimos, ma’lumotlarni to‘g‘ri kiriting</string>
+    <string name="auth_unknown_error">Noma’lum xatolik yuz berdi</string>
 
 </resources>
 

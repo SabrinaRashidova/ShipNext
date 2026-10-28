@@ -12,6 +12,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.platform.LocalContext
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavGraphBuilder
@@ -31,6 +32,7 @@ import com.sabrina.gooline.features.auth.register.presentation.RegisterEffect
 import com.sabrina.gooline.features.auth.register.presentation.RegisterScreen
 import com.sabrina.gooline.features.auth.register.presentation.RegisterViewModel
 import com.sabrina.gooline.features.auth.verify.presentation.VerifyOtpScreen
+import com.sabrina.gooline.R
 import com.sabrina.gooline.navigation.AuthGraph
 import com.sabrina.gooline.navigation.ForgotPasswordOtpRoute
 import com.sabrina.gooline.navigation.ForgotPasswordRoute
@@ -61,6 +63,7 @@ fun NavGraphBuilder.authNavGraph(
             val registerViewModel: RegisterViewModel = hiltViewModel()
             val state by registerViewModel.state.collectAsStateWithLifecycle()
             val snackbarHostState = remember { SnackbarHostState() }
+            val context = LocalContext.current
 
             LaunchedEffect(Unit) {
                 registerViewModel.effect.collect { effect ->
@@ -74,9 +77,11 @@ fun NavGraphBuilder.authNavGraph(
                         }
 
                         is RegisterEffect.ShowMessage -> {
-                            snackbarHostState.showSnackbar(
-                                message = effect.message
-                            )
+                            val message = when (effect.message) {
+                                "Ro'yxatdan o'tishda xatolik yuz berdi" -> context.getString(R.string.auth_register_error)
+                                else -> context.getString(R.string.auth_unknown_error)
+                            }
+                            snackbarHostState.showSnackbar(message)
                         }
                     }
                 }

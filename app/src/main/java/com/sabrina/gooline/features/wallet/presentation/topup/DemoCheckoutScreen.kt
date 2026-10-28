@@ -57,7 +57,7 @@ fun DemoCheckoutScreen(
         topBar = {
             TopAppBar(
                 title = {
-                    Text("Demo checkout", color = Color.White, fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.demo_checkout_title), color = Color.White, fontWeight = FontWeight.Bold)
                 },
                 navigationIcon = {
                     IconButton(
@@ -66,7 +66,7 @@ fun DemoCheckoutScreen(
                     ) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Cancel checkout",
+                            contentDescription = stringResource(R.string.demo_checkout_cancel_desc),
                             tint = Color.White
                         )
                     }
@@ -85,7 +85,7 @@ fun DemoCheckoutScreen(
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             Text(
-                text = "DEMO PAYMENT — NO REAL CHARGE",
+                text = stringResource(R.string.demo_payment_notice),
                 color = GooLineSecondary,
                 fontWeight = FontWeight.Bold,
                 fontSize = 14.sp
@@ -129,7 +129,7 @@ fun DemoCheckoutScreen(
                         strokeWidth = 2.dp
                     )
                 } else {
-                    Text("Approve demo payment")
+                    Text(stringResource(R.string.demo_approve))
                 }
             }
 
@@ -139,7 +139,7 @@ fun DemoCheckoutScreen(
                     onClick = { onOutcome(DemoTopUpOutcome.DECLINE) },
                     modifier = Modifier.weight(1f)
                 ) {
-                    Text("Decline", color = Color.White)
+                    Text(stringResource(R.string.demo_decline), color = Color.White)
                 }
 
                 OutlinedButton(
@@ -147,7 +147,7 @@ fun DemoCheckoutScreen(
                     onClick = { onOutcome(DemoTopUpOutcome.CANCEL) },
                     modifier = Modifier.weight(1f)
                 ) {
-                    Text("Cancel", color = Color.White)
+                    Text(stringResource(R.string.demo_cancel), color = Color.White)
                 }
             }
         }

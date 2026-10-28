@@ -19,6 +19,9 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.platform.LocalContext
+import com.sabrina.gooline.R
 
 @Composable
 fun ForgotPasswordScreen(
@@ -27,6 +30,7 @@ fun ForgotPasswordScreen(
     onNavigateToOtp: (String) -> Unit
 ) {
     val state by viewModel.state.collectAsState()
+    val context = LocalContext.current
 
     val snackbarHostState = remember {
         SnackbarHostState()
@@ -42,8 +46,13 @@ fun ForgotPasswordScreen(
                 }
 
                 is ForgotPasswordEffect.ShowMessage -> {
+                    val message = when (effect.message) {
+                        "Telefon raqamini to'g'ri kiriting" -> context.getString(R.string.forgot_password_phone_invalid)
+                        "SMS kodini yuborishda xatolik yuz berdi" -> context.getString(R.string.forgot_password_sms_error)
+                        else -> context.getString(R.string.error_unknown)
+                    }
                     snackbarHostState.showSnackbar(
-                        effect.message
+                        message
                     )
                 }
             }
@@ -60,11 +69,11 @@ fun ForgotPasswordScreen(
         ) {
 
             Text(
-                text = "Parolni tiklash"
+                text = stringResource(R.string.forgot_password_title)
             )
 
             Text(
-                text = "Telefon raqamingizni kiriting. Sizga tasdiqlash kodi yuboramiz."
+                text = stringResource(R.string.forgot_password_description)
             )
 
             OutlinedTextField(
@@ -76,7 +85,7 @@ fun ForgotPasswordScreen(
                 },
                 modifier = Modifier.fillMaxWidth(),
                 label = {
-                    Text("Telefon raqami")
+                    Text(stringResource(R.string.forgot_password_phone_label))
                 }
             )
 
@@ -93,7 +102,7 @@ fun ForgotPasswordScreen(
                 if (state.isLoading) {
                     CircularProgressIndicator()
                 } else {
-                    Text("Kodni yuborish")
+                    Text(stringResource(R.string.forgot_password_send_code))
                 }
             }
 
@@ -101,7 +110,7 @@ fun ForgotPasswordScreen(
                 onClick = onBackClick,
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Text("Orqaga")
+                Text(stringResource(R.string.forgot_password_back))
             }
         }
     }
