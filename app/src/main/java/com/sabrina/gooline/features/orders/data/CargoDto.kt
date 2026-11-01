@@ -8,7 +8,6 @@ import kotlinx.serialization.Serializable
 data class CargoDto(
     @SerialName("id") val id: String? = null,
     @SerialName("from_city") val fromCity: String,
-    // New values should be ISO-8601 timestamps; the UI formatter also accepts existing month-name text.
     @SerialName("from_date") val fromDate: String? = null,
     @SerialName("to_city") val toCity: String,
     @SerialName("to_date") val toDate: String? = null,

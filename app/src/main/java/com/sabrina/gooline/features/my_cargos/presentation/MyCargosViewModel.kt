@@ -22,11 +22,21 @@ class MyCargosViewModel @Inject constructor(private val ordersRepository: Orders
 
      fun loadMyCargos() {
         viewModelScope.launch {
-            _state.update { it.copy(isLoading = true) }
-            val cargos = ordersRepository.getMyCargos()
-            _state.update {
-                it.copy(isLoading = false, cargos = cargos)
-            }
+            _state.update { it.copy(isLoading = true, error = null) }
+            ordersRepository.getMyCargos()
+                .onSuccess { cargos ->
+                    _state.update {
+                        it.copy(isLoading = false, cargos = cargos, error = null)
+                    }
+                }
+                .onFailure { error ->
+                    _state.update {
+                        it.copy(
+                            isLoading = false,
+                            error = error.localizedMessage ?: "Could not load your cargos."
+                        )
+                    }
+                }
         }
     }
 }

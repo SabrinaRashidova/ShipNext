@@ -1,18 +1,17 @@
 package com.sabrina.gooline.features.orders.domain
 
 import com.sabrina.gooline.domain.model.CargoInfo
-import com.sabrina.gooline.features.profile.presentation.ProfileIntent
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharedFlow
 
 interface OrdersRepository {
     val cargoAcceptedEvent: SharedFlow<String>
 
-    suspend fun getAvailableCargos(): List<CargoInfo>
-    suspend fun getCargoById(id: String): CargoInfo?
-    suspend fun getActiveCargos(): List<CargoInfo>
-    suspend fun getMyCargos(): List<CargoInfo>
-    suspend fun acceptCargo(id: String): Boolean
+    suspend fun getAvailableCargos(): Result<List<CargoInfo>>
+    suspend fun getCargoById(id: String):Result<CargoInfo?>
+    suspend fun getActiveCargos(): Result<List<CargoInfo>>
+    suspend fun getMyCargos(): Result<List<CargoInfo>>
+    suspend fun acceptCargo(id: String): Result<Unit>
     suspend fun reportCargoIssue(cargoId: String, reason: String, description: String? = null) : Result<Unit>
 
     fun observeActiveCargosStream(): Flow<List<CargoInfo>>

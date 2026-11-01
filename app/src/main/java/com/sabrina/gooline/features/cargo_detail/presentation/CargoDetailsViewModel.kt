@@ -28,19 +28,20 @@ class CargoDetailsViewModel @Inject constructor(
         viewModelScope.launch {
             _state.value = CargoDetailsState(isLoading = true)
 
-            val cargoInfo = repository.getCargoById(id)
-
-            if (cargoInfo != null){
-                _state.value = CargoDetailsState(
-                    isLoading = false,
-                    cargo = cargoInfo
-                )
-            }else{
-                _state.value = CargoDetailsState(
-                    isLoading = false,
-                    error = "Yuk ma'lumotlarini yuklashda xatolik yuz berdi"
-                )
-            }
+            repository.getCargoById(id)
+                .onSuccess { cargo ->
+                    _state.value = if (cargo != null) {
+                        CargoDetailsState(cargo = cargo)
+                    } else {
+                        CargoDetailsState(error = "Yuk topilmadi")
+                    }
+                }
+                .onFailure { error ->
+                    _state.value = CargoDetailsState(
+                        error = error.localizedMessage
+                            ?: "Could not load cargo details. Please try again."
+                    )
+                }
         }
     }
 
@@ -50,16 +51,20 @@ class CargoDetailsViewModel @Inject constructor(
         viewModelScope.launch {
             _state.value = _state.value.copy(isAccepting = true, error = null)
 
-            val isSuccess = repository.acceptCargo(currentCargoId)
-
-            if (isSuccess){
-                _state.value = _state.value.copy(isAccepting = false, isAcceptedSuccess = true)
-            }else{
-                _state.value = _state.value.copy(
-                    isAccepting = false,
-                    error = "Yukni qabul qilishda xatolik yuz berdi. Tarmoqni tekshiring."
-                )
-            }
+            repository.acceptCargo(currentCargoId)
+                .onSuccess {
+                    _state.value = _state.value.copy(
+                        isAccepting = false,
+                        isAcceptedSuccess = true
+                    )
+                }
+                .onFailure { error ->
+                    _state.value = _state.value.copy(
+                        isAccepting = false,
+                        error = error.localizedMessage
+                            ?: "Could not accept this cargo. Please try again."
+                    )
+                }
         }
     }
 }

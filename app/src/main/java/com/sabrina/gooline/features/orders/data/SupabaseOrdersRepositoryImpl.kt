@@ -6,7 +6,6 @@ import androidx.annotation.RequiresApi
 import com.sabrina.gooline.domain.model.CargoInfo
 import com.sabrina.gooline.features.active_orders.data.CargoIssueDto
 import com.sabrina.gooline.features.orders.domain.OrdersRepository
-import com.sabrina.gooline.features.profile.presentation.ProfileIntent
 import io.github.jan.supabase.SupabaseClient
 import io.github.jan.supabase.auth.auth
 import io.github.jan.supabase.postgrest.from
@@ -16,7 +15,6 @@ import io.github.jan.supabase.realtime.PostgresAction
 import io.github.jan.supabase.realtime.channel
 import io.github.jan.supabase.realtime.postgresChangeFlow
 import io.github.jan.supabase.realtime.realtime
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -25,74 +23,65 @@ import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.channelFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
 class SupabaseOrdersRepositoryImpl @Inject constructor(
     private val supabaseClient: SupabaseClient
 ) : OrdersRepository{
-    override suspend fun getAvailableCargos(): List<CargoInfo> = withContext(Dispatchers.IO){
-        try {
+    private val _cargoAcceptedEvent = MutableSharedFlow<String>(extraBufferCapacity = 1)
+    override val cargoAcceptedEvent: SharedFlow<String> = _cargoAcceptedEvent.asSharedFlow()
+
+    override suspend fun getAvailableCargos(): Result<List<CargoInfo>> = resultOf {
+        withContext(Dispatchers.IO){
             val response = supabaseClient
                 .from("cargos")
                 .select(columns = Columns.raw("*, profiles(*)")) {
                     filter {
-                        isIn("status", listOf("ACTIVE","active","available","AVAILABLE"))
+                        isIn("status", listOf("ACTIVE", "active", "available", "AVAILABLE"))
                     }
                 }
                 .decodeList<CargoDto>()
 
             response.map { it.toCargoInfo() }
-        } catch (e: Exception) {
-            e.printStackTrace()
-            emptyList()
         }
     }
 
-    override suspend fun getCargoById(id: String): CargoInfo? {
-        return try {
-            val cargoDto = supabaseClient
+    override suspend fun getCargoById(id: String): Result<CargoInfo?> = resultOf {
+        withContext(Dispatchers.IO) {
+            supabaseClient
                 .from("cargos")
                 .select(columns = Columns.raw("*, profiles(*)")) {
                     filter { eq("id", id) }
                 }
-                .decodeSingleOrNull<CargoDto>()
-            cargoDto?.toCargoInfo()
-        }catch (e: Exception){
-            e.printStackTrace()
-            null
+                .decodeSingleOrNull<CargoDto>()?.toCargoInfo()
         }
     }
 
-    private val _cargoAcceptedEvent = MutableSharedFlow<String>(extraBufferCapacity = 1)
-    override val cargoAcceptedEvent: SharedFlow<String> = _cargoAcceptedEvent.asSharedFlow() // <-- Add override
+    override suspend fun acceptCargo(id: String): Result<Unit> = resultOf{
+        val currentUserId = supabaseClient.auth.currentSessionOrNull()?.user?.id
 
-    override suspend fun acceptCargo(id: String): Boolean {
-        return try {
-            val currentUserId = supabaseClient.auth.currentSessionOrNull()?.user?.id
-
-            supabaseClient.from("cargos").update(
-                value = mapOf(
-                    "status" to  "accepted",
-                    "accepted_by" to currentUserId
-                )
-            ) {
-                filter {
-                    eq("id",id)
-                }
+        supabaseClient.from("cargos").update(
+            value = mapOf(
+                "status" to  "accepted",
+                "accepted_by" to currentUserId
+            )
+        ) {
+            filter {
+                eq("id",id)
             }
-            _cargoAcceptedEvent.tryEmit(id)
-            true
-        } catch (e: Exception) {
-          Log.e("SupabaseDebug", "Yukni biriktirishda xatolik", e)
-            false
         }
+        _cargoAcceptedEvent.tryEmit(id)
+        true
+
     }
 
-    override suspend fun getActiveCargos(): List<CargoInfo> = withContext(Dispatchers.IO) {
-        try {
-            val currentUserId = supabaseClient.auth.currentSessionOrNull()?.user?.id
-                ?: return@withContext emptyList()
+    override suspend fun getActiveCargos(): Result<List<CargoInfo>> = resultOf {
+        withContext(Dispatchers.IO) {
+            val currentUserId = supabaseClient.auth.currentUserOrNull()?.id
+                ?: error("User is not signed in")
 
             val activeStatuses = listOf(
                 "accepted", "ACCEPTED",
@@ -112,15 +101,13 @@ class SupabaseOrdersRepositoryImpl @Inject constructor(
                 .decodeList<CargoDto>()
 
             response.map { it.toCargoInfo() }
-        } catch (e: Exception) {
-            e.printStackTrace()
-            emptyList()
         }
     }
 
-    override suspend fun getMyCargos(): List<CargoInfo> = withContext(Dispatchers.IO){
-        try {
-            val currentUserId = supabaseClient.auth.currentUserOrNull()?.id ?: return@withContext emptyList()
+    override suspend fun getMyCargos(): Result<List<CargoInfo>> = resultOf {
+        withContext(Dispatchers.IO){
+            val currentUserId = supabaseClient.auth.currentUserOrNull()?.id
+                ?: error("User is not signed in")
 
             val response = supabaseClient
                 .from("cargos")
@@ -131,9 +118,6 @@ class SupabaseOrdersRepositoryImpl @Inject constructor(
                 }
                 .decodeList<CargoDto>()
             response.map { it.toCargoInfo() }
-        }catch (e: Exception){
-            e.printStackTrace()
-            emptyList()
         }
     }
 
@@ -155,7 +139,7 @@ class SupabaseOrdersRepositoryImpl @Inject constructor(
     }
 
     override fun observeActiveCargosStream(): Flow<List<CargoInfo>> = channelFlow {
-        val initialCargos = getActiveCargos()
+        val initialCargos = getActiveCargos().getOrThrow()
         send(initialCargos)
 
         val channel = supabaseClient.realtime.channel("active-cargos-realtime")
@@ -167,7 +151,7 @@ class SupabaseOrdersRepositoryImpl @Inject constructor(
 
         val job = launch {
             changeFlow.collectLatest {
-                val updatedCargos = getActiveCargos()
+                val updatedCargos = getActiveCargos().getOrThrow()
                 send(updatedCargos)
             }
         }
@@ -184,7 +168,7 @@ class SupabaseOrdersRepositoryImpl @Inject constructor(
 
         Log.d("CargoRealtime", "FLOW STARTED")
 
-        val initial = getAvailableCargos()
+        val initial = getAvailableCargos().getOrThrow()
 
         Log.d(
             "CargoRealtime",
@@ -210,7 +194,7 @@ class SupabaseOrdersRepositoryImpl @Inject constructor(
                     "🔥 EVENT RECEIVED: $action"
                 )
 
-                val updatedCargos = getAvailableCargos()
+                val updatedCargos = getAvailableCargos().getOrThrow()
 
                 Log.d(
                     "CargoRealtime",
@@ -276,6 +260,15 @@ class SupabaseOrdersRepositoryImpl @Inject constructor(
         )
 
         supabaseClient.from("cargos").insert(newCargo)
+    }
+
+    private suspend fun <T> resultOf(block: suspend () -> T): Result<T> =
+        try {
+            Result.success(block())
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (error: Exception) {
+            Result.failure(error)
     }
 }
 

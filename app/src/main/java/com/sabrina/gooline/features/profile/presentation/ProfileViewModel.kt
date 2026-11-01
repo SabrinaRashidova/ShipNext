@@ -57,7 +57,7 @@ class ProfileViewModel @Inject constructor(
 
                 val userRole = userMetadata?.get("role")?.toString()?.replace("\"", "") ?: "Yuk beruvchi"
 
-                val myCargos = ordersRepository.getMyCargos()
+                val myCargos = ordersRepository.getMyCargos().getOrThrow()
                 val walletResult = walletRepository.fetchWallet()
 
                 val formattedBalance = if (walletResult.isSuccess){
