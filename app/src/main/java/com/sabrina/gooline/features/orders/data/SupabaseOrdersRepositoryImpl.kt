@@ -74,7 +74,7 @@ class SupabaseOrdersRepositoryImpl @Inject constructor(
             }
         }
         _cargoAcceptedEvent.tryEmit(id)
-        true
+        Unit
 
     }
 

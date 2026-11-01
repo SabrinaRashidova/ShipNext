@@ -5,5 +5,5 @@ import com.sabrina.gooline.features.profile.domain.model.ProfileOverview
 
 interface ProfileRepository {
     suspend fun getProfileOverview(): Result<ProfileOverview>
-    suspend fun createCategory(request: CreateCargoRequest): Result<Unit>
+    suspend fun createCargo(request: CreateCargoRequest): Result<Unit>
 }

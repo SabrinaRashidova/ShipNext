@@ -39,7 +39,7 @@ class ProfileRepositoryImpl @Inject constructor(
         )
     }
 
-    override suspend fun createCategory(request: CreateCargoRequest): Result<Unit> = profileResultOf{
+    override suspend fun createCargo(request: CreateCargoRequest): Result<Unit> = profileResultOf{
         val user = supabaseClient.auth.currentUserOrNull()
             ?: error("User is not signed in")
 
