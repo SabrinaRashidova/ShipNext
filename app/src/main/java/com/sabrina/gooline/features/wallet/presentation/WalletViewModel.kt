@@ -2,7 +2,6 @@ package com.sabrina.gooline.features.wallet.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.sabrina.gooline.features.wallet.domain.model.TransactionType
 import com.sabrina.gooline.features.wallet.domain.model.WeeklyWalletCredit
 import com.sabrina.gooline.features.wallet.domain.repository.BankCardRepository
 import com.sabrina.gooline.features.wallet.domain.repository.WalletRepository
@@ -35,10 +34,8 @@ class WalletViewModel @Inject constructor(
     private val pageSize = 20
 
     init {
-        // Step 1: Start listening to Room local cache stream (Single Source of Truth)
         observeBankCards()
 
-        // Step 2: Fetch remote wallet data and sync cards
         onIntent(WalletIntent.LoadWalletData)
     }
 
