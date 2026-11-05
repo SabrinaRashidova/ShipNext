@@ -25,7 +25,7 @@ class ProfileViewModel @Inject constructor(
     private val authRepository: AuthRepository
 ) : ViewModel(){
 
-    private val _state = MutableStateFlow(ProfileState())
+    private val _state = MutableStateFlow(ProfileState(isLoading = true))
     val state: StateFlow<ProfileState> = _state.asStateFlow()
 
     private val decimalFormatter =
