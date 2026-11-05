@@ -4,7 +4,7 @@ data class TransactionInfo(
     val id: String,
     val title: String,
     val timestamp: String,
-    val amount: Double,
+    val amount: Long,
     val type: TransactionType,
     val statusText: String
 )

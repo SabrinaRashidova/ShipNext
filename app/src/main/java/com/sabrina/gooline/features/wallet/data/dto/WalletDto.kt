@@ -7,6 +7,6 @@ import kotlinx.serialization.Serializable
 data class WalletDto(
     @SerialName("id") val id: String,
     @SerialName("user_id") val userId: String,
-    @SerialName("balance") val balance: Double,
+    @SerialName("balance") val balance: Long,
     @SerialName("currency") val currency: String = "UZS"
 )

@@ -49,7 +49,7 @@ fun WeeklyEarningsChart(
         DecimalFormat("#,###", DecimalFormatSymbols().apply { groupingSeparator = ',' })
     }
     val maxAmount = remember(weeklyData) {
-        weeklyData.maxOfOrNull { it.amount } ?.takeIf { it > 0 } ?: 1.0
+        weeklyData.maxOfOrNull { it.amount } ?.takeIf { it > 0L } ?: 1L
     }
     val selectedDay = weeklyData.getOrNull(selectedIndex)
 
@@ -92,7 +92,7 @@ fun WeeklyEarningsChart(
                     else -> null
                 }
                 val isSelected = index == selectedIndex
-                val fillRatio = (dayEarning.amount / maxAmount).toFloat().coerceIn(0.08f, 1f)
+                val fillRatio = (dayEarning.amount.toDouble() / maxAmount.toDouble()).toFloat().coerceIn(0.08f, 1f)
 
                 val animatedHeightFraction by animateFloatAsState(
                     targetValue = fillRatio,

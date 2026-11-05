@@ -7,6 +7,6 @@ import com.sabrina.gooline.features.wallet.domain.model.WeeklyWalletCredit
 interface WalletRepository {
     suspend fun fetchWallet(): Result<WalletAccount>
     suspend fun fetchTransactions(page: Int, pageSize: Int = 20): Result<List<TransactionInfo>>
-    suspend fun withdrawFunds(amount: Double, cardId: String): Result<Unit>
+    suspend fun withdrawFunds(amount: Long, cardId: String): Result<Unit>
     suspend fun fetchWeeklyWalletCredits(): Result<List<WeeklyWalletCredit>>
 }

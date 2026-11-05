@@ -59,11 +59,11 @@ import java.text.DecimalFormatSymbols
 @Composable
 fun WithdrawBottomSheet(
     sheetState: SheetState,
-    currentBalance: Double,
+    currentBalance: Long,
     cards: List<BankCard>,
     currency: String,
     onDismiss: () -> Unit,
-    onConfirmWithdraw: (amount: Double, cardId: String) -> Unit
+    onConfirmWithdraw: (amount: Long, cardId: String) -> Unit
 ) {
     var amountText by remember { mutableStateOf("") }
     var selectedCardId by remember(cards) {
@@ -77,9 +77,9 @@ fun WithdrawBottomSheet(
         DecimalFormat("#,###", DecimalFormatSymbols().apply { groupingSeparator = ' ' })
     }
 
-    val parsedAmount = amountText.toDoubleOrNull() ?: 0.0
+    val parsedAmount = amountText.toLongOrNull() ?: 0L
     val isExceedingBalance = parsedAmount > currentBalance
-    val isValidAmount = parsedAmount > 0 && !isExceedingBalance && selectedCard != null
+    val isValidAmount = parsedAmount > 0L && !isExceedingBalance && selectedCard != null
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,

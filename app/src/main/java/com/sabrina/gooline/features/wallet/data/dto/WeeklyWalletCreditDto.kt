@@ -8,7 +8,7 @@ import kotlinx.serialization.Serializable
 data class WeeklyWalletCreditDto(
     @SerialName("day_offset") val dayOffset: Int,
     @SerialName("weekday_number") val weekdayNumber: Int,
-    @SerialName("amount") val amount: Double,
+    @SerialName("amount") val amount: Long,
     @SerialName("is_today") val isToday: Boolean
 ){
     fun toDomain() = WeeklyWalletCredit(

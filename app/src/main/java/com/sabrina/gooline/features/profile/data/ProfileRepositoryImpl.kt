@@ -34,7 +34,7 @@ class ProfileRepositoryImpl @Inject constructor(
             userName = userName,
             userRole = userRole,
             userRating = 4.9,
-            balance = wallet.balance,
+            balance = wallet.balance.toDouble(),
             myCargoCount = myCargos.size
         )
     }

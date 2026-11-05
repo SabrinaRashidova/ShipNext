@@ -51,7 +51,7 @@ class WalletRepositoryImpl @Inject constructor(
             .map { it.toDomain() }
     }
 
-    override suspend fun withdrawFunds(amount: Double, cardId: String): Result<Unit> = runCatching {
+    override suspend fun withdrawFunds(amount: Long, cardId: String): Result<Unit> = runCatching {
         require(amount > 0) { "Withdrawal amount must be positive" }
         withContext(Dispatchers.IO) {
             supabaseClient.auth.currentUserOrNull()?.id

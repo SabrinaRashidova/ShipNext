@@ -124,7 +124,7 @@ class WalletViewModel @Inject constructor(
         loadWalletData()
     }
 
-    private fun executeWithdraw(amount: Double, cardId: String) {
+    private fun executeWithdraw(amount: Long, cardId: String) {
         if (_state.value.isWithdrawLoading) return
         if (amount <= 0 || amount > _state.value.balance) {
             viewModelScope.launch {
