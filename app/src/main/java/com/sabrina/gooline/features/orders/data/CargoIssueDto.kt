@@ -1,4 +1,4 @@
-package com.sabrina.gooline.features.active_orders.data
+package com.sabrina.gooline.features.orders.data
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
