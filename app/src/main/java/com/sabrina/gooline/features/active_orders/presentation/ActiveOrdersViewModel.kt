@@ -2,6 +2,7 @@ package com.sabrina.gooline.features.active_orders.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.sabrina.gooline.features.active_orders.domain.repository.CargoIssueRepository
 import com.sabrina.gooline.features.orders.domain.OrdersRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -13,7 +14,8 @@ import javax.inject.Inject
 
 @HiltViewModel
 class ActiveOrdersViewModel @Inject constructor(
-    private val repository: OrdersRepository
+    private val ordersRepository: OrdersRepository,
+    private val cargoIssueRepository: CargoIssueRepository
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(ActiveOrdersState())
@@ -40,7 +42,7 @@ class ActiveOrdersViewModel @Inject constructor(
         viewModelScope.launch {
             _state.update { it.copy(isUpdatingStatus = true) }
 
-            repository.updateCargoStatus(cargoId = cargoId, newStatus = nextStatus)
+            ordersRepository.updateCargoStatus(cargoId = cargoId, newStatus = nextStatus)
                 .onSuccess {
                     _state.update { it.copy(isUpdatingStatus = false) }
                 }
@@ -59,7 +61,7 @@ class ActiveOrdersViewModel @Inject constructor(
         viewModelScope.launch {
             _state.update { it.copy(isLoading = true, error = null) }
 
-            repository.observeActiveCargosStream()
+            ordersRepository.observeActiveCargosStream()
                 .catch { error ->
                     _state.update {
                         it.copy(
@@ -84,7 +86,7 @@ class ActiveOrdersViewModel @Inject constructor(
         viewModelScope.launch {
             _state.update { it.copy(isReportingIssue = true, issueReportError = null) }
 
-            repository.reportCargoIssue(cargoId = cargoId, reason = reason)
+            cargoIssueRepository.reportCargoIssue(cargoId = cargoId, reason = reason)
                 .onSuccess {
                     _state.update {
                         it.copy(
