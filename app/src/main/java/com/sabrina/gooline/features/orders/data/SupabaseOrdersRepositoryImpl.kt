@@ -121,23 +121,6 @@ class SupabaseOrdersRepositoryImpl @Inject constructor(
         }
     }
 
-    override suspend fun reportCargoIssue(
-        cargoId: String,
-        reason: String,
-        description: String?,
-    ): Result<Unit> = runCatching {
-        val currentUserId = supabaseClient.auth.currentUserOrNull()?.id ?: supabaseClient.auth.retrieveUserForCurrentSession().id
-
-        val issueDto = CargoIssueDto(
-            cargoId = cargoId,
-            driverId = currentUserId,
-            reason = reason,
-            description = description
-        )
-
-        supabaseClient.postgrest.from("cargo_issues").insert(issueDto)
-    }
-
     override fun observeActiveCargosStream(): Flow<List<CargoInfo>> = channelFlow {
         val initialCargos = getActiveCargos().getOrThrow()
         send(initialCargos)
