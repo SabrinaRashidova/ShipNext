@@ -1,5 +1,6 @@
 package com.sabrina.gooline.di
 
+import com.sabrina.gooline.features.active_orders.domain.repository.CargoIssueRepository
 import com.sabrina.gooline.features.auth.data.AuthRepositoryImpl
 import com.sabrina.gooline.features.auth.data.DemoOtpRepository
 import com.sabrina.gooline.features.auth.domain.AuthRepository
@@ -83,6 +84,12 @@ abstract class RepositoryModule {
     abstract fun bindProfileRepository(
         profileRepositoryImpl: ProfileRepositoryImpl
     ) : ProfileRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindCargoIssueRepository(
+        repository: CargoIssueRepository
+    ): CargoIssueRepository
 }
 
 
