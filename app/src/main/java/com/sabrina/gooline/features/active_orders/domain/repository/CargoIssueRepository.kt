@@ -1,4 +1,4 @@
-package com.sabrina.gooline.features.active_orders.repository
+package com.sabrina.gooline.features.active_orders.domain.repository
 
 interface CargoIssueRepository {
     suspend fun reportCargoIssue(
