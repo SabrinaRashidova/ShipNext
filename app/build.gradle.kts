@@ -36,6 +36,21 @@ android {
         buildConfigField("String", "SUPABASE_KEY", localProperties.getProperty("SUPABASE_KEY") ?: "\"\"")
     }
 
+    flavorDimensions += "payment"
+
+    productFlavors {
+        create("demo") {
+            dimension = "payment"
+            applicationIdSuffix = ".demo"
+            versionNameSuffix = "-demo"
+            buildConfigField("boolean", "IS_DEMO_PAYMENT", "true")
+        }
+        create("production") {
+            dimension = "payment"
+            buildConfigField("boolean", "IS_DEMO_PAYMENT", "false")
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false
