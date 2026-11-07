@@ -68,7 +68,7 @@ fun CargoCard(
                         .background(MaterialTheme.colorScheme.surfaceVariant)
                         .padding(horizontal = 8.dp, vertical = 4.dp)
                 ) {
-                    Text(text = cargo.distance, color = TextSecondary, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                    Text(text = cargoDistanceText(cargo.distance ?: 0), color = TextSecondary, fontSize = 11.sp, fontWeight = FontWeight.Bold)
                 }
                 Text(
                     text = "→",
@@ -98,7 +98,7 @@ fun CargoCard(
         ) {
             CargoParamBadge(
                 icon = Icons.Outlined.ShoppingBag,
-                text = cargo.weight,
+                text = cargo.weight.let { cargoWeightText(it) },
                 modifier = Modifier.weight(1f)
             )
 
@@ -111,7 +111,7 @@ fun CargoCard(
             } else {
                 CargoParamBadge(
                     icon = Icons.Outlined.ViewInAr,
-                    text = cargo.volume,
+                    text = cargoVolumeText(cargo.volume),
                     modifier = Modifier.weight(1f)
                 )
             }
@@ -143,7 +143,7 @@ fun CargoCard(
                 Text(text = stringResource(R.string.cargo_detail_price_label), color = TextSecondary, fontSize = 13.sp)
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
-                    text = cargo.price,
+                    text = cargoPriceText(cargo.price),
                     color = MaterialTheme.colorScheme.primary,
                     fontSize = 22.sp,
                     fontWeight = FontWeight.ExtraBold
@@ -174,30 +174,5 @@ fun CargoCard(
                 )
             }
         }
-    }
-}
-
-
-@Preview(showBackground = true, backgroundColor = 0xFF0B121F)
-@Composable
-fun PreviewCargoCard() {
-    Box(modifier = Modifier.padding(16.dp)) {
-        CargoCard(
-            cargo = CargoInfo(
-                id = "4921",
-                fromCity = "Toshkent",
-                fromDate = "Bugun, 14:00",
-                toCity = "Buxoro",
-                toDate = "Ertaga, 09:00",
-                distance = "540km",
-                weight = "22 Ton",
-                volume = "86 m³",
-                transportType = "Tent",
-                price = "4,200,000 UZS",
-                cargoType = "",
-                paymentType = ""
-            ),
-            onDetailClick = {}
-        )
     }
 }

@@ -53,7 +53,6 @@ fun OrdersScreen(
     var showFilterSheet by remember { mutableStateOf(false) }
 
     var selectedCategory by remember { mutableStateOf<String?>(null) }
-
     val filteredCargos = remember(state.cargos, selectedCategory, activeFilter) {
         state.cargos.filter { cargo ->
             val categoryFilter = selectedCategory
@@ -66,8 +65,6 @@ fun OrdersScreen(
             }
 
             val cargoWeight = cargo.weight
-                .replace(Regex("[^0-9.]"), "")
-                .toFloatOrNull() ?: 0f
 
             val matchesWeight =
                 cargoWeight >= activeFilter.minWeight &&
