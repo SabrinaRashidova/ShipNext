@@ -1,4 +1,4 @@
-package com.sabrina.gooline.domain.model
+package com.sabrina.gooline.features.cargo.domain.model
 
 data class CargoInfo(
     val id: String,

@@ -4,7 +4,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
-import com.sabrina.gooline.domain.model.CargoInfo
+import com.sabrina.gooline.features.cargo.domain.model.CargoInfo
 import com.sabrina.gooline.features.orders.presentation.OrdersScreen
 import com.sabrina.gooline.features.orders.presentation.OrdersState
 import org.junit.Rule

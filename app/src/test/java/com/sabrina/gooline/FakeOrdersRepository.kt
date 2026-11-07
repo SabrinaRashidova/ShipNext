@@ -1,6 +1,6 @@
 package com.sabrina.gooline
 
-import com.sabrina.gooline.domain.model.CargoInfo
+import com.sabrina.gooline.features.cargo.domain.model.CargoInfo
 import com.sabrina.gooline.features.orders.domain.OrdersRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow

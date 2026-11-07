@@ -1,4 +1,4 @@
-package com.sabrina.gooline.core.components.cargo
+package com.sabrina.gooline.features.cargo.presentatioin.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -21,14 +21,19 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.res.stringResource
 import com.sabrina.gooline.R
+import com.sabrina.gooline.core.components.cargo.CargoParamBadge
+import com.sabrina.gooline.core.components.cargo.cargoDistanceText
+import com.sabrina.gooline.core.components.cargo.cargoPriceText
+import com.sabrina.gooline.core.components.cargo.cargoVolumeText
+import com.sabrina.gooline.core.components.cargo.cargoWeightText
+import com.sabrina.gooline.core.components.cargo.localizedCargoDate
 import com.sabrina.gooline.core.theme.TextPrimary
 import com.sabrina.gooline.core.theme.TextSecondary
-import com.sabrina.gooline.domain.model.CargoInfo
+import com.sabrina.gooline.features.cargo.domain.model.CargoInfo
 
 
 @Composable
@@ -117,7 +122,11 @@ fun CargoCard(
             }
 
             CargoParamBadge(
-                icon = if (cargo.transportType.contains("Ref", true)) Icons.Default.AcUnit else Icons.Outlined.LocalShipping,
+                icon = if (cargo.transportType.contains(
+                        "Ref",
+                        true
+                    )
+                ) Icons.Default.AcUnit else Icons.Outlined.LocalShipping,
                 text = cargo.transportType,
                 modifier = Modifier.weight(1f)
             )

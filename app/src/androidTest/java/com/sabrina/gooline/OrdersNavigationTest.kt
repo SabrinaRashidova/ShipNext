@@ -9,7 +9,7 @@ import androidx.navigation.compose.ComposeNavigator
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.testing.TestNavHostController
-import com.sabrina.gooline.domain.model.CargoInfo
+import com.sabrina.gooline.features.cargo.domain.model.CargoInfo
 import com.sabrina.gooline.features.orders.presentation.OrdersScreen
 import com.sabrina.gooline.features.orders.presentation.OrdersState
 import junit.framework.TestCase.assertEquals

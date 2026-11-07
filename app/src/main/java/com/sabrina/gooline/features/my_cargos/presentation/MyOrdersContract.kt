@@ -1,6 +1,6 @@
 package com.sabrina.gooline.features.my_cargos.presentation
 
-import com.sabrina.gooline.domain.model.CargoInfo
+import com.sabrina.gooline.features.cargo.domain.model.CargoInfo
 
 data class MyCargosState(
     val isLoading: Boolean = true,

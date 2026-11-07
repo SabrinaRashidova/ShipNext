@@ -1,6 +1,6 @@
 package com.sabrina.gooline
 
-import com.sabrina.gooline.domain.model.CargoInfo
+import com.sabrina.gooline.features.cargo.domain.model.CargoInfo
 import com.sabrina.gooline.features.active_orders.presentation.ActiveOrdersIntent
 import com.sabrina.gooline.features.active_orders.presentation.ActiveOrdersViewModel
 import com.sabrina.gooline.features.orders.domain.OrdersRepository

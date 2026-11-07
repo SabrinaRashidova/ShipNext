@@ -26,7 +26,7 @@ import com.sabrina.gooline.R
 import com.sabrina.gooline.core.components.cargo.cargoDistanceText
 import com.sabrina.gooline.core.components.cargo.cargoPriceText
 import com.sabrina.gooline.core.components.cargo.localizedCargoDate
-import com.sabrina.gooline.domain.model.CargoInfo
+import com.sabrina.gooline.features.cargo.domain.model.CargoInfo
 
 @Composable
 fun MainRouteCard(cargo: CargoInfo) {

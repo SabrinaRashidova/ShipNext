@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.LocalShipping
 import androidx.compose.material.icons.outlined.AccountBalanceWallet
 import androidx.compose.material.icons.outlined.FitnessCenter
 import androidx.compose.material.icons.outlined.Inventory2
@@ -33,7 +32,7 @@ import androidx.compose.ui.res.stringResource
 import com.sabrina.gooline.R
 import com.sabrina.gooline.core.components.cargo.cargoWeightText
 import com.sabrina.gooline.core.components.cargo.localizedTransportType
-import com.sabrina.gooline.domain.model.CargoInfo
+import com.sabrina.gooline.features.cargo.domain.model.CargoInfo
 
 @Composable
 fun SpecsGrid(cargo: CargoInfo) {
