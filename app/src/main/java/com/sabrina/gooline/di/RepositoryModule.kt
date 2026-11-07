@@ -76,12 +76,6 @@ abstract class RepositoryModule {
 
     @Binds
     @Singleton
-    abstract fun bindPaymentGatewayRepository(
-        fakePaymentGatewayImpl: FakePaymentGatewayImpl
-    ): PaymentGatewayRepository
-
-    @Binds
-    @Singleton
     abstract fun bindProfileRepository(
         profileRepositoryImpl: ProfileRepositoryImpl
     ) : ProfileRepository
