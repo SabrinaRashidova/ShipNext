@@ -23,6 +23,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.res.stringResource
 import com.sabrina.gooline.R
+import com.sabrina.gooline.core.components.cargo.cargoDistanceText
+import com.sabrina.gooline.core.components.cargo.cargoPriceText
 import com.sabrina.gooline.core.components.cargo.localizedCargoDate
 import com.sabrina.gooline.domain.model.CargoInfo
 
@@ -50,7 +52,7 @@ fun MainRouteCard(cargo: CargoInfo) {
                         .background(Color(0xFF1E293B), RoundedCornerShape(8.dp))
                         .padding(horizontal = 8.dp, vertical = 4.dp)
                 ) {
-                    Text(cargo.distance, fontSize = 10.sp, color = Color.LightGray)
+                    Text(cargoDistanceText(cargo.distance), fontSize = 10.sp, color = Color.LightGray)
                 }
 
                 Column(horizontalAlignment = Alignment.End) {
@@ -70,7 +72,12 @@ fun MainRouteCard(cargo: CargoInfo) {
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(stringResource(R.string.cargo_detail_price_label), color = Color.LightGray, fontSize = 14.sp)
-                Text(cargo.price, color = Color(0xFFF59E0B), fontSize = 22.sp, fontWeight = FontWeight.Black)
+                Text(
+                    cargoPriceText(cargo.price),
+                    color = Color(0xFFF59E0B),
+                    fontSize = 22.sp,
+                    fontWeight = FontWeight.Black
+                )
             }
         }
     }

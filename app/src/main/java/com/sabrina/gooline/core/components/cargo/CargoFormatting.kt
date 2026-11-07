@@ -22,12 +22,15 @@ private fun formatCargoNumber(value: Number, maxFractionDigits: Int): String{
 }
 
 @Composable
-fun cargoDistanceText(distanceKm: Int): String{
-     return  stringResource(
-         R.string.cargo_distance_format,
-         formatCargoNumber(distanceKm, maxFractionDigits = 0)
-     )
-}
+fun cargoDistanceText(distanceKm: Int?): String =
+    if (distanceKm == null) {
+        stringResource(R.string.cargo_distance_unknown)
+    } else {
+        stringResource(
+            R.string.cargo_distance_format,
+            formatCargoNumber(distanceKm, maxFractionDigits = 0)
+        )
+    }
 
 @Composable
 fun cargoWeightText(weightTons: Double): String =

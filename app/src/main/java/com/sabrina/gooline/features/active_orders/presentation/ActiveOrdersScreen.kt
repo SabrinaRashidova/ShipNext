@@ -79,6 +79,9 @@ import com.sabrina.gooline.core.components.cargo.localizedCargoDate
 import com.sabrina.gooline.features.active_orders.presentation.components.ReportProblemBottomSheet
 import com.sabrina.gooline.features.active_orders.presentation.components.TimelineItem
 import androidx.core.net.toUri
+import com.sabrina.gooline.core.components.cargo.cargoDistanceText
+import com.sabrina.gooline.core.components.cargo.cargoShortPriceText
+import com.sabrina.gooline.core.components.cargo.cargoWeightText
 import com.sabrina.gooline.domain.model.StepState
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -278,7 +281,7 @@ fun ActiveOrdersScreen(
                                                 Text(stringResource(R.string.completed_status), color = Color(0xFF10B981), fontSize = 13.sp)
                                             }
                                             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                                Text(activeCargo.distance, color = TextSecondary, fontSize = 11.sp)
+                                                Text(cargoDistanceText(activeCargo.distance), color = TextSecondary, fontSize = 11.sp)
                                                 Text("---- 🚚", color = GooLineSecondary, fontSize = 14.sp)
                                             }
                                             Column(horizontalAlignment = Alignment.End) {
@@ -323,7 +326,7 @@ fun ActiveOrdersScreen(
                                                 Column(modifier = Modifier.weight(1f)) {
                                                     Text(stringResource(R.string.cargo_type_label), color = TextSecondary, fontSize = 12.sp)
                                                     Text(
-                                                        "${localizedTransportType(activeCargo.transportType)}, ${activeCargo.weight}",
+                                                        "${localizedTransportType(activeCargo.transportType)}, ${cargoWeightText(activeCargo.weight)}",
                                                         color = TextPrimary,
                                                         fontSize = 14.sp,
                                                         fontWeight = FontWeight.Bold,
@@ -356,7 +359,7 @@ fun ActiveOrdersScreen(
                                                     horizontalAlignment = Alignment.End) {
                                                     Text(stringResource(R.string.price_label), color = TextSecondary, fontSize = 12.sp)
                                                     Text(
-                                                        formatShortPrice(activeCargo.price),
+                                                        cargoShortPriceText(activeCargo.price),
                                                         color = TextPrimary,
                                                         fontSize = 14.sp,
                                                         fontWeight = FontWeight.Bold,

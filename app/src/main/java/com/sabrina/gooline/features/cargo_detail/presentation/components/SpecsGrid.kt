@@ -31,6 +31,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.res.stringResource
 import com.sabrina.gooline.R
+import com.sabrina.gooline.core.components.cargo.cargoWeightText
 import com.sabrina.gooline.core.components.cargo.localizedTransportType
 import com.sabrina.gooline.domain.model.CargoInfo
 
@@ -42,7 +43,7 @@ fun SpecsGrid(cargo: CargoInfo) {
             SpecBox(modifier = Modifier.weight(1f), title = stringResource(R.string.cargo_detail_payment_type_label), value = cargo.paymentType, icon = Icons.Outlined.AccountBalanceWallet,iconColor = Color(0xFF10B981))
         }
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
-            SpecBox(modifier = Modifier.weight(1f), title = stringResource(R.string.cargo_detail_weight_label), value = cargo.weight, icon = Icons.Outlined.FitnessCenter, iconColor = Color(0xFF3B82F6))
+            SpecBox(modifier = Modifier.weight(1f), title = stringResource(R.string.cargo_detail_weight_label), value = cargoWeightText(cargo.weight), icon = Icons.Outlined.FitnessCenter, iconColor = Color(0xFF3B82F6))
             SpecBox(modifier = Modifier.weight(1f), title = stringResource(R.string.cargo_detail_transport_label), value = localizedTransportType(cargo.transportType), icon = Icons.Outlined.LocalShipping,iconColor = Color(0xFF8B5CF6))
         }
     }
