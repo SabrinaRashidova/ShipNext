@@ -345,6 +345,16 @@
     <string name="login_credentials_invalid">Iltimos, ma’lumotlarni to‘g‘ri kiriting</string>
     <string name="auth_unknown_error">Noma’lum xatolik yuz berdi</string>
 
+    <string name="cargo_distance_format">%1$s km</string>
+    <string name="cargo_distance_unknown">—</string>
+    <string name="cargo_weight_format">%1$s tonna</string>
+    <string name="cargo_volume_format">%1$s m³</string>
+    <string name="cargo_price_format">%1$s UZS</string>
+    <string name="cargo_short_price_format">%1$s %2$s UZS</string>
+    <string name="cargo_price_thousand_suffix">K</string>
+    <string name="cargo_price_million_suffix">M</string>
+    <string name="cargo_price_billion_suffix">B</string>
+
 </resources>
 
 

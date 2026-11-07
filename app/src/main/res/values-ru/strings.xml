@@ -329,4 +329,14 @@
 
     <string name="top_up_start_error">Не удалось начать демо-оплату</string>
     <string name="top_up_resolve_error">Не удалось обработать результат демо-оплаты</string>
+
+    <string name="cargo_distance_format">%1$s км</string>
+    <string name="cargo_distance_unknown">—</string>
+    <string name="cargo_weight_format">%1$s т</string>
+    <string name="cargo_volume_format">%1$s м³</string>
+    <string name="cargo_price_format">%1$s UZS</string>
+    <string name="cargo_short_price_format">%1$s %2$s UZS</string>
+    <string name="cargo_price_thousand_suffix">тыс.</string>
+    <string name="cargo_price_million_suffix">млн</string>
+    <string name="cargo_price_billion_suffix">млрд</string>
 </resources>
