@@ -24,6 +24,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.sabrina.gooline.BuildConfig
 import com.sabrina.gooline.R
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -55,11 +56,13 @@ fun OtpVerificationBottomSheet(
                 style = MaterialTheme.typography.bodyMedium,
                 textAlign = TextAlign.Center
             )
-            Text(
-                text = stringResource(R.string.otp_demo_note),
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.primary
-            )
+            if (BuildConfig.IS_DEMO_PAYMENT) {
+                Text(
+                    text = stringResource(R.string.otp_demo_note),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.primary
+                )
+            }
             Spacer(modifier = Modifier.height(16.dp))
 
             OutlinedTextField(
