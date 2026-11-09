@@ -27,7 +27,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.sabrina.gooline.R
-import com.sabrina.gooline.features.cargo.presentatioin.components.CargoCard
+import com.sabrina.gooline.features.cargo.presentation.components.CargoCard
 import com.sabrina.gooline.core.theme.GooLineBackground
 import com.sabrina.gooline.core.theme.GooLineBackgroundDarker
 import com.sabrina.gooline.core.theme.GooLineSecondary

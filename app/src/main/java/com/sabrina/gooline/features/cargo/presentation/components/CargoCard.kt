@@ -1,4 +1,4 @@
-package com.sabrina.gooline.features.cargo.presentatioin.components
+package com.sabrina.gooline.features.cargo.presentation.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
