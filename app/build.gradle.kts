@@ -115,4 +115,7 @@ dependencies {
     testImplementation(libs.turbine)
     testImplementation(libs.kotlin.test)
     testImplementation(libs.mockwebserver)
+
+    // modules
+    implementation(project(":core-designsystem"))
 }

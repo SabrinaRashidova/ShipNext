@@ -25,6 +25,7 @@ turbine = "1.2.0"
 mockwebserver = "4.12.0"
 gson = "2.11.0"
 room = "2.8.5"
+material = "1.10.0"
 #hilt = "2.54"
 #ksp = "2.0.21-1.0.26"
 
@@ -67,9 +68,12 @@ mockwebserver = { group = "com.squareup.okhttp3", name = "mockwebserver", versio
 gson = { group = "com.google.code.gson", name = "gson", version.ref = "gson" }
 androidx-room-runtime = { group = "androidx.room", name = "room-runtime", version.ref = "room" }
 androidx-room-compiler = { group = "androidx.room", name = "room-compiler", version.ref = "room" }
+material = { group = "com.google.android.material", name = "material", version.ref = "material" }
 #hilt-android = { group = "com.google.dagger", name = "hilt-android", version.ref = "hilt" }
 #hilt-compiler = { group = "com.google.dagger", name = "hilt-compiler", version.ref = "hilt" }
 #hilt-navigation-compose = { group = "androidx.hilt", name = "hilt-navigation-compose", version = "1.2.0" }
+androidx-compose-foundation = { group = "androidx.compose.foundation", name = "foundation" }
+androidx-compose-runtime = { group = "androidx.compose.runtime", name = "runtime" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
@@ -78,4 +82,5 @@ kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "ko
 #hilt-android = { id = "com.google.dagger.hilt.android", version.ref = "hilt" }
 #ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+android-library = { id = "com.android.library", version.ref = "agp" }
 
