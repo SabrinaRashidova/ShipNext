@@ -22,3 +22,4 @@ dependencyResolutionManagement {
 rootProject.name = "GooLine"
 include(":app")
 include(":core-designsystem")
+include(":feature-cargo")
