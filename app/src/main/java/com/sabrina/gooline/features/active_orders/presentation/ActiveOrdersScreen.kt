@@ -74,14 +74,14 @@ import com.sabrina.gooline.R
 import com.sabrina.gooline.core.theme.GooLineSecondary
 import com.sabrina.gooline.core.theme.TextPrimary
 import com.sabrina.gooline.core.theme.TextSecondary
-import com.sabrina.gooline.core.components.cargo.localizedTransportType
-import com.sabrina.gooline.core.components.cargo.localizedCargoDate
+import com.sabrina.gooline.features.cargo.presentation.components.localizedTransportType
+import com.sabrina.gooline.features.cargo.presentation.components.localizedCargoDate
 import com.sabrina.gooline.features.active_orders.presentation.components.ReportProblemBottomSheet
 import com.sabrina.gooline.features.active_orders.presentation.components.TimelineItem
 import androidx.core.net.toUri
-import com.sabrina.gooline.core.components.cargo.cargoDistanceText
-import com.sabrina.gooline.core.components.cargo.cargoShortPriceText
-import com.sabrina.gooline.core.components.cargo.cargoWeightText
+import com.sabrina.gooline.features.cargo.presentation.components.cargoDistanceText
+import com.sabrina.gooline.features.cargo.presentation.components.cargoShortPriceText
+import com.sabrina.gooline.features.cargo.presentation.components.cargoWeightText
 import com.sabrina.gooline.domain.model.StepState
 
 @OptIn(ExperimentalMaterial3Api::class)

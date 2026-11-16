@@ -1,4 +1,4 @@
-package com.sabrina.gooline.core.components.cargo
+package com.sabrina.gooline.features.cargo.presentation.components
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember

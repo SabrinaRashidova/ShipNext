@@ -1,10 +1,10 @@
-package com.sabrina.gooline.core.components.cargo
+package com.sabrina.gooline.features.cargo.presentation.components
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
-import com.sabrina.gooline.R
+import com.sabrina.gooline.features.cargo.R
 import java.text.NumberFormat
 import java.util.Locale
 

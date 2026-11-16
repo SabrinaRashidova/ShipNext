@@ -23,9 +23,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.res.stringResource
 import com.sabrina.gooline.R
-import com.sabrina.gooline.core.components.cargo.cargoDistanceText
-import com.sabrina.gooline.core.components.cargo.cargoPriceText
-import com.sabrina.gooline.core.components.cargo.localizedCargoDate
+import com.sabrina.gooline.features.cargo.presentation.components.cargoDistanceText
+import com.sabrina.gooline.features.cargo.presentation.components.cargoPriceText
+import com.sabrina.gooline.features.cargo.presentation.components.localizedCargoDate
 import com.sabrina.gooline.features.cargo.domain.model.CargoInfo
 
 @Composable

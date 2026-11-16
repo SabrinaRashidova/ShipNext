@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="loading_label">YUKLASH</string>
+    <string name="unloading_label">TUSHIRISH</string>
+    <string name="cargo_detail_price_label">Taklif narxi:</string>
+    <string name="cargo_card_details">Batafsil</string>
+    <string name="cargo_distance_unknown">—</string>
+    <string name="cargo_distance_format">%1$s km</string>
+    <string name="cargo_weight_format">%1$s tonna</string>
+    <string name="cargo_volume_format">%1$s m³</string>
+    <string name="cargo_price_format">%1$s UZS</string>
+    <string name="cargo_short_price_format">%1$s %2$s UZS</string>
+    <string name="cargo_price_thousand_suffix">K</string>
+    <string name="cargo_price_million_suffix">M</string>
+    <string name="cargo_price_billion_suffix">B</string>
+
+    <string name="transport_tent">Tent</string>
+    <string name="transport_refrigerator">Refrijerator</string>
+    <string name="transport_truck">Bort</string>
+    <string name="transport_isotherm">Izoterm</string>
+
+</resources>

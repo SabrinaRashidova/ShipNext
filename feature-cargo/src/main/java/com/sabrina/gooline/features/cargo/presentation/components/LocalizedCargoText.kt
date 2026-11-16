@@ -1,8 +1,8 @@
-package com.sabrina.gooline.core.components.cargo
+package com.sabrina.gooline.features.cargo.presentation.components
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
-import com.sabrina.gooline.R
+import com.sabrina.gooline.features.cargo.R
 import java.util.Locale
 
 /** Maps known transport codes stored in Supabase to the current app language. */

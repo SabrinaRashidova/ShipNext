@@ -24,15 +24,20 @@
     <string name="no_active_orders">Faol jarayonlar mavjud emas</string>
     <string name="order_id_format">BUYURTMA #%1$s</string>
     <string name="active_process_title">Faol Jarayon</string>
-    <string name="loading_label">YUKLASH</string>
     <string name="completed_status">Yakunlandi</string>
-    <string name="unloading_label">TUSHIRISH</string>
     <string name="cargo_type_label">YUK TURI</string>
     <string name="price_label">NARX</string>
     <string name="status_history_label">STATUS TARIXI</string>
     <string name="direction_heading_format">%1$s yo\'nalishida</string>
+    <string name="loading_label">YUKLASH</string>
+    <string name="unloading_label">TUSHIRISH</string>
+    <string name="transport_tent">Tent</string>
+    <string name="transport_refrigerator">Refrijerator</string>
+    <string name="transport_truck">Bort</string>
+    <string name="transport_isotherm">Izoterm</string>
     
     <!-- Cargo Detail Screen -->
+    <string name="cargo_detail_price_label">Taklif narxi:</string>
     <string name="additional_notes_header">QO\'SHIMCHA IZOH</string>
     <string name="cargo_detail_back">Orqaga</string>
     <string name="cargo_detail_header_tag">BUYURTMA</string>
@@ -45,7 +50,6 @@
     <string name="cargo_detail_accept_error">Yukni qabul qilishda xatolik yuz berdi. Tarmoqni tekshiring.</string>
     <string name="cargo_detail_loading_label">YUKLASH</string>
     <string name="cargo_detail_unloading_label">TUSHIRISH</string>
-    <string name="cargo_detail_price_label">Taklif narxi:</string>
     <string name="cargo_detail_type_label">Yuk turi</string>
     <string name="cargo_detail_payment_type_label">To\'lov turi</string>
     <string name="cargo_detail_weight_label">Og\'irlik</string>
@@ -282,14 +286,9 @@
     <string name="profile_active_badge">%1$d ta faol</string>
     <string name="profile_payment_history">To\'lovlar tarixi</string>
     <string name="profile_logout">Chiqish</string>
-    <string name="transport_tent">Tent</string>
-    <string name="transport_refrigerator">Refrijerator</string>
-    <string name="transport_truck">Bort</string>
-    <string name="transport_isotherm">Izoterm</string>
 
     <!-- Additional user-facing text found during the full localization audit -->
     <string name="main_telegram_unavailable">Telegram yoki brauzer o‘rnatilmagan</string>
-    <string name="cargo_card_details">Batafsil</string>
     <string name="auth_phone_verification_title">Telefonni tasdiqlash</string>
     <string name="auth_otp_label">Tasdiqlash kodi</string>
     <string name="auth_otp_prompt">Telefon raqamingizga yuborilgan 6 xonali kodni kiriting.</string>
@@ -344,16 +343,6 @@
     <string name="login_password_required">Maxfiy kalitni kiriting</string>
     <string name="login_credentials_invalid">Iltimos, ma’lumotlarni to‘g‘ri kiriting</string>
     <string name="auth_unknown_error">Noma’lum xatolik yuz berdi</string>
-
-    <string name="cargo_distance_format">%1$s km</string>
-    <string name="cargo_distance_unknown">—</string>
-    <string name="cargo_weight_format">%1$s tonna</string>
-    <string name="cargo_volume_format">%1$s m³</string>
-    <string name="cargo_price_format">%1$s UZS</string>
-    <string name="cargo_short_price_format">%1$s %2$s UZS</string>
-    <string name="cargo_price_thousand_suffix">K</string>
-    <string name="cargo_price_million_suffix">M</string>
-    <string name="cargo_price_billion_suffix">B</string>
 
 </resources>
 

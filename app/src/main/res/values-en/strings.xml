@@ -28,9 +28,7 @@
     <string name="no_active_orders">No active deliveries</string>
     <string name="order_id_format">ORDER #%1$s</string>
     <string name="active_process_title">Active delivery</string>
-    <string name="loading_label">PICKUP</string>
     <string name="completed_status">Completed</string>
-    <string name="unloading_label">DELIVERY</string>
     <string name="cargo_type_label">CARGO TYPE</string>
     <string name="price_label">PRICE</string>
     <string name="status_history_label">STATUS HISTORY</string>
@@ -81,10 +79,16 @@
     <string name="register_button_text">Create account</string>
     <string name="register_already_have_account">Already have an account? Sign in</string>
     <string name="card_type_default">Uzcard / Humo</string>
+    <string name="loading_label">PICKUP</string>
+    <string name="unloading_label">DELIVERY</string>
+
+    <string name="transport_tent">Curtain-sided</string>
+    <string name="transport_refrigerator">Refrigerated</string>
+    <string name="transport_truck">Flatbed</string>
+    <string name="transport_isotherm">Insulated</string>
 
     <!-- Additional hardcoded UI text localized in the audit -->
     <string name="main_telegram_unavailable">Telegram or a browser is not installed</string>
-    <string name="cargo_card_details">Details</string>
     <string name="auth_phone_verification_title">Verify phone</string>
     <string name="auth_otp_label">Verification code</string>
     <string name="auth_otp_prompt">Enter the 6-digit code sent to your phone.</string>
@@ -141,6 +145,7 @@
     <string name="auth_unknown_error">An unexpected error occurred</string>
 
     <!-- Cargo details -->
+    <string name="cargo_detail_price_label">Offer price:</string>
     <string name="cargo_detail_back">Back</string>
     <string name="cargo_detail_header_tag">ORDER</string>
     <string name="cargo_detail_title_format">Cargo #%1$s</string>
@@ -152,7 +157,6 @@
     <string name="cargo_detail_accept_error">Could not accept cargo. Check your connection.</string>
     <string name="cargo_detail_loading_label">PICKUP</string>
     <string name="cargo_detail_unloading_label">DELIVERY</string>
-    <string name="cargo_detail_price_label">Offer price:</string>
     <string name="cargo_detail_type_label">Cargo type</string>
     <string name="cargo_detail_payment_type_label">Payment type</string>
     <string name="cargo_detail_weight_label">Weight</string>
@@ -213,10 +217,6 @@
     <string name="profile_active_badge">%1$d active</string>
     <string name="profile_payment_history">Payment history</string>
     <string name="profile_logout">Log out</string>
-    <string name="transport_tent">Curtain-sided</string>
-    <string name="transport_refrigerator">Refrigerated</string>
-    <string name="transport_truck">Flatbed</string>
-    <string name="transport_isotherm">Insulated</string>
 
     <!-- Wallet -->
     <string name="finance_label">FINANCE</string>
@@ -326,16 +326,6 @@
 
     <string name="top_up_start_error">Could not start the demo payment</string>
     <string name="top_up_resolve_error">Could not process the demo payment result</string>
-
-    <string name="cargo_distance_format">%1$s km</string>
-    <string name="cargo_distance_unknown">—</string>
-    <string name="cargo_weight_format">%1$s tons</string>
-    <string name="cargo_volume_format">%1$s m³</string>
-    <string name="cargo_price_format">%1$s UZS</string>
-    <string name="cargo_short_price_format">%1$s %2$s UZS</string>
-    <string name="cargo_price_thousand_suffix">K</string>
-    <string name="cargo_price_million_suffix">M</string>
-    <string name="cargo_price_billion_suffix">B</string>
 
 
 </resources>

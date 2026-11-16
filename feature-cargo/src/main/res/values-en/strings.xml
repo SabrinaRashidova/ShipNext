@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="loading_label">PICKUP</string>
+    <string name="unloading_label">DELIVERY</string>
+    <string name="cargo_detail_price_label">Offer price:</string>
+    <string name="cargo_card_details">Details</string>
+    <string name="cargo_distance_unknown">—</string>
+    <string name="cargo_distance_format">%1$s km</string>
+    <string name="cargo_weight_format">%1$s tons</string>
+    <string name="cargo_volume_format">%1$s m³</string>
+    <string name="cargo_price_format">%1$s UZS</string>
+
+    <string name="cargo_short_price_format">%1$s %2$s UZS</string>
+    <string name="cargo_price_thousand_suffix">K</string>
+    <string name="cargo_price_million_suffix">M</string>
+    <string name="cargo_price_billion_suffix">B</string>
+
+    <string name="transport_tent">Curtain-sided</string>
+    <string name="transport_refrigerator">Refrigerated</string>
+    <string name="transport_truck">Flatbed</string>
+    <string name="transport_isotherm">Insulated</string>
+
+</resources>

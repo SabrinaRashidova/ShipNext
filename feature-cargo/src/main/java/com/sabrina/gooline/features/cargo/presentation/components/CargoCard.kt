@@ -24,15 +24,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.res.stringResource
-import com.sabrina.gooline.R
-import com.sabrina.gooline.core.components.cargo.CargoParamBadge
-import com.sabrina.gooline.core.components.cargo.cargoDistanceText
-import com.sabrina.gooline.core.components.cargo.cargoPriceText
-import com.sabrina.gooline.core.components.cargo.cargoVolumeText
-import com.sabrina.gooline.core.components.cargo.cargoWeightText
-import com.sabrina.gooline.core.components.cargo.localizedCargoDate
 import com.sabrina.gooline.core.theme.TextPrimary
 import com.sabrina.gooline.core.theme.TextSecondary
+import com.sabrina.gooline.features.cargo.R
 import com.sabrina.gooline.features.cargo.domain.model.CargoInfo
 
 

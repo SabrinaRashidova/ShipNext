@@ -30,8 +30,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.res.stringResource
 import com.sabrina.gooline.R
-import com.sabrina.gooline.core.components.cargo.cargoWeightText
-import com.sabrina.gooline.core.components.cargo.localizedTransportType
+import com.sabrina.gooline.features.cargo.presentation.components.cargoWeightText
+import com.sabrina.gooline.features.cargo.presentation.components.localizedTransportType
 import com.sabrina.gooline.features.cargo.domain.model.CargoInfo
 
 @Composable

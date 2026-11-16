@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="loading_label">ПОГРУЗКА</string>
+    <string name="unloading_label">РАЗГРУЗКА</string>
+    <string name="cargo_detail_price_label">Предложенная цена:</string>
+    <string name="cargo_card_details">Подробнее</string>
+    <string name="cargo_distance_unknown">—</string>
+    <string name="cargo_distance_format">%1$s км</string>
+    <string name="cargo_weight_format">%1$s т</string>
+    <string name="cargo_volume_format">%1$s м³</string>
+    <string name="cargo_price_format">%1$s UZS</string>
+    <string name="cargo_short_price_format">%1$s %2$s UZS</string>
+    <string name="cargo_price_thousand_suffix">тыс.</string>
+    <string name="cargo_price_million_suffix">млн</string>
+    <string name="cargo_price_billion_suffix">млрд</string>
+
+    <string name="transport_tent">Тент</string>
+    <string name="transport_refrigerator">Рефрижератор</string>
+    <string name="transport_truck">Бортовой</string>
+    <string name="transport_isotherm">Изотерм</string>
+
+</resources>
