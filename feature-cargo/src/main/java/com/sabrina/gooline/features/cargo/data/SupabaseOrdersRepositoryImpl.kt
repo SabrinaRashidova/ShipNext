@@ -1,10 +1,8 @@
-package com.sabrina.gooline.features.orders.data
+package com.sabrina.gooline.features.cargo.data
 
 import android.os.Build
 import android.util.Log
 import androidx.annotation.RequiresApi
-import com.sabrina.gooline.features.cargo.data.CargoDto
-import com.sabrina.gooline.features.cargo.data.toCargoInfo
 import com.sabrina.gooline.features.cargo.domain.model.CargoInfo
 import com.sabrina.gooline.features.cargo.domain.repository.OrdersRepository
 import io.github.jan.supabase.SupabaseClient

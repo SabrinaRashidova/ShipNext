@@ -8,7 +8,7 @@ import com.sabrina.gooline.features.auth.domain.AuthRepository
 import com.sabrina.gooline.features.auth.domain.OtpRepository
 import com.sabrina.gooline.features.auth.forgotpassword.data.DemoPasswordRecoveryRepository
 import com.sabrina.gooline.features.auth.forgotpassword.domain.PasswordRecoveryRepository
-import com.sabrina.gooline.features.orders.data.SupabaseOrdersRepositoryImpl
+import com.sabrina.gooline.features.cargo.data.SupabaseOrdersRepositoryImpl
 import com.sabrina.gooline.features.cargo.domain.repository.OrdersRepository
 import com.sabrina.gooline.features.profile.data.ProfileRepositoryImpl
 import com.sabrina.gooline.features.profile.domain.repository.ProfileRepository
