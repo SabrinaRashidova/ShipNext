@@ -1,4 +1,4 @@
-package com.sabrina.gooline.features.orders.data
+package com.sabrina.gooline.features.cargo.data
 
 import com.sabrina.gooline.features.cargo.domain.model.CargoInfo
 import kotlinx.serialization.SerialName
