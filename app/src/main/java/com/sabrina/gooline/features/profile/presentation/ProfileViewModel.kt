@@ -5,13 +5,9 @@ import android.icu.text.DecimalFormatSymbols
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.sabrina.gooline.features.auth.domain.AuthRepository
-import com.sabrina.gooline.features.orders.domain.OrdersRepository
 import com.sabrina.gooline.features.profile.domain.model.CreateCargoRequest
 import com.sabrina.gooline.features.profile.domain.repository.ProfileRepository
-import com.sabrina.gooline.features.wallet.domain.repository.WalletRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
-import io.github.jan.supabase.SupabaseClient
-import io.github.jan.supabase.auth.auth
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow

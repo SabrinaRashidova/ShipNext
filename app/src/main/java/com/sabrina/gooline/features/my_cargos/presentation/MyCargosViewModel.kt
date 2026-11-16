@@ -2,7 +2,7 @@ package com.sabrina.gooline.features.my_cargos.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.sabrina.gooline.features.orders.domain.OrdersRepository
+import com.sabrina.gooline.features.cargo.domain.repository.OrdersRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow

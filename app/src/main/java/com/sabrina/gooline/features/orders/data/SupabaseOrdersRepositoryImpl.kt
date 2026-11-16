@@ -4,7 +4,7 @@ import android.os.Build
 import android.util.Log
 import androidx.annotation.RequiresApi
 import com.sabrina.gooline.features.cargo.domain.model.CargoInfo
-import com.sabrina.gooline.features.orders.domain.OrdersRepository
+import com.sabrina.gooline.features.cargo.domain.repository.OrdersRepository
 import io.github.jan.supabase.SupabaseClient
 import io.github.jan.supabase.auth.auth
 import io.github.jan.supabase.postgrest.from

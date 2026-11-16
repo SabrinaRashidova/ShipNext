@@ -1,4 +1,4 @@
-package com.sabrina.gooline.features.orders.domain
+package com.sabrina.gooline.features.cargo.domain.repository
 
 import com.sabrina.gooline.features.cargo.domain.model.CargoInfo
 import kotlinx.coroutines.flow.Flow

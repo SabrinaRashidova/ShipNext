@@ -1,6 +1,6 @@
 package com.sabrina.gooline.features.profile.data
 
-import com.sabrina.gooline.features.orders.domain.OrdersRepository
+import com.sabrina.gooline.features.cargo.domain.repository.OrdersRepository
 import com.sabrina.gooline.features.profile.domain.model.CreateCargoRequest
 import com.sabrina.gooline.features.profile.domain.model.ProfileOverview
 import com.sabrina.gooline.features.profile.domain.repository.ProfileRepository
