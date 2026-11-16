@@ -118,4 +118,5 @@ dependencies {
 
     // modules
     implementation(project(":core-designsystem"))
+    implementation(project(":feature-cargo"))
 }
