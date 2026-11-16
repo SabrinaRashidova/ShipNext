@@ -107,10 +107,15 @@ fun CargoCard(
                 modifier = Modifier.weight(1f)
             )
 
-            if (cargo.temperature != null && cargo.temperature.isNotBlank()) {
+            val temperatureText = cargo.temperature?.toString().orEmpty()
+
+            if (temperatureText.isNotBlank()) {
+                Text(text = temperatureText)
+            }
+            if (temperatureText.isNotBlank()) {
                 CargoParamBadge(
                     icon = Icons.Default.Thermostat,
-                    text = cargo.temperature,
+                    text = temperatureText,
                     modifier = Modifier.weight(1f)
                 )
             } else {
