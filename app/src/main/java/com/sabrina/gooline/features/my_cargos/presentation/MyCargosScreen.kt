@@ -29,10 +29,10 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sabrina.gooline.R
-import com.sabrina.gooline.features.cargo.presentation.components.CargoCard
 import com.sabrina.gooline.core.theme.GooLineBackground
 import com.sabrina.gooline.core.theme.GooLineSecondary
 import com.sabrina.gooline.core.theme.TextSecondary
+import com.sabrina.gooline.features.orders.presentation.components.CargoCard
 
 @Composable
 fun MyCargosScreen(

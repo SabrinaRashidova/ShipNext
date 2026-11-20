@@ -39,4 +39,47 @@
     <string name="orders_filter_desc">Filter</string>
     <string name="orders_empty_list">No cargos are available right now</string>
 
+
+    <!--  active orders screen -->
+    <!-- Report Problem Bottom Sheet -->
+    <string name="report_problem_title">Report an issue</string>
+    <string name="issue_reason_breakdown">Vehicle breakdown</string>
+    <string name="issue_reason_traffic">Traffic jam / Road closed</string>
+    <string name="issue_reason_loading_problem">Loading problem</string>
+    <string name="issue_reason_wrong_address">Incorrect address</string>
+    <string name="issue_reason_client_unreachable">Could not reach the customer</string>
+    <string name="close">Close</string>
+    <string name="pending_status">Pending</string>
+
+    <string name="active_orders_timeline_progress_format">%1$d%% completed</string>
+    <string name="active_orders_connection_error">Connection error</string>
+    <string name="active_orders_status_error">Could not update status</string>
+    <string name="active_orders_empty">There are no active cargos yet</string>
+    <string name="active_orders_generic_error">Something went wrong</string>
+    <string name="active_orders_problem_reported">Issue reported successfully</string>
+    <string name="btn_send">Send</string>
+
+    <string name="btn_problem">Issue</string>
+    <string name="btn_report">Report</string>
+
+    <string name="no_active_orders">No active deliveries</string>
+    <string name="active_orders_pager_format">Active cargos: %1$d / %2$d</string>
+    <string name="order_id_format">ORDER #%1$s</string>
+    <string name="active_process_title">Active delivery</string>
+    <string name="active_orders_call_client">Call customer</string>
+    <string name="completed_status">Completed</string>
+    <string name="cargo_type_label">CARGO TYPE</string>
+    <string name="price_label">PRICE</string>
+    <string name="active_orders_map_tracking">Map tracking</string>
+    <string name="active_orders_route_format">Route to %1$s</string>
+    <string name="status_history_label">STATUS HISTORY</string>
+    <string name="timeline_loading_completed">Pickup completed</string>
+    <string name="timeline_in_transit">In transit</string>
+    <string name="timeline_unloading_destination">Delivery destination</string>
+    <string name="timeline_en_route_to_format">On the way to %1$s</string>
+
+    <!-- Buttons & Actions -->
+    <string name="btn_navigator">Navigator</string>
+    <string name="btn_open_map">Open map</string>
+
 </resources>

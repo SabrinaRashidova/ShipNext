@@ -38,4 +38,46 @@
     <string name="orders_filter_desc">Фильтр</string>
     <string name="orders_empty_list">Сейчас нет доступных грузов</string>
 
+    <!--  active orders screen -->
+    <!-- Report Problem Bottom Sheet -->
+    <string name="report_problem_title">Сообщить о проблеме</string>
+    <string name="issue_reason_breakdown">Поломка автомобиля</string>
+    <string name="issue_reason_traffic">Пробка / дорога закрыта</string>
+    <string name="issue_reason_loading_problem">Проблема при погрузке</string>
+    <string name="issue_reason_wrong_address">Указан неверный адрес</string>
+    <string name="issue_reason_client_unreachable">Не удалось связаться с заказчиком</string>
+    <string name="close">Закрыть</string>
+    <string name="pending_status">Ожидает</string>
+
+    <string name="active_orders_timeline_progress_format">Пройдено %1$d%%</string>
+    <string name="active_orders_connection_error">Ошибка подключения</string>
+    <string name="active_orders_status_error">Не удалось обновить статус</string>
+    <string name="active_orders_empty">Пока нет активных грузов</string>
+    <string name="active_orders_generic_error">Произошла ошибка</string>
+    <string name="active_orders_problem_reported">Проблема успешно отправлена</string>
+    <string name="btn_send">Отправить</string>
+
+    <string name="btn_problem">Проблема</string>
+    <string name="btn_report">Сообщить</string>
+
+    <string name="no_active_orders">Нет активных перевозок</string>
+    <string name="active_orders_pager_format">Активные грузы: %1$d / %2$d</string>
+    <string name="order_id_format">ЗАКАЗ #%1$s</string>
+    <string name="active_process_title">Активная перевозка</string>
+    <string name="active_orders_call_client">Позвонить заказчику</string>
+    <string name="completed_status">Завершено</string>
+    <string name="cargo_type_label">ТИП ГРУЗА</string>
+    <string name="price_label">ЦЕНА</string>
+    <string name="active_orders_map_tracking">Отслеживание на карте</string>
+    <string name="active_orders_route_format">Маршрут: %1$s</string>
+    <string name="status_history_label">ИСТОРИЯ СТАТУСОВ</string>
+    <string name="timeline_loading_completed">Погрузка завершена</string>
+    <string name="timeline_in_transit">В пути</string>
+    <string name="timeline_unloading_destination">Место доставки</string>
+    <string name="timeline_en_route_to_format">Направляется в %1$s</string>
+
+    <!-- Buttons & Actions -->
+    <string name="btn_navigator">Навигатор</string>
+    <string name="btn_open_map">Открыть карту</string>
+
 </resources>

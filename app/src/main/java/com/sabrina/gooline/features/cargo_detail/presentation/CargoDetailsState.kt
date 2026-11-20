@@ -1,6 +1,6 @@
 package com.sabrina.gooline.features.cargo_detail.presentation
 
-import com.sabrina.gooline.features.cargo.domain.model.CargoInfo
+import com.sabrina.gooline.features.orders.domain.model.CargoInfo
 
 
 data class CargoDetailsState(

@@ -19,15 +19,9 @@
     <string name="orders_apply_filter">Natijalarni ko\'rsatish</string>
 
     <!-- Active Orders Screen -->
-    <string name="active_orders_pager_format">Faol yuklar: %1$d / %2$d</string>
     <string name="issue_reported_success">Muammo muvaffaqiyatli yuborildi</string>
-    <string name="no_active_orders">Faol jarayonlar mavjud emas</string>
-    <string name="order_id_format">BUYURTMA #%1$s</string>
     <string name="active_process_title">Faol Jarayon</string>
-    <string name="completed_status">Yakunlandi</string>
-    <string name="cargo_type_label">YUK TURI</string>
-    <string name="price_label">NARX</string>
-    <string name="status_history_label">STATUS TARIXI</string>
+
     <string name="direction_heading_format">%1$s yo\'nalishida</string>
     <string name="loading_label">YUKLASH</string>
     <string name="unloading_label">TUSHIRISH</string>
@@ -61,28 +55,12 @@
     <string name="cargo_detail_accept_button">Yukni qabul qilish</string>
 
     <!-- Timeline Items -->
-    <string name="timeline_loading_completed">Yuklash yakunlandi</string>
-    <string name="timeline_in_transit">Yo\'lda (Harakatda)</string>
-    <string name="timeline_en_route_to_format">%1$s tomonga yo\'l olingan</string>
     <string name="timeline_default_location_note">Jizzax viloyatidan o\'tmoqda</string>
     <string name="timeline_progress_sample">45% bosib o\'tildi</string>
-    <string name="timeline_unloading_destination" translatable="false">Tushirish manzili</string>
-    <string name="pending_status">Kutilmoqda</string>
 
     <!-- Buttons & Actions -->
     <string name="btn_navigator">Navigator</string>
     <string name="btn_open_map">Xaritani ochish</string>
-    <string name="btn_problem">Muammo</string>
-    <string name="btn_report">Xabar berish</string>
-    <string name="btn_send">Yuborish</string>
-
-    <!-- Report Problem Bottom Sheet -->
-    <string name="report_problem_title">Muammo haqida xabar berish</string>
-    <string name="issue_reason_breakdown">Mashina buzildi (Nosozlik)</string>
-    <string name="issue_reason_traffic">Tirbandlik / Yo\'l yopiq</string>
-    <string name="issue_reason_loading_problem">Yuklashda muammo bo\'ldi</string>
-    <string name="issue_reason_wrong_address">Manzil noto\'g\'ri ko\'rsatilgan</string>
-    <string name="issue_reason_client_unreachable">Mijoz bilan bog\'lanib bo\'lmadi</string>
 
     <!-- Placeholders -->
     <string name="placeholder_wallet">Wallet Ekrani (Yaqinda)</string>
@@ -328,16 +306,7 @@
     <string name="wallet_otp_send_error">SMS yuborishda xatolik</string>
     <string name="wallet_demo_otp_invalid">SMS kod noto‘g‘ri (Demo: 123456)</string>
     <string name="otp_add_card_button">Karta qo‘shish</string>
-    <string name="active_orders_connection_error">Ulanishda xatolik yuz berdi</string>
-    <string name="active_orders_status_error">Statusni o‘zgartirishda xatolik</string>
-    <string name="active_orders_empty">Hozircha faol yuklar yo‘q</string>
-    <string name="active_orders_generic_error">Xatolik yuz berdi</string>
-    <string name="active_orders_call_client">Mijozga qo‘ng‘iroq qilish</string>
-    <string name="active_orders_map_tracking">Xaritadagi kuzatuv</string>
-    <string name="active_orders_route_format">%1$s yo‘nalishida</string>
-    <string name="active_orders_timeline_progress_format">%1$d%% bosib o‘tildi</string>
     <string name="active_orders_problem_reported">Muammo muvaffaqiyatli yuborildi</string>
-    <string name="close">Yopish</string>
     <string name="login_phone_password_required">Telefon raqami va maxfiy kalitni kiriting</string>
     <string name="login_phone_invalid_error">Telefon raqamini to‘g‘ri kiriting</string>
     <string name="login_password_required">Maxfiy kalitni kiriting</string>

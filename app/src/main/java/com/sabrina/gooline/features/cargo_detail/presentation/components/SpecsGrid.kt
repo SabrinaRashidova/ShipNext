@@ -30,9 +30,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.res.stringResource
 import com.sabrina.gooline.R
-import com.sabrina.gooline.features.cargo.presentation.components.cargoWeightText
-import com.sabrina.gooline.features.cargo.presentation.components.localizedTransportType
-import com.sabrina.gooline.features.cargo.domain.model.CargoInfo
+import com.sabrina.gooline.features.orders.domain.model.CargoInfo
+import com.sabrina.gooline.features.orders.presentation.components.cargoWeightText
+import com.sabrina.gooline.features.orders.presentation.components.localizedTransportType
 
 @Composable
 fun SpecsGrid(cargo: CargoInfo) {
