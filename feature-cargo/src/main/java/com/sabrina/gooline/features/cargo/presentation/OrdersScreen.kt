@@ -1,5 +1,6 @@
-package com.sabrina.gooline.features.orders.presentation
+package com.sabrina.gooline.features.cargo.presentation
 
+import com.sabrina.gooline.features.cargo.R
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -26,16 +27,17 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sabrina.gooline.R
 import com.sabrina.gooline.features.cargo.presentation.components.CargoCard
 import com.sabrina.gooline.core.theme.GooLineBackground
 import com.sabrina.gooline.core.theme.GooLineBackgroundDarker
 import com.sabrina.gooline.core.theme.GooLineSecondary
 import com.sabrina.gooline.core.theme.TextSecondary
-import com.sabrina.gooline.domain.model.CargoFilterState
+import com.sabrina.gooline.features.cargo.presentation.components.CargoFilterState
 import com.sabrina.gooline.features.cargo.domain.model.CargoInfo
-import com.sabrina.gooline.features.orders.presentation.components.FilterBottomSheet
+import com.sabrina.gooline.features.cargo.presentation.components.FilterBottomSheet
 
+
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun OrdersScreen(
     state: OrdersState,

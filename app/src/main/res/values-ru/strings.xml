@@ -89,7 +89,7 @@
     <string name="transport_refrigerator">Рефрижератор</string>
     <string name="transport_truck">Бортовой</string>
     <string name="transport_isotherm">Изотерм</string>
-
+=
 
     <!-- Дополнительные строки интерфейса -->
     <string name="main_telegram_unavailable">Не установлен Telegram или браузер</string>

@@ -20,4 +20,22 @@
     <string name="transport_truck">Bort</string>
     <string name="transport_isotherm">Izoterm</string>
 
+    <string name="orders_filter_title">Filtrlash</string>
+    <string name="orders_filter_reset">Tozalash</string>
+    <string name="orders_sort_title">Saralash</string>
+    <string name="orders_sort_newest">Yangi</string>
+    <string name="orders_sort_highest_price">Qimmatroq</string>
+    <string name="orders_sort_lowest_price">Arzonroq</string>
+    <string name="orders_weight_range_format">Vazn (tonna): %1$d–%2$d tonna</string>
+    <string name="orders_apply_filter">Natijalarni ko\'rsatish</string>
+
+    <string name="orders_category_all">Hammasi</string>
+    <string name="error_unknown">Xatolik yuz berdi</string>
+    <string name="orders_connection_error">Ulanishda xatolik yuz berdi</string>
+
+    <string name="orders_heading_tag">LOGISTIKA</string>
+    <string name="orders_heading_title">Mavjud Yuklar</string>
+    <string name="orders_filter_desc">Filtr</string>
+    <string name="orders_empty_list">Ayni vaqtda mavjud yuklar topilmadi</string>
+
 </resources>

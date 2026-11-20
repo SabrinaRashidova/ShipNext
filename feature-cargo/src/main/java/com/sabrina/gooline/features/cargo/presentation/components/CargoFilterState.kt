@@ -1,4 +1,4 @@
-package com.sabrina.gooline.domain.model
+package com.sabrina.gooline.features.cargo.presentation.components
 
 data class CargoFilterState(
     val fromCity: String? = null,

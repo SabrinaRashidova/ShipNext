@@ -1,4 +1,4 @@
-package com.sabrina.gooline.features.orders.presentation.components
+package com.sabrina.gooline.features.cargo.presentation.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -31,9 +31,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sabrina.gooline.R
-import com.sabrina.gooline.domain.model.CargoFilterState
-import com.sabrina.gooline.domain.model.SortOption
+import com.sabrina.gooline.features.cargo.R
+import kotlin.ranges.rangeTo
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
