@@ -1,4 +1,4 @@
-package com.sabrina.gooline.features.active_orders.data.domain
+package com.sabrina.gooline.features.active_orders.data.repository
 
 import com.sabrina.gooline.features.active_orders.data.dto.CargoIssueDto
 import com.sabrina.gooline.features.active_orders.domain.repository.CargoIssueRepository
