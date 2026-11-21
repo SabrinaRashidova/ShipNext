@@ -104,4 +104,14 @@
     <string name="cargo_detail_unknown_customer">Неизвестный заказчик</string>
     <string name="cargo_detail_trips_format">%1$d перевозок</string>
 
+    <!-- My Cargos -->
+    <string name="navigate_back">Назад</string>
+    <string name="my_cargos_title">Мои грузы</string>
+    <string name="my_cargos_empty">Вы ещё не публиковали грузы</string>
+    <string name="cargo_status_waiting_driver">Ожидает водителя</string>
+    <string name="cargo_status_driver_found">Водитель найден</string>
+    <string name="cargo_status_loading">Загрузка</string>
+    <string name="cargo_status_in_transit">В пути</string>
+    <string name="cargo_status_delivered">Доставлено</string>
+
 </resources>

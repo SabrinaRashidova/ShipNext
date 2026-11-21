@@ -110,7 +110,6 @@
     <string name="login_credentials_invalid">Enter valid login details</string>
     <string name="auth_unknown_error">An unexpected error occurred</string>
 
-    <!-- Cargo details -->
 
     <!-- settings-->
     <string name="settings_title">Settings</string>
@@ -123,16 +122,6 @@
     <string name="about_title">About the app</string>
     <string name="about_description">GooLine is a logistics app that connects shippers and drivers.</string>
     <string name="about_version">Version %1$s</string>
-
-    <!-- My Cargos -->
-    <string name="navigate_back">Back</string>
-    <string name="my_cargos_title">My cargos</string>
-    <string name="my_cargos_empty">You haven\'t posted any cargos yet</string>
-    <string name="cargo_status_waiting_driver">Waiting for a driver</string>
-    <string name="cargo_status_driver_found">Driver found</string>
-    <string name="cargo_status_loading">Loading</string>
-    <string name="cargo_status_in_transit">In transit</string>
-    <string name="cargo_status_delivered">Delivered</string>
 
     <!-- Profile screen-->
     <string name="profile_avatar_desc">Profile picture</string>
@@ -271,6 +260,8 @@
 
     <string name="top_up_start_error">Could not start the demo payment</string>
     <string name="top_up_resolve_error">Could not process the demo payment result</string>
+
+    <string name="navigate_back">Back</string>
 
 
 </resources>
