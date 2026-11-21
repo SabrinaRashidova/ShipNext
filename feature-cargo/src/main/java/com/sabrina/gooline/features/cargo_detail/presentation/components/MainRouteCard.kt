@@ -22,7 +22,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.res.stringResource
-import com.sabrina.gooline.R
+import com.sabrina.gooline.features.cargo.R
 import com.sabrina.gooline.features.orders.domain.model.CargoInfo
 import com.sabrina.gooline.features.orders.presentation.components.cargoDistanceText
 import com.sabrina.gooline.features.orders.presentation.components.cargoPriceText

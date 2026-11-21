@@ -1,7 +1,6 @@
 package com.sabrina.gooline.features.cargo_detail.presentation
 
 import android.content.Intent
-import android.net.Uri
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -31,9 +30,9 @@ import com.sabrina.gooline.features.cargo_detail.presentation.components.Details
 import com.sabrina.gooline.features.cargo_detail.presentation.components.MainRouteCard
 import com.sabrina.gooline.features.cargo_detail.presentation.components.RouteTimelineVisual
 import com.sabrina.gooline.features.cargo_detail.presentation.components.SpecsGrid
-import com.sabrina.gooline.R
 import java.util.Locale
 import androidx.core.net.toUri
+import com.sabrina.gooline.features.cargo.R
 
 @Composable
 fun CargoDetailsScreen(

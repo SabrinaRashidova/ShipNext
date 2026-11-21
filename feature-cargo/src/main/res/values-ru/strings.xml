@@ -80,4 +80,28 @@
     <string name="btn_navigator">Навигатор</string>
     <string name="btn_open_map">Открыть карту</string>
 
+
+    <!-- Cargo Detail -->
+    <string name="cargo_detail_accept_loading">Принимаем...</string>
+    <string name="cargo_detail_accept_button">Принять груз</string>
+    <string name="additional_notes_header">ДОПОЛНИТЕЛЬНЫЕ ЗАМЕЧАНИЯ</string>
+    <string name="cargo_detail_call">Позвонить</string>
+    <string name="cargo_detail_back">Назад</string>
+    <string name="cargo_detail_header_tag">ЗАКАЗ</string>
+    <string name="cargo_detail_title_format">Груз #%1$s</string>
+    <string name="cargo_detail_share">Поделиться</string>
+    <string name="cargo_detail_share_text">Новый заказ на груз в GooLine!\nID груза: #%1$s</string>
+    <string name="cargo_detail_share_chooser">Поделиться грузом</string>
+    <string name="cargo_detail_loading">Загрузка...</string>
+    <string name="cargo_detail_load_error">Не удалось загрузить данные о грузе</string>
+    <string name="cargo_detail_accept_error">Не удалось принять груз. Проверьте подключение.</string>
+    <string name="cargo_detail_loading_label">ПОГРУЗКА</string>
+    <string name="cargo_detail_unloading_label">РАЗГРУЗКА</string>
+    <string name="cargo_detail_type_label">Тип груза</string>
+    <string name="cargo_detail_payment_type_label">Тип оплаты</string>
+    <string name="cargo_detail_weight_label">Вес</string>
+    <string name="cargo_detail_transport_label">Транспорт</string>
+    <string name="cargo_detail_unknown_customer">Неизвестный заказчик</string>
+    <string name="cargo_detail_trips_format">%1$d перевозок</string>
+
 </resources>

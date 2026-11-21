@@ -81,4 +81,27 @@
     <string name="btn_navigator">Navigator</string>
     <string name="btn_open_map">Xaritani ochish</string>
 
+    <!-- Cargo Detail -->
+    <string name="cargo_detail_accept_loading">Qabul qilinmoqda...</string>
+    <string name="cargo_detail_accept_button">Yukni qabul qilish</string>
+    <string name="additional_notes_header">QO\'SHIMCHA IZOH</string>
+    <string name="cargo_detail_call">Qo\'ng\'iroq qilish</string>
+    <string name="cargo_detail_back">Orqaga</string>
+    <string name="cargo_detail_header_tag">BUYURTMA</string>
+    <string name="cargo_detail_title_format">Yuk #%1$s</string>
+    <string name="cargo_detail_share">Ulashish</string>
+    <string name="cargo_detail_share_text">GooLine ilovasidagi yangi yuk buyurtmasi!\nYuk ID: #%1$s</string>
+    <string name="cargo_detail_share_chooser">Yukni ulashish</string>
+    <string name="cargo_detail_loading">Yuklanmoqda...</string>
+    <string name="cargo_detail_load_error">Yuk ma\'lumotlarini yuklashda xatolik yuz berdi</string>
+    <string name="cargo_detail_accept_error">Yukni qabul qilishda xatolik yuz berdi. Tarmoqni tekshiring.</string>
+    <string name="cargo_detail_loading_label">YUKLASH</string>
+    <string name="cargo_detail_unloading_label">TUSHIRISH</string>
+    <string name="cargo_detail_type_label">Yuk turi</string>
+    <string name="cargo_detail_payment_type_label">To\'lov turi</string>
+    <string name="cargo_detail_weight_label">Og\'irlik</string>
+    <string name="cargo_detail_transport_label">Transport</string>
+    <string name="cargo_detail_unknown_customer">Noma\'lum buyurtmachi</string>
+    <string name="cargo_detail_trips_format">%1$d ta yuk</string>
+
 </resources>

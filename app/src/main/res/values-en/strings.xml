@@ -25,7 +25,6 @@
     <string name="nav_profile">Profile</string>
     <string name="issue_reported_success">Issue reported successfully</string>
     <string name="direction_heading_format">Route to %1$s</string>
-    <string name="additional_notes_header">ADDITIONAL NOTES</string>
     <string name="timeline_default_location_note">Passing through Jizzakh Region</string>
     <string name="timeline_progress_sample">45% completed</string>
     <string name="placeholder_wallet">Wallet screen (coming soon)</string>
@@ -112,27 +111,6 @@
     <string name="auth_unknown_error">An unexpected error occurred</string>
 
     <!-- Cargo details -->
-    <string name="cargo_detail_price_label">Offer price:</string>
-    <string name="cargo_detail_back">Back</string>
-    <string name="cargo_detail_header_tag">ORDER</string>
-    <string name="cargo_detail_title_format">Cargo #%1$s</string>
-    <string name="cargo_detail_share">Share</string>
-    <string name="cargo_detail_share_text">New cargo order in GooLine!\nCargo ID: #%1$s</string>
-    <string name="cargo_detail_share_chooser">Share cargo</string>
-    <string name="cargo_detail_loading">Loading...</string>
-    <string name="cargo_detail_load_error">Could not load cargo details</string>
-    <string name="cargo_detail_accept_error">Could not accept cargo. Check your connection.</string>
-    <string name="cargo_detail_loading_label">PICKUP</string>
-    <string name="cargo_detail_unloading_label">DELIVERY</string>
-    <string name="cargo_detail_type_label">Cargo type</string>
-    <string name="cargo_detail_payment_type_label">Payment type</string>
-    <string name="cargo_detail_weight_label">Weight</string>
-    <string name="cargo_detail_transport_label">Transport</string>
-    <string name="cargo_detail_unknown_customer">Unknown customer</string>
-    <string name="cargo_detail_trips_format">%1$d cargo trips</string>
-    <string name="cargo_detail_call">Call</string>
-    <string name="cargo_detail_accept_loading">Accepting...</string>
-    <string name="cargo_detail_accept_button">Accept cargo</string>
 
     <!-- settings-->
     <string name="settings_title">Settings</string>
