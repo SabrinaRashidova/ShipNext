@@ -5,9 +5,9 @@ import androidx.annotation.RequiresApi
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.sabrina.gooline.core.common.util.CardValidationUtils
-import com.sabrina.features.wallet.domain.repository.PaymentGatewayRepository
-import com.sabrina.features.wallet.domain.repository.BankCardRepository
-import com.sabrina.features.wallet.domain.result.OtpResult
+import com.sabrina.gooline.features.wallet.domain.repository.PaymentGatewayRepository
+import com.sabrina.gooline.features.wallet.domain.repository.BankCardRepository
+import com.sabrina.gooline.features.wallet.domain.result.OtpResult
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow

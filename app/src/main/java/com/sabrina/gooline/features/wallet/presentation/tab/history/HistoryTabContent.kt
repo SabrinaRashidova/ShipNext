@@ -23,7 +23,7 @@ import androidx.compose.ui.unit.sp
 import com.sabrina.gooline.R
 import com.sabrina.gooline.core.theme.GooLineBackgroundDarker
 import com.sabrina.gooline.core.theme.TextSecondary
-import com.sabrina.features.wallet.domain.model.TransactionInfo
+import com.sabrina.gooline.features.wallet.domain.model.TransactionInfo
 import com.sabrina.gooline.features.wallet.presentation.tab.TransactionItemRow
 
 @Composable

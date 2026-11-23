@@ -45,16 +45,13 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.sabrina.gooline.R
 import com.sabrina.gooline.core.theme.GooLineBackgroundDarker
-import com.sabrina.gooline.core.theme.GooLineBadgeBgAmber
 import com.sabrina.gooline.core.theme.GooLineButtonTextDark
 import com.sabrina.gooline.core.theme.GooLineCardBorder
 import com.sabrina.gooline.core.theme.GooLineSecondary
 import com.sabrina.gooline.core.theme.GooLineSupportIconTint
-import com.sabrina.gooline.core.theme.GooLineWarningAmber
 import com.sabrina.gooline.core.theme.TextSecondary
 import com.sabrina.gooline.features.wallet.presentation.WalletState
 import com.sabrina.gooline.features.wallet.presentation.tab.TransactionItemRow
-import com.sabrina.gooline.features.wallet.presentation.tab.weeklyearning.DayEarning
 import com.sabrina.gooline.features.wallet.presentation.tab.weeklyearning.WeeklyEarningsChart
 
 @Composable

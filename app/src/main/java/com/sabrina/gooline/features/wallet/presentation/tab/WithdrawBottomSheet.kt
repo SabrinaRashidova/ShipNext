@@ -50,8 +50,8 @@ import com.sabrina.gooline.core.theme.GooLineCardIconBackground
 import com.sabrina.gooline.core.theme.GooLineError
 import com.sabrina.gooline.core.theme.GooLineSecondary
 import com.sabrina.gooline.core.theme.TextSecondary
-import com.sabrina.features.wallet.domain.model.BankCard
-import com.sabrina.features.wallet.domain.model.CardType
+import com.sabrina.gooline.features.wallet.domain.model.BankCard
+import com.sabrina.gooline.features.wallet.domain.model.CardType
 import java.text.DecimalFormat
 import java.text.DecimalFormatSymbols
 

@@ -1,7 +1,7 @@
 package com.sabrina.gooline.features.wallet.data.repository
 
-import com.sabrina.features.wallet.domain.repository.PaymentGatewayRepository
-import com.sabrina.features.wallet.domain.result.OtpResult
+import com.sabrina.gooline.features.wallet.domain.repository.PaymentGatewayRepository
+import com.sabrina.gooline.features.wallet.domain.result.OtpResult
 import kotlinx.coroutines.delay
 import java.util.UUID
 import javax.inject.Inject

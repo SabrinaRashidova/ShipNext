@@ -36,8 +36,8 @@ import com.sabrina.gooline.core.theme.GooLineBackground
 import com.sabrina.gooline.core.theme.GooLineButtonTextDark
 import com.sabrina.gooline.core.theme.GooLineSecondary
 import com.sabrina.gooline.core.theme.TextSecondary
-import com.sabrina.features.wallet.domain.model.DemoTopUpOutcome
-import com.sabrina.features.wallet.domain.model.DemoTopUpPayment
+import com.sabrina.gooline.features.wallet.domain.model.DemoTopUpOutcome
+import com.sabrina.gooline.features.wallet.domain.model.DemoTopUpPayment
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

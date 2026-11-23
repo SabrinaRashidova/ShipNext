@@ -1,7 +1,7 @@
 package com.sabrina.gooline.di
 
 import com.sabrina.gooline.features.wallet.data.repository.FakePaymentGatewayImpl
-import com.sabrina.features.wallet.domain.repository.PaymentGatewayRepository
+import com.sabrina.gooline.features.wallet.domain.repository.PaymentGatewayRepository
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
