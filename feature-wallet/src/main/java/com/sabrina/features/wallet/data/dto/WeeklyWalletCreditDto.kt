@@ -1,6 +1,6 @@
-package com.sabrina.gooline.features.wallet.data.dto
+package com.sabrina.features.wallet.data.dto
 
-import com.sabrina.gooline.features.wallet.domain.model.WeeklyWalletCredit
+import com.sabrina.features.wallet.domain.model.WeeklyWalletCredit
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 

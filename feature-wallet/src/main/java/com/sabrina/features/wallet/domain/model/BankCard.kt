@@ -1,4 +1,4 @@
-package com.sabrina.gooline.features.wallet.domain.model
+package com.sabrina.features.wallet.domain.model
 
 data class BankCard(
     val id: String,

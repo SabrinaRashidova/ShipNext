@@ -1,9 +1,9 @@
 package com.sabrina.gooline.features.wallet.data.mapper
 
 import com.sabrina.gooline.features.wallet.data.local.entity.BankCardEntity
-import com.sabrina.gooline.features.wallet.data.dto.BankCardDto
-import com.sabrina.gooline.features.wallet.domain.model.BankCard
-import com.sabrina.gooline.features.wallet.domain.model.CardType
+import com.sabrina.features.wallet.data.dto.BankCardDto
+import com.sabrina.features.wallet.domain.model.BankCard
+import com.sabrina.features.wallet.domain.model.CardType
 
 fun BankCardDto.toEntity(userId: String): BankCardEntity {
     return BankCardEntity(

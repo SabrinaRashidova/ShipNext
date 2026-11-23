@@ -1,7 +1,7 @@
 package com.sabrina.gooline.features.wallet.presentation.topup
 
-import com.sabrina.gooline.features.wallet.domain.model.DemoTopUpOutcome
-import com.sabrina.gooline.features.wallet.domain.model.DemoTopUpPayment
+import com.sabrina.features.wallet.domain.model.DemoTopUpOutcome
+import com.sabrina.features.wallet.domain.model.DemoTopUpPayment
 
 data class TopUpState(
     val selectedProvider: PaymentProvider = PaymentProvider.CLICK,

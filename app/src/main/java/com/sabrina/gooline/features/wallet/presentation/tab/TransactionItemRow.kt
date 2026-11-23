@@ -34,8 +34,8 @@ import com.sabrina.gooline.core.theme.GooLineCardBorder
 import com.sabrina.gooline.core.theme.GooLineError
 import com.sabrina.gooline.core.theme.GooLineWarningAmber
 import com.sabrina.gooline.core.theme.TextSecondary
-import com.sabrina.gooline.features.wallet.domain.model.TransactionInfo
-import com.sabrina.gooline.features.wallet.domain.model.TransactionType
+import com.sabrina.features.wallet.domain.model.TransactionInfo
+import com.sabrina.features.wallet.domain.model.TransactionType
 
 @Composable
 fun TransactionItemRow(

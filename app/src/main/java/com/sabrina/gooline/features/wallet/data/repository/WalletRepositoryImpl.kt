@@ -1,18 +1,17 @@
 package com.sabrina.gooline.features.wallet.data.repository
 
-import com.sabrina.gooline.features.wallet.data.dto.WalletDto
-import com.sabrina.gooline.features.wallet.data.dto.WalletTransactionDto
-import com.sabrina.gooline.features.wallet.data.dto.WeeklyWalletCreditDto
+import com.sabrina.features.wallet.data.dto.WalletDto
+import com.sabrina.features.wallet.data.dto.WalletTransactionDto
+import com.sabrina.features.wallet.data.dto.WeeklyWalletCreditDto
 import com.sabrina.gooline.features.wallet.data.mapper.toDomain
-import com.sabrina.gooline.features.wallet.domain.model.TransactionInfo
-import com.sabrina.gooline.features.wallet.domain.model.WalletAccount
-import com.sabrina.gooline.features.wallet.domain.model.WeeklyWalletCredit
-import com.sabrina.gooline.features.wallet.domain.repository.WalletRepository
+import com.sabrina.features.wallet.domain.model.TransactionInfo
+import com.sabrina.features.wallet.domain.model.WalletAccount
+import com.sabrina.features.wallet.domain.model.WeeklyWalletCredit
+import com.sabrina.features.wallet.domain.repository.WalletRepository
 import io.github.jan.supabase.SupabaseClient
 import io.github.jan.supabase.auth.auth
 import io.github.jan.supabase.postgrest.postgrest
 import io.github.jan.supabase.postgrest.query.Order
-import io.github.jan.supabase.postgrest.rpc
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.buildJsonObject

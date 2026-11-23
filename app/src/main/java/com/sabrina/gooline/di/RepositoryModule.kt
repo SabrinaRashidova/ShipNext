@@ -15,9 +15,9 @@ import com.sabrina.gooline.features.profile.domain.repository.ProfileRepository
 import com.sabrina.gooline.features.wallet.data.repository.BankCardRepositoryImpl
 import com.sabrina.gooline.features.wallet.data.repository.SupabaseDemoTopUpCheckoutRepository
 import com.sabrina.gooline.features.wallet.data.repository.WalletRepositoryImpl
-import com.sabrina.gooline.features.wallet.domain.repository.BankCardRepository
-import com.sabrina.gooline.features.wallet.domain.repository.WalletRepository
-import com.sabrina.gooline.features.wallet.domain.repository.TopUpCheckoutRepository
+import com.sabrina.features.wallet.domain.repository.BankCardRepository
+import com.sabrina.features.wallet.domain.repository.WalletRepository
+import com.sabrina.features.wallet.domain.repository.TopUpCheckoutRepository
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn

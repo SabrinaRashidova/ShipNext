@@ -1,7 +1,7 @@
 package com.sabrina.gooline.features.wallet.presentation
 
-import com.sabrina.gooline.features.wallet.domain.model.BankCard
-import com.sabrina.gooline.features.wallet.domain.model.TransactionInfo
+import com.sabrina.features.wallet.domain.model.BankCard
+import com.sabrina.features.wallet.domain.model.TransactionInfo
 import com.sabrina.gooline.features.wallet.presentation.tab.weeklyearning.DayEarning
 
 data class WalletState(

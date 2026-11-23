@@ -35,4 +35,8 @@ dependencies {
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.navigation.compose)
     implementation(project(":core-designsystem"))
+
+    implementation(libs.kotlinx.serialization.json)
+
+
 }

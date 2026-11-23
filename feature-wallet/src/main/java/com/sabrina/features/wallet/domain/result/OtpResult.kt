@@ -1,4 +1,4 @@
-package com.sabrina.gooline.features.wallet.domain.result
+package com.sabrina.features.wallet.domain.result
 
 sealed interface OtpResult {
     data class Success(val cardToken: String) : OtpResult

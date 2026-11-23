@@ -29,7 +29,7 @@ import androidx.compose.ui.unit.sp
 import com.sabrina.gooline.R
 import com.sabrina.gooline.core.theme.GooLineCardBorder
 import com.sabrina.gooline.core.theme.TextSecondary
-import com.sabrina.gooline.features.wallet.domain.model.BankCard
+import com.sabrina.features.wallet.domain.model.BankCard
 
 @Composable
 fun CardsTabContent(

@@ -1,9 +1,9 @@
 package com.sabrina.gooline.features.wallet.data.repository
 
-import com.sabrina.gooline.features.wallet.data.dto.DemoTopUpPaymentDto
-import com.sabrina.gooline.features.wallet.domain.model.DemoTopUpOutcome
-import com.sabrina.gooline.features.wallet.domain.model.DemoTopUpPayment
-import com.sabrina.gooline.features.wallet.domain.repository.TopUpCheckoutRepository
+import com.sabrina.features.wallet.data.dto.DemoTopUpPaymentDto
+import com.sabrina.features.wallet.domain.model.DemoTopUpOutcome
+import com.sabrina.features.wallet.domain.model.DemoTopUpPayment
+import com.sabrina.features.wallet.domain.repository.TopUpCheckoutRepository
 import io.github.jan.supabase.SupabaseClient
 import io.github.jan.supabase.auth.auth
 import io.github.jan.supabase.postgrest.postgrest

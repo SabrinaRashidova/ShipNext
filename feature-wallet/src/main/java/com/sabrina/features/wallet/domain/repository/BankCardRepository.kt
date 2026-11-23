@@ -1,6 +1,6 @@
-package com.sabrina.gooline.features.wallet.domain.repository
+package com.sabrina.features.wallet.domain.repository
 
-import com.sabrina.gooline.features.wallet.domain.model.BankCard
+import com.sabrina.features.wallet.domain.model.BankCard
 import kotlinx.coroutines.flow.Flow
 
 interface BankCardRepository {

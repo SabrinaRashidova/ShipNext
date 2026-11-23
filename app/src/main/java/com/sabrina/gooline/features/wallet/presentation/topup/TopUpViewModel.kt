@@ -2,8 +2,8 @@ package com.sabrina.gooline.features.wallet.presentation.topup
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.sabrina.gooline.features.wallet.domain.model.DemoTopUpOutcome
-import com.sabrina.gooline.features.wallet.domain.repository.TopUpCheckoutRepository
+import com.sabrina.features.wallet.domain.model.DemoTopUpOutcome
+import com.sabrina.features.wallet.domain.repository.TopUpCheckoutRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow

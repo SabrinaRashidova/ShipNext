@@ -36,8 +36,8 @@ import com.sabrina.gooline.core.theme.GooLineBackgroundDarker
 import com.sabrina.gooline.core.theme.GooLineBadgeBgAmber
 import com.sabrina.gooline.core.theme.GooLineWarningAmber
 import com.sabrina.gooline.core.theme.TextSecondary
-import com.sabrina.gooline.features.wallet.domain.model.BankCard
-import com.sabrina.gooline.features.wallet.domain.model.CardType
+import com.sabrina.features.wallet.domain.model.BankCard
+import com.sabrina.features.wallet.domain.model.CardType
 
 @Composable
 fun BankCardItem(

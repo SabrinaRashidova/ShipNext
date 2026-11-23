@@ -1,8 +1,8 @@
-package com.sabrina.gooline.features.wallet.domain.repository
+package com.sabrina.features.wallet.domain.repository
 
-import com.sabrina.gooline.features.wallet.domain.model.TransactionInfo
-import com.sabrina.gooline.features.wallet.domain.model.WalletAccount
-import com.sabrina.gooline.features.wallet.domain.model.WeeklyWalletCredit
+import com.sabrina.features.wallet.domain.model.TransactionInfo
+import com.sabrina.features.wallet.domain.model.WalletAccount
+import com.sabrina.features.wallet.domain.model.WeeklyWalletCredit
 
 interface WalletRepository {
     suspend fun fetchWallet(): Result<WalletAccount>
