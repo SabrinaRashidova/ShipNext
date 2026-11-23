@@ -4,7 +4,6 @@ import android.os.Build
 import androidx.annotation.RequiresApi
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.sabrina.gooline.core.common.util.CardValidationUtils
 import com.sabrina.gooline.features.wallet.domain.repository.PaymentGatewayRepository
 import com.sabrina.gooline.features.wallet.domain.repository.BankCardRepository
 import com.sabrina.gooline.features.wallet.domain.result.OtpResult

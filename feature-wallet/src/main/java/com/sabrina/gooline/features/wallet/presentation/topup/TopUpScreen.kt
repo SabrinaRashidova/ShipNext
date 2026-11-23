@@ -45,7 +45,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sabrina.gooline.R
 import com.sabrina.gooline.core.theme.GooLineBackground
 import com.sabrina.gooline.core.theme.GooLineBackgroundDarker
 import com.sabrina.gooline.core.theme.GooLineButtonTextDark
@@ -53,6 +52,7 @@ import com.sabrina.gooline.core.theme.GooLineCardBorder
 import com.sabrina.gooline.core.theme.GooLineSecondary
 import com.sabrina.gooline.core.theme.GooLineWarningAmber
 import com.sabrina.gooline.core.theme.TextSecondary
+import com.sabrina.gooline.features.wallet.R
 import java.text.DecimalFormat
 import java.text.DecimalFormatSymbols
 

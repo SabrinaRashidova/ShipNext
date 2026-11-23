@@ -24,13 +24,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.sabrina.gooline.BuildConfig
-import com.sabrina.gooline.R
+import com.sabrina.gooline.features.wallet.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun OtpVerificationBottomSheet(
     maskedPhone: String,
+    isDemoPayment: Boolean,
     onOtpEntered: (String) -> Unit,
     onDismiss: () -> Unit
 ) {
@@ -56,7 +56,7 @@ fun OtpVerificationBottomSheet(
                 style = MaterialTheme.typography.bodyMedium,
                 textAlign = TextAlign.Center
             )
-            if (BuildConfig.IS_DEMO_PAYMENT) {
+            if (isDemoPayment) {
                 Text(
                     text = stringResource(R.string.otp_demo_note),
                     style = MaterialTheme.typography.labelSmall,

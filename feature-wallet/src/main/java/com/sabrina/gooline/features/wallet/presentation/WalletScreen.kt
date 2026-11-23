@@ -51,11 +51,11 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.sabrina.gooline.R
 import com.sabrina.gooline.core.theme.GooLineBackground
 import com.sabrina.gooline.core.theme.GooLineBackgroundDarker
 import com.sabrina.gooline.core.theme.GooLineSecondary
 import com.sabrina.gooline.core.theme.GooLineWarningAmber
+import com.sabrina.gooline.features.wallet.R
 import com.sabrina.gooline.features.wallet.presentation.tab.TabButton
 import com.sabrina.gooline.features.wallet.presentation.tab.WithdrawBottomSheet
 import com.sabrina.gooline.features.wallet.presentation.tab.cards.CardsTabContent
@@ -68,6 +68,7 @@ import com.sabrina.gooline.features.wallet.presentation.tab.main.MainWalletTabCo
 @Composable
 fun WalletScreenRoot(
     viewModel: WalletViewModel = hiltViewModel(),
+    isDemoPayment: Boolean,
     onContactOperatorClick: () -> Unit = {},
     onTopUpClick: () -> Unit = {}
 ) {
@@ -138,6 +139,7 @@ fun WalletScreenRoot(
         WalletScreen(
             state = state,
             onIntent = viewModel::onIntent,
+            isDemoPayment = isDemoPayment,
             onTopUpClick = onTopUpClick,
             onContactOperatorClick = onContactOperatorClick
         )
@@ -150,6 +152,7 @@ fun WalletScreenRoot(
 fun WalletScreen(
     state: WalletState,
     onIntent: (WalletIntent) -> Unit,
+    isDemoPayment: Boolean,
     onTopUpClick: () -> Unit = {},
     onContactOperatorClick: () -> Unit = {}
 ) {
@@ -272,7 +275,8 @@ fun WalletScreen(
 
     if (showAddCardSheet) {
         AddCardBottomSheet(
-            onDismiss = { showAddCardSheet = false }
+            onDismiss = { showAddCardSheet = false },
+            isDemoPayment =isDemoPayment
         )
     }
 

@@ -42,7 +42,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.sabrina.gooline.R
+import com.sabrina.gooline.features.wallet.R
 import com.sabrina.gooline.core.theme.GooLineBackground
 import com.sabrina.gooline.core.theme.GooLineSecondary
 import com.sabrina.gooline.core.theme.GooLineWarningAmber
@@ -53,6 +53,7 @@ import com.sabrina.gooline.core.theme.TextSecondary
 @Composable
 fun AddCardBottomSheet(
     onDismiss: () -> Unit,
+    isDemoPayment: Boolean,
     modifier: Modifier = Modifier,
     viewModel: AddCardViewModel = hiltViewModel()
 ) {
@@ -251,6 +252,7 @@ fun AddCardBottomSheet(
 
         OtpVerificationBottomSheet(
             maskedPhone = awaitingState.maskedPhone,
+            isDemoPayment =isDemoPayment,
             onOtpEntered = { otpCode ->
                 viewModel.verifyOtpAndSave(
                     transactionId = awaitingState.transactionId,

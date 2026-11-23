@@ -33,6 +33,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.sabrina.gooline.BuildConfig
 import com.sabrina.gooline.core.theme.GooLineSecondary
 import com.sabrina.gooline.R
 import com.sabrina.gooline.core.theme.TextPrimary
@@ -150,6 +151,7 @@ fun MainScreen(
             }
             composable<WalletRoute> {
                 WalletScreenRoot(
+                    isDemoPayment = BuildConfig.IS_DEMO_PAYMENT,
                     viewModel = walletViewModel,
                     onTopUpClick = {
                         rootNavController.navigate(TopUpRoute)

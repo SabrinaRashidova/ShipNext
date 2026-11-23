@@ -34,7 +34,7 @@ import com.sabrina.gooline.core.theme.GooLineCardBorder
 import com.sabrina.gooline.core.theme.GooLineSecondary
 import com.sabrina.gooline.core.theme.TextSecondary
 import androidx.compose.ui.res.stringResource
-import com.sabrina.gooline.R
+import com.sabrina.gooline.features.wallet.R
 
 @Composable
 fun WeeklyEarningsChart(
