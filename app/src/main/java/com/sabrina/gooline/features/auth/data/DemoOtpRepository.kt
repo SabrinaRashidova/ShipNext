@@ -1,6 +1,6 @@
 package com.sabrina.gooline.features.auth.data
 
-import com.sabrina.gooline.features.auth.domain.OtpRepository
+import com.sabrina.gooline.feature.auth.domain.OtpRepository
 import kotlinx.coroutines.delay
 import javax.inject.Inject
 import javax.inject.Singleton

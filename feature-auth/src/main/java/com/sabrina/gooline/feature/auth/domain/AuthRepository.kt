@@ -1,4 +1,4 @@
-package com.sabrina.gooline.features.auth.domain
+package com.sabrina.gooline.feature.auth.domain
 
 interface AuthRepository {
     suspend fun loginWithPhone(phone: String, password: String, rememberMe: Boolean): Result<Unit>

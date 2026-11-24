@@ -2,7 +2,7 @@ package com.sabrina.gooline.features.auth.verify.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.sabrina.gooline.features.auth.domain.OtpRepository
+import com.sabrina.gooline.feature.auth.domain.OtpRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel

@@ -1,4 +1,4 @@
-package com.sabrina.gooline.features.auth.domain
+package com.sabrina.gooline.feature.auth.domain
 
 sealed interface AuthError {
     data object InvalidCredentials : AuthError

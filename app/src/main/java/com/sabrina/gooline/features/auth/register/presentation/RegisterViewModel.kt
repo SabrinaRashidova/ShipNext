@@ -4,7 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.sabrina.gooline.features.auth.core.validation.isValidUzbekPhone
 import com.sabrina.gooline.features.auth.core.validation.normalizeUzbekPhone
-import com.sabrina.gooline.features.auth.domain.AuthRepository
+import com.sabrina.gooline.feature.auth.domain.AuthRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
