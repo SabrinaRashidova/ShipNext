@@ -1,4 +1,4 @@
-package com.sabrina.gooline.features.auth.forgotpassword.data
+package com.sabrina.gooline.feature.auth.forgotpassword.data
 
 import com.sabrina.gooline.feature.auth.forgotpassword.domain.PasswordRecoveryRepository
 import io.github.jan.supabase.SupabaseClient
