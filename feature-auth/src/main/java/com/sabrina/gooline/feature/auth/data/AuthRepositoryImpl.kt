@@ -1,4 +1,4 @@
-package com.sabrina.gooline.features.auth.data
+package com.sabrina.gooline.feature.auth.data
 
 import com.sabrina.gooline.feature.auth.domain.AuthRepository
 import io.github.jan.supabase.SupabaseClient

@@ -2,7 +2,7 @@ package com.sabrina.gooline.features.auth.forgotpassword.presentation.resetpassw
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.sabrina.gooline.features.auth.forgotpassword.domain.PasswordRecoveryRepository
+import com.sabrina.gooline.feature.auth.forgotpassword.domain.PasswordRecoveryRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow

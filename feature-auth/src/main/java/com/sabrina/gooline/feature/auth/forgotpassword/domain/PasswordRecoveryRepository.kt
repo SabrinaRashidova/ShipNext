@@ -1,4 +1,4 @@
-package com.sabrina.gooline.features.auth.forgotpassword.domain
+package com.sabrina.gooline.feature.auth.forgotpassword.domain
 
 interface PasswordRecoveryRepository {
 

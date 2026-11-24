@@ -1,6 +1,6 @@
 package com.sabrina.gooline.features.auth.forgotpassword.data
 
-import com.sabrina.gooline.features.auth.forgotpassword.domain.PasswordRecoveryRepository
+import com.sabrina.gooline.feature.auth.forgotpassword.domain.PasswordRecoveryRepository
 import kotlinx.coroutines.delay
 import javax.inject.Inject
 import javax.inject.Singleton

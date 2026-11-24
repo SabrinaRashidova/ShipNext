@@ -2,12 +2,12 @@ package com.sabrina.gooline.di
 
 import com.sabrina.gooline.features.active_orders.data.repository.SupabaseCargoIssueRepositoryImpl
 import com.sabrina.gooline.features.active_orders.domain.repository.CargoIssueRepository
-import com.sabrina.gooline.features.auth.data.AuthRepositoryImpl
+import com.sabrina.gooline.feature.auth.data.AuthRepositoryImpl
 import com.sabrina.gooline.features.auth.data.DemoOtpRepository
 import com.sabrina.gooline.feature.auth.domain.AuthRepository
 import com.sabrina.gooline.feature.auth.domain.OtpRepository
 import com.sabrina.gooline.features.auth.forgotpassword.data.DemoPasswordRecoveryRepository
-import com.sabrina.gooline.features.auth.forgotpassword.domain.PasswordRecoveryRepository
+import com.sabrina.gooline.feature.auth.forgotpassword.domain.PasswordRecoveryRepository
 import com.sabrina.gooline.features.orders.data.SupabaseOrdersRepositoryImpl
 import com.sabrina.gooline.features.orders.domain.repository.OrdersRepository
 import com.sabrina.gooline.features.profile.data.ProfileRepositoryImpl
