@@ -1,7 +1,7 @@
 package com.sabrina.gooline.di
 
 import com.sabrina.gooline.BuildConfig
-import com.sabrina.gooline.features.auth.data.session.RememberMeSessionManager
+import com.sabrina.gooline.feature.auth.data.session.RememberMeSessionManager
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn

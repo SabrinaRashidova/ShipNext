@@ -1,10 +1,10 @@
-package com.sabrina.gooline.features.auth.data
+package com.sabrina.gooline.feature.auth.data
 
 import android.content.Context
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
-import com.sabrina.gooline.features.auth.core.storage.dataStore
+import com.sabrina.gooline.feature.auth.core.storage.dataStore
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch

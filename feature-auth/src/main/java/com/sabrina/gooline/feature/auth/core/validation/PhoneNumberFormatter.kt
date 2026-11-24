@@ -1,4 +1,4 @@
-package com.sabrina.gooline.features.auth.core.validation
+package com.sabrina.gooline.feature.auth.core.validation
 
 fun normalizeUzbekPhone(phone: String): String{
     val digits = phone.filter(Char::isDigit)

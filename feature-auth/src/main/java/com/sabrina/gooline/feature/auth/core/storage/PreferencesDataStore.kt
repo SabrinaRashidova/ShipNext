@@ -1,4 +1,4 @@
-package com.sabrina.gooline.features.auth.core.storage
+package com.sabrina.gooline.feature.auth.core.storage
 
 import android.content.Context
 import androidx.datastore.preferences.preferencesDataStore

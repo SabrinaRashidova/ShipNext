@@ -1,10 +1,10 @@
-package com.sabrina.gooline.features.auth.data.session
+package com.sabrina.gooline.feature.auth.data.session
 
 import android.content.Context
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
-import com.sabrina.gooline.features.auth.core.storage.dataStore
-import com.sabrina.gooline.features.auth.data.RememberMeDataSource
+import com.sabrina.gooline.feature.auth.core.storage.dataStore
+import com.sabrina.gooline.feature.auth.data.RememberMeDataSource
 import dagger.hilt.android.qualifiers.ApplicationContext
 import io.github.jan.supabase.auth.SessionManager
 import io.github.jan.supabase.auth.user.UserSession

@@ -42,6 +42,8 @@ dependencies {
 
     implementation(libs.kotlinx.serialization.json)
 
+    implementation(libs.androidx.datastore.preferences)
+
     //hilt
     implementation(libs.hilt.android)
     kapt(libs.hilt.android.compiler)
