@@ -1,4 +1,4 @@
-package com.sabrina.gooline.features.auth.register.presentation
+package com.sabrina.gooline.feature.auth.register.presentation
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -12,7 +12,6 @@ import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -25,13 +24,12 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sabrina.gooline.R
-import com.sabrina.gooline.core.components.GooLineButton
-import com.sabrina.gooline.core.components.GooLineTextField
+import com.sabrina.gooline.feature.auth.components.GooLineButton
+import com.sabrina.gooline.feature.auth.components.GooLineTextField
 import com.sabrina.gooline.core.theme.GooLineSecondary
 import com.sabrina.gooline.core.theme.TextPrimary
 import com.sabrina.gooline.core.theme.TextSecondary
-import kotlinx.coroutines.flow.Flow
+import com.sabrina.gooline.feature.auth.R
 
 @Composable
 fun RegisterScreen(

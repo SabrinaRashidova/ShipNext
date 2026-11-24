@@ -1,4 +1,4 @@
-package com.sabrina.gooline.features.auth.register.presentation
+package com.sabrina.gooline.feature.auth.register.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope

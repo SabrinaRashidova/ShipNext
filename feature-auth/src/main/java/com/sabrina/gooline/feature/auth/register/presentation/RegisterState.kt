@@ -1,4 +1,4 @@
-package com.sabrina.gooline.features.auth.register.presentation
+package com.sabrina.gooline.feature.auth.register.presentation
 
 data class RegisterState(
     val name: String = "",

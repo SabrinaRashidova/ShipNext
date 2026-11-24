@@ -42,6 +42,9 @@ dependencies {
     implementation(libs.androidx.navigation.compose)
     implementation(project(":core-designsystem"))
 
+    implementation(libs.androidx.compose.material.icons.core)
+    implementation(libs.androidx.compose.material.icons.extended)
+
     implementation(libs.supabase.auth)
 
     implementation(libs.kotlinx.serialization.json)

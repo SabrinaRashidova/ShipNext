@@ -1,4 +1,4 @@
-package com.sabrina.gooline.core.components
+package com.sabrina.gooline.feature.auth.components
 
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth

@@ -1,4 +1,4 @@
-package com.sabrina.gooline.features.auth.verify.presentation
+package com.sabrina.gooline.feature.auth.verify.presentation
 
 sealed interface VerifyOtpIntent{
     data class OnOtpChanged(

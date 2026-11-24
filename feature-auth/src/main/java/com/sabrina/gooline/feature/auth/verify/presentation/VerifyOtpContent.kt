@@ -1,4 +1,4 @@
-package com.sabrina.gooline.features.auth.verify.presentation
+package com.sabrina.gooline.feature.auth.verify.presentation
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -15,9 +15,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.res.stringResource
-import com.sabrina.gooline.R
-import com.sabrina.gooline.core.components.GooLineButton
-import com.sabrina.gooline.core.components.GooLineTextField
+import com.sabrina.gooline.feature.auth.R
+import com.sabrina.gooline.feature.auth.components.GooLineButton
+import com.sabrina.gooline.feature.auth.components.GooLineTextField
 import com.sabrina.gooline.core.theme.GooLineSecondary
 import com.sabrina.gooline.core.theme.TextPrimary
 import com.sabrina.gooline.core.theme.TextSecondary
