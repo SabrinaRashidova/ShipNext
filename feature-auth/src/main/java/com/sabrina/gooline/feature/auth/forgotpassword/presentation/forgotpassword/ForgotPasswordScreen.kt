@@ -1,4 +1,4 @@
-package com.sabrina.gooline.features.auth.forgotpassword.presentation.forgotpassword
+package com.sabrina.gooline.feature.auth.forgotpassword.presentation.forgotpassword
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -21,7 +21,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.platform.LocalContext
-import com.sabrina.gooline.R
+import com.sabrina.gooline.feature.auth.R
 
 @Composable
 fun ForgotPasswordScreen(

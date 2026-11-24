@@ -1,4 +1,4 @@
-package com.sabrina.gooline.features.auth.forgotpassword.presentation.resetpassword
+package com.sabrina.gooline.feature.auth.forgotpassword.presentation.resetpassword
 
 sealed interface ResetPasswordEffect {
     data object NavigateToLogin : ResetPasswordEffect

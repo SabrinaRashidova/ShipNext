@@ -1,4 +1,4 @@
-package com.sabrina.gooline.features.auth.forgotpassword.presentation.forgotpasswordotp
+package com.sabrina.gooline.feature.auth.forgotpassword.presentation.forgotpasswordotp
 
 data class ForgotPasswordOtpState(
     val otp: String = "",

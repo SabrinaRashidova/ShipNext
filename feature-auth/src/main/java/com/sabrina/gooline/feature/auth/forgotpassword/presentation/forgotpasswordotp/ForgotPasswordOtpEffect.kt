@@ -1,6 +1,4 @@
-package com.sabrina.gooline.features.auth.forgotpassword.presentation.forgotpasswordotp
-
-import com.sabrina.gooline.features.auth.forgotpassword.presentation.forgotpassword.ForgotPasswordEffect
+package com.sabrina.gooline.feature.auth.forgotpassword.presentation.forgotpasswordotp
 
 sealed interface ForgotPasswordOtpEffect {
     data object NavigateToResetPassword : ForgotPasswordOtpEffect

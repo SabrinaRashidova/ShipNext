@@ -1,4 +1,4 @@
-package com.sabrina.gooline.features.auth.forgotpassword.presentation.resetpassword
+package com.sabrina.gooline.feature.auth.forgotpassword.presentation.resetpassword
 
 sealed interface ResetPasswordIntent {
     data class OnPasswordChanged(val password: String) : ResetPasswordIntent
