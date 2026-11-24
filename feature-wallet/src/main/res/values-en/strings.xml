@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Wallet -->
+    <string name="finance_label">FINANCE</string>
+    <string name="wallet_title">Wallet</string>
+    <string name="tab_main">Overview</string>
+    <string name="tab_history">History</string>
+    <string name="tab_cards">My cards</string>
+    <string name="total_balance_title">TOTAL BALANCE</string>
+    <string name="withdraw_button">Withdraw</string>
+    <string name="weekly_earnings">Weekly earnings</string>
+    <string name="recent_transactions">Recent transactions</string>
+    <string name="support_needed_title">Need help?</string>
+    <string name="support_needed_subtitle">Contact us if you have questions about payments.</string>
+    <string name="contact_operator">Contact support</string>
+    <string name="wallet_statement_desc">Statement</string>
+    <string name="wallet_add_funds_desc">Add funds</string>
+    <string name="withdraw_request_sent">Withdrawal request submitted</string>
+    <string name="wallet_history_heading">Transaction history</string>
+    <string name="wallet_history_empty">No transactions found</string>
+
+    <string name="wallet_cards_title">My cards</string>
+    <string name="wallet_add_card">Add a new card</string>
+    <string name="wallet_cards_empty_title">No cards linked</string>
+    <string name="wallet_cards_empty_description">Add a bank card to withdraw funds and make payments</string>
+    <string name="wallet_card_primary">Primary</string>
+    <string name="wallet_card_make_primary">Set as primary card</string>
+    <string name="wallet_card_delete">Delete</string>
+    <string name="wallet_cardholder_fallback">Cardholder</string>
+    <string name="wallet_unknown_card">Card</string>
+    <plurals name="wallet_card_count">
+        <item quantity="one">%1$d card</item>
+        <item quantity="other">%1$d cards</item>
+    </plurals>
+
+    <string name="card_number_label">Card number (16 digits)</string>
+    <string name="card_number_invalid_length">Card number must contain 16 digits</string>
+    <string name="card_number_invalid">Invalid card number</string>
+    <string name="card_expiry_label">Expiry date</string>
+    <string name="card_expiry_invalid">Invalid expiry date</string>
+    <string name="card_expiry_incomplete">Enter the full expiry date (MM/YY)</string>
+    <string name="cardholder_label">Cardholder name</string>
+    <string name="cardholder_placeholder">FULL NAME</string>
+    <string name="card_added_success">Card added successfully!</string>
+    <string name="card_sms_send_error">Could not send SMS</string>
+    <string name="card_save_error">Could not save card</string>
+    <string name="otp_title">SMS verification</string>
+    <string name="otp_prompt">Enter the 6-digit code sent to %1$s</string>
+    <string name="otp_demo_note">(Demo code: 123456)</string>
+    <string name="otp_code_label">SMS code</string>
+    <string name="otp_verify_button">Verify</string>
+    <string name="otp_invalid">Incorrect SMS code (Demo: 123456)</string>
+
+    <string name="withdraw_title">Withdraw money</string>
+    <string name="withdraw_available_balance">Available balance: %1$s %2$s</string>
+    <string name="enter_amount_label">Enter amount</string>
+    <string name="insufficient_funds">Insufficient funds</string>
+    <string name="preset_max">Maximum</string>
+    <string name="preset_thousand_format">%1$dk</string>
+    <string name="confirm_and_transfer">Confirm and transfer</string>
+    <string name="withdraw_select_card">Choose a card for withdrawal</string>
+    <string name="withdraw_no_cards">Add a bank card first</string>
+    <string name="withdraw_primary_card">Primary card</string>
+    <string name="withdraw_selected_card_desc">Selected card</string>
+
+    <string name="top_up_title">Add funds</string>
+    <string name="select_payment_method">Choose a payment provider</string>
+    <string name="enter_amount">Enter amount</string>
+    <string name="pay_button">Pay</string>
+    <string name="top_up_back_desc">Back</string>
+    <string name="top_up_provider_selected_desc">Selected</string>
+    <string name="demo_checkout_title">Demo checkout</string>
+    <string name="demo_checkout_cancel_desc">Exit demo checkout</string>
+    <string name="demo_payment_notice">DEMO PAYMENT — NO REAL CHARGE</string>
+    <string name="demo_provider_format">Provider: %1$s</string>
+    <string name="demo_amount_format">Amount: %1$s UZS</string>
+    <string name="demo_reference_format">Reference: %1$s</string>
+    <string name="demo_no_charge">This is a portfolio demo. No card is charged.</string>
+    <string name="demo_approve">Approve demo payment</string>
+    <string name="demo_decline">Decline</string>
+    <string name="demo_cancel">Cancel</string>
+    <string name="demo_topup_approved">Demo payment approved</string>
+    <string name="demo_payment_declined">Demo payment declined</string>
+    <string name="demo_payment_cancelled">Demo payment cancelled</string>
+
+    <string name="wallet_demo_topup_transaction_title">Demo top-up: %1$s</string>
+    <string name="wallet_withdraw_transaction_title">Withdrawal (%1$s)</string>
+    <string name="transaction_status_completed">COMPLETED</string>
+    <string name="transaction_status_pending">PENDING</string>
+    <string name="transaction_status_declined">DECLINED</string>
+    <string name="transaction_status_cancelled">CANCELLED</string>
+    <string name="transaction_status_failed">FAILED</string>
+
+    <string name="weekday_mon_short">Mon</string>
+    <string name="weekday_tue_short">Tue</string>
+    <string name="weekday_wed_short">Wed</string>
+    <string name="weekday_thu_short">Thu</string>
+    <string name="weekday_fri_short">Fri</string>
+    <string name="weekday_sat_short">Sat</string>
+    <string name="weekday_sun_short">Sun</string>
+
+    <string name="wallet_cards_sync_error">Could not sync cards</string>
+    <string name="wallet_invalid_amount">Enter a valid amount</string>
+    <string name="wallet_withdraw_error">Could not withdraw funds</string>
+    <string name="wallet_history_load_error">Could not load transaction history</string>
+    <string name="wallet_card_delete_error">Could not delete card</string>
+    <string name="wallet_primary_card_error">Could not change the primary card</string>
+
+    <string name="top_up_start_error">Could not start the demo payment</string>
+    <string name="top_up_resolve_error">Could not process the demo payment result</string>
+
+    <string name="navigate_back">Back</string>
+
+    <string name="error_unknown">Something went wrong</string>
+    <string name="wallet_data_load_error">Could not load wallet data</string>
+
+
+</resources>

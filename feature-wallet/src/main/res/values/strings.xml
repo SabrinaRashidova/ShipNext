@@ -1,0 +1,146 @@
+<resources>
+
+    <!-- Orders screen -->
+
+    <!-- Wallet Screen -->
+    <string name="finance_label">MOLIYA</string>
+    <string name="wallet_title">Hamyon</string>
+    <string name="tab_main">Asosiy</string>
+    <string name="tab_history">Tarix</string>
+    <string name="tab_cards">Kartalarim</string>
+    <string name="total_balance_title">UMUMIY BALANS</string>
+    <string name="withdraw_button">Yechib olish</string>
+    <string name="weekly_earnings">Haftalik daromad</string>
+    <string name="recent_transactions">So\'nggi operatsiyalar</string>
+    <string name="support_needed_title">Yordam kerakmi?</string>
+    <string name="support_needed_subtitle">To\'lovlar bo\'yicha savollaringiz bo\'lsa bizga yozing.</string>
+    <string name="contact_operator">Operator bilan bog\'lanish</string>
+    <string name="wallet_statement_desc">Hisobot</string>
+    <string name="wallet_add_funds_desc">Mablag\' qo\'shish</string>
+    <string name="withdraw_request_sent">Pul yechish so\'rovi yuborildi</string>
+    <string name="wallet_history_heading">Barcha amallar tarixi</string>
+    <string name="wallet_history_empty">Tarixda operatsiyalar topilmadi</string>
+
+    <string name="wallet_cards_title">Mening kartalarim</string>
+    <string name="wallet_add_card">Yangi karta qo\'shish</string>
+    <string name="wallet_cards_empty_title">Birorta ham karta ulanmagan</string>
+    <string name="wallet_cards_empty_description">Pul yechib olish va to\'lov qilish uchun bank kartangizni qo\'shing</string>
+    <string name="wallet_card_primary">Asosiy</string>
+    <string name="wallet_card_make_primary">Asosiy karta qilish</string>
+    <string name="wallet_card_delete">O\'chirish</string>
+    <string name="wallet_cardholder_fallback">Karta egasi</string>
+    <string name="wallet_unknown_card">Karta</string>
+    <plurals name="wallet_card_count">
+        <item quantity="one">%1$d ta karta</item>
+        <item quantity="other">%1$d ta karta</item>
+    </plurals>
+
+    <string name="card_number_label">Karta raqami (16 xona)</string>
+    <string name="card_number_invalid_length">Karta raqami 16 ta raqam bo\'lishi kerak</string>
+    <string name="card_number_invalid">Karta raqami noto\'g\'ri</string>
+    <string name="card_expiry_label">Amal qilish muddati</string>
+    <string name="card_expiry_invalid">Amal qilish muddati noto\'g\'ri</string>
+    <string name="card_expiry_incomplete">Amal qilish muddatini to\'liq kiriting (MM/YY)</string>
+    <string name="cardholder_label">Karta egasi</string>
+    <string name="cardholder_placeholder">ISM FAMILIYA</string>
+    <string name="card_added_success">Karta muvaffaqiyatli qo\'shildi!</string>
+    <string name="card_sms_send_error">SMS yuborishda xatolik</string>
+    <string name="card_save_error">Kartani saqlashda xatolik</string>
+    <string name="otp_title">SMS tasdiqlash</string>
+    <string name="otp_prompt">%1$s raqamiga yuborilgan 6 xonali kodni kiriting</string>
+    <string name="otp_demo_note">(Demo kod: 123456)</string>
+    <string name="otp_code_label">SMS kod</string>
+    <string name="otp_verify_button">Tasdiqlash</string>
+    <string name="otp_invalid">SMS kod noto\'g\'ri (Demo: 123456)</string>
+
+    <string name="withdraw_select_card">Pul qaysi kartaga yechilsin?</string>
+    <string name="withdraw_no_cards">Avval bank kartasini qo\'shing</string>
+    <string name="withdraw_primary_card">Asosiy karta</string>
+    <string name="withdraw_selected_card_desc">Tanlangan karta</string>
+
+    <string name="top_up_back_desc">Orqaga</string>
+    <string name="top_up_provider_selected_desc">Tanlangan</string>
+    <string name="demo_checkout_title">Demo to\'lov</string>
+    <string name="demo_checkout_cancel_desc">Demo to\'lovdan chiqish</string>
+    <string name="demo_payment_notice">DEMO TO\'LOV — HAQIQIY TO\'LOV EMAS</string>
+    <string name="demo_provider_format">To\'lov tizimi: %1$s</string>
+    <string name="demo_amount_format">Summa: %1$s UZS</string>
+    <string name="demo_reference_format">Raqam: %1$s</string>
+    <string name="demo_no_charge">Bu portfolio uchun demo. Kartadan pul yechilmaydi.</string>
+    <string name="demo_approve">Demo to\'lovni tasdiqlash</string>
+    <string name="demo_decline">Rad etish</string>
+    <string name="demo_cancel">Bekor qilish</string>
+    <string name="demo_topup_approved">Demo to\'lov tasdiqlandi</string>
+    <string name="demo_payment_declined">Demo to\'lov rad etildi</string>
+    <string name="demo_payment_cancelled">Demo to\'lov bekor qilindi</string>
+
+    <string name="wallet_demo_topup_transaction_title">Demo to\'lov: %1$s</string>
+    <string name="wallet_withdraw_transaction_title">Pul yechib olish (%1$s)</string>
+    <string name="transaction_status_completed">YAKUNLANDI</string>
+    <string name="transaction_status_pending">KUTILMOQDA</string>
+    <string name="transaction_status_declined">RAD ETILDI</string>
+    <string name="transaction_status_cancelled">BEKOR QILINDI</string>
+    <string name="transaction_status_failed">XATOLIK</string>
+
+    <string name="weekday_mon_short">Du</string>
+    <string name="weekday_tue_short">Se</string>
+    <string name="weekday_wed_short">Ch</string>
+    <string name="weekday_thu_short">Pa</string>
+    <string name="weekday_fri_short">Ju</string>
+    <string name="weekday_sat_short">Sha</string>
+    <string name="weekday_sun_short">Ya</string>
+
+    <string name="wallet_cards_sync_error">Kartalarni sinxronlashda xatolik</string>
+    <string name="wallet_invalid_amount">Summani to\'g\'ri kiriting</string>
+    <string name="wallet_withdraw_error">Mablag\' yechib olishda xatolik</string>
+    <string name="wallet_history_load_error">Tarixni yuklab bo\'lmadi</string>
+    <string name="wallet_card_delete_error">Kartani o\'chirishda xatolik yuz berdi</string>
+    <string name="wallet_primary_card_error">Asosiy kartani o\'zgartirishda xatolik yuz berdi</string>
+
+    <string name="top_up_start_error">Demo to\'lovni boshlashda xatolik yuz berdi</string>
+    <string name="top_up_resolve_error">Demo to\'lov natijasini qayta ishlashda xatolik yuz berdi</string>
+
+    <!-- Withdraw Bottom Sheet Strings -->
+    <string name="withdraw_title">Pul yechib olish</string>
+    <string name="withdraw_available_balance">Mavjud balans: %1$s %2$s</string>
+    <string name="card_type_default">Uzcard / Humo</string>
+    <string name="enter_amount_label">Summani kiriting</string>
+    <string name="insufficient_funds">Mablag\' yetarli emas</string>
+    <string name="preset_max">Maksimal</string>
+    <string name="preset_thousand_format">%1$dk</string>
+    <string name="confirm_and_transfer">Tasdiqlash va o\'tkazish</string>
+
+    <!-- Top-Up Screen Strings -->
+    <string name="top_up_title">Balansni to‘ldirish</string>
+    <string name="select_payment_method">To‘lov tizimini tanlang</string>
+    <string name="enter_amount">Summani kiriting</string>
+    <string name="pay_button">To‘lash</string>
+
+    <string name="navigate_back">Orqaga</string>
+
+
+    <string name="error_unknown">Xatolik yuz berdi</string>
+    <string name="wallet_data_load_error">Ma’lumotlarni yuklashda xatolik yuz berdi</string>
+</resources>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Wallet -->
+    <string name="finance_label">ФИНАНСЫ</string>
+    <string name="wallet_title">Кошелёк</string>
+    <string name="tab_main">Главная</string>
+    <string name="tab_history">История</string>
+    <string name="tab_cards">Мои карты</string>
+    <string name="total_balance_title">ОБЩИЙ БАЛАНС</string>
+    <string name="withdraw_button">Вывести</string>
+    <string name="weekly_earnings">Доход за неделю</string>
+    <string name="recent_transactions">Последние операции</string>
+    <string name="support_needed_title">Нужна помощь?</string>
+    <string name="support_needed_subtitle">Напишите нам, если у вас есть вопросы об оплатах.</string>
+    <string name="contact_operator">Связаться с поддержкой</string>
+    <string name="wallet_statement_desc">Выписка</string>
+    <string name="wallet_add_funds_desc">Пополнить баланс</string>
+    <string name="withdraw_request_sent">Запрос на вывод отправлен</string>
+    <string name="wallet_history_heading">История операций</string>
+    <string name="wallet_history_empty">Операции не найдены</string>
+
+    <string name="wallet_cards_title">Мои карты</string>
+    <string name="wallet_add_card">Добавить новую карту</string>
+    <string name="wallet_cards_empty_title">Нет привязанных карт</string>
+    <string name="wallet_cards_empty_description">Добавьте банковскую карту для вывода средств и оплаты</string>
+    <string name="wallet_card_primary">Основная</string>
+    <string name="wallet_card_make_primary">Сделать основной картой</string>
+    <string name="wallet_card_delete">Удалить</string>
+    <string name="wallet_cardholder_fallback">Владелец карты</string>
+    <string name="wallet_unknown_card">Карта</string>
+    <plurals name="wallet_card_count">
+        <item quantity="one">%1$d карта</item>
+        <item quantity="few">%1$d карты</item>
+        <item quantity="many">%1$d карт</item>
+        <item quantity="other">%1$d карты</item>
+    </plurals>
+
+    <string name="card_number_label">Номер карты (16 цифр)</string>
+    <string name="card_number_invalid_length">Номер карты должен содержать 16 цифр</string>
+    <string name="card_number_invalid">Неверный номер карты</string>
+    <string name="card_expiry_label">Срок действия</string>
+    <string name="card_expiry_invalid">Неверный срок действия</string>
+    <string name="card_expiry_incomplete">Введите срок действия полностью (ММ/ГГ)</string>
+    <string name="cardholder_label">Владелец карты</string>
+    <string name="cardholder_placeholder">ИМЯ И ФАМИЛИЯ</string>
+    <string name="card_added_success">Карта успешно добавлена!</string>
+    <string name="card_sms_send_error">Не удалось отправить SMS</string>
+    <string name="card_save_error">Не удалось сохранить карту</string>
+    <string name="otp_title">Подтверждение по SMS</string>
+    <string name="otp_prompt">Введите 6-значный код, отправленный на номер %1$s</string>
+    <string name="otp_demo_note">(Демо-код: 123456)</string>
+    <string name="otp_code_label">Код из SMS</string>
+    <string name="otp_verify_button">Подтвердить</string>
+    <string name="otp_invalid">Неверный SMS-код (демо: 123456)</string>
+
+    <string name="withdraw_title">Вывод средств</string>
+    <string name="withdraw_available_balance">Доступный баланс: %1$s %2$s</string>
+    <string name="enter_amount_label">Введите сумму</string>
+    <string name="insufficient_funds">Недостаточно средств</string>
+    <string name="preset_max">Максимум</string>
+    <string name="preset_thousand_format">%1$d тыс.</string>
+    <string name="confirm_and_transfer">Подтвердить и перевести</string>
+    <string name="withdraw_select_card">Выберите карту для вывода</string>
+    <string name="withdraw_no_cards">Сначала добавьте банковскую карту</string>
+    <string name="withdraw_primary_card">Основная карта</string>
+    <string name="withdraw_selected_card_desc">Выбранная карта</string>
+
+    <string name="top_up_title">Пополнить баланс</string>
+    <string name="select_payment_method">Выберите платёжную систему</string>
+    <string name="enter_amount">Введите сумму</string>
+    <string name="pay_button">Оплатить</string>
+    <string name="top_up_back_desc">Назад</string>
+    <string name="top_up_provider_selected_desc">Выбрано</string>
+    <string name="demo_checkout_title">Демо-оплата</string>
+    <string name="demo_checkout_cancel_desc">Выйти из демо-оплаты</string>
+    <string name="demo_payment_notice">ДЕМО-ОПЛАТА — БЕЗ РЕАЛЬНОГО СПИСАНИЯ</string>
+    <string name="demo_provider_format">Платёжная система: %1$s</string>
+    <string name="demo_amount_format">Сумма: %1$s UZS</string>
+    <string name="demo_reference_format">Номер: %1$s</string>
+    <string name="demo_no_charge">Это демонстрация для портфолио. Списание с карты не производится.</string>
+    <string name="demo_approve">Подтвердить демо-оплату</string>
+    <string name="demo_decline">Отклонить</string>
+    <string name="demo_cancel">Отмена</string>
+    <string name="demo_topup_approved">Демо-оплата подтверждена</string>
+    <string name="demo_payment_declined">Демо-оплата отклонена</string>
+    <string name="demo_payment_cancelled">Демо-оплата отменена</string>
+
+    <string name="wallet_demo_topup_transaction_title">Демо-пополнение: %1$s</string>
+    <string name="wallet_withdraw_transaction_title">Вывод средств (%1$s)</string>
+    <string name="transaction_status_completed">ВЫПОЛНЕНО</string>
+    <string name="transaction_status_pending">ОЖИДАЕТСЯ</string>
+    <string name="transaction_status_declined">ОТКЛОНЕНО</string>
+    <string name="transaction_status_cancelled">ОТМЕНЕНО</string>
+    <string name="transaction_status_failed">ОШИБКА</string>
+
+    <string name="weekday_mon_short">Пн</string>
+    <string name="weekday_tue_short">Вт</string>
+    <string name="weekday_wed_short">Ср</string>
+    <string name="weekday_thu_short">Чт</string>
+    <string name="weekday_fri_short">Пт</string>
+    <string name="weekday_sat_short">Сб</string>
+    <string name="weekday_sun_short">Вс</string>
+
+    <string name="wallet_cards_sync_error">Не удалось синхронизировать карты</string>
+    <string name="wallet_invalid_amount">Введите корректную сумму</string>
+    <string name="wallet_withdraw_error">Не удалось вывести средства</string>
+    <string name="wallet_history_load_error">Не удалось загрузить историю операций</string>
+    <string name="wallet_card_delete_error">Не удалось удалить карту</string>
+    <string name="wallet_primary_card_error">Не удалось изменить основную карту</string>
+
+    <string name="top_up_start_error">Не удалось начать демо-оплату</string>
+    <string name="top_up_resolve_error">Не удалось обработать результат демо-оплаты</string>
+
+    <string name="navigate_back">Назад</string>
+
+    <string name="error_unknown">Произошла ошибка</string>
+    <string name="wallet_data_load_error">Не удалось загрузить данные кошелька</string>
+</resources>
