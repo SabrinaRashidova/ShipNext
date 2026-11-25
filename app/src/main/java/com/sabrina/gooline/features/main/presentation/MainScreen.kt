@@ -38,6 +38,7 @@ import com.sabrina.gooline.core.theme.GooLineSecondary
 import com.sabrina.gooline.R
 import com.sabrina.gooline.core.theme.TextPrimary
 import com.sabrina.gooline.core.theme.TextSecondary
+import com.sabrina.gooline.feature.auth.navigation.LoginRoute
 import com.sabrina.gooline.features.active_orders.presentation.ActiveOrdersScreen
 import com.sabrina.gooline.features.orders.presentation.OrdersIntent
 import com.sabrina.gooline.features.orders.presentation.OrdersScreen
@@ -48,7 +49,6 @@ import com.sabrina.gooline.features.wallet.presentation.WalletScreenRoot
 import com.sabrina.gooline.features.wallet.presentation.WalletTab
 import com.sabrina.gooline.features.wallet.presentation.WalletViewModel
 import com.sabrina.gooline.navigation.CargoDetailsRoute
-import com.sabrina.gooline.navigation.LoginRoute
 import com.sabrina.gooline.navigation.MainGraph
 import com.sabrina.gooline.navigation.MyCargosRoute
 import com.sabrina.gooline.navigation.OrdersRoute

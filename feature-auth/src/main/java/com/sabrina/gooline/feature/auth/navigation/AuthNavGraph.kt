@@ -1,4 +1,4 @@
-package com.sabrina.gooline.features.auth.navigation
+package com.sabrina.gooline.feature.auth.navigation
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -20,6 +20,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
 import androidx.navigation.navigation
 import androidx.navigation.toRoute
+import com.sabrina.gooline.feature.auth.R
 import com.sabrina.gooline.feature.auth.forgotpassword.presentation.forgotpassword.ForgotPasswordScreen
 import com.sabrina.gooline.feature.auth.forgotpassword.presentation.forgotpassword.ForgotPasswordViewModel
 import com.sabrina.gooline.feature.auth.forgotpassword.presentation.forgotpasswordotp.ForgotPasswordOtpScreen
@@ -32,14 +33,6 @@ import com.sabrina.gooline.feature.auth.register.presentation.RegisterEffect
 import com.sabrina.gooline.feature.auth.register.presentation.RegisterScreen
 import com.sabrina.gooline.feature.auth.register.presentation.RegisterViewModel
 import com.sabrina.gooline.feature.auth.verify.presentation.VerifyOtpScreen
-import com.sabrina.gooline.R
-import com.sabrina.gooline.navigation.AuthGraph
-import com.sabrina.gooline.navigation.ForgotPasswordOtpRoute
-import com.sabrina.gooline.navigation.ForgotPasswordRoute
-import com.sabrina.gooline.navigation.LoginRoute
-import com.sabrina.gooline.navigation.RegisterRoute
-import com.sabrina.gooline.navigation.ResetPasswordRoute
-import com.sabrina.gooline.navigation.VerifyOtpRoute
 
 fun NavGraphBuilder.authNavGraph(
     navController: NavHostController,
@@ -109,7 +102,7 @@ fun NavGraphBuilder.authNavGraph(
             }
         }
 
-        composable<VerifyOtpRoute> {backStackEntry ->
+        composable<VerifyOtpRoute> { backStackEntry ->
             val route: VerifyOtpRoute = backStackEntry.toRoute()
 
             VerifyOtpScreen(
