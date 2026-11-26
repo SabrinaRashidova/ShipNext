@@ -11,7 +11,7 @@ import com.sabrina.gooline.feature.auth.forgotpassword.domain.PasswordRecoveryRe
 import com.sabrina.gooline.features.orders.data.SupabaseOrdersRepositoryImpl
 import com.sabrina.gooline.features.orders.domain.repository.OrdersRepository
 import com.sabrina.gooline.features.profile.data.ProfileRepositoryImpl
-import com.sabrina.gooline.features.profile.domain.repository.ProfileRepository
+import com.sabrina.gooline.feature.profile.domain.repository.ProfileRepository
 import com.sabrina.gooline.features.wallet.data.repository.BankCardRepositoryImpl
 import com.sabrina.gooline.features.wallet.data.repository.SupabaseDemoTopUpCheckoutRepository
 import com.sabrina.gooline.features.wallet.data.repository.WalletRepositoryImpl

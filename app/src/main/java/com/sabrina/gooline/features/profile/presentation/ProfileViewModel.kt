@@ -5,8 +5,8 @@ import android.icu.text.DecimalFormatSymbols
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.sabrina.gooline.feature.auth.domain.AuthRepository
-import com.sabrina.gooline.features.profile.domain.model.CreateCargoRequest
-import com.sabrina.gooline.features.profile.domain.repository.ProfileRepository
+import com.sabrina.gooline.feature.profile.domain.model.CreateCargoRequest
+import com.sabrina.gooline.feature.profile.domain.repository.ProfileRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow

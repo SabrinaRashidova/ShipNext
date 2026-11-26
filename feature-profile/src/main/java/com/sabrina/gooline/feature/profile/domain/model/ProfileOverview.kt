@@ -1,4 +1,4 @@
-package com.sabrina.gooline.features.profile.domain.model
+package com.sabrina.gooline.feature.profile.domain.model
 
 data class ProfileOverview(
     val userName: String,

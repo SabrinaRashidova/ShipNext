@@ -1,9 +1,9 @@
 package com.sabrina.gooline.features.profile.data
 
 import com.sabrina.gooline.features.orders.domain.repository.OrdersRepository
-import com.sabrina.gooline.features.profile.domain.model.CreateCargoRequest
-import com.sabrina.gooline.features.profile.domain.model.ProfileOverview
-import com.sabrina.gooline.features.profile.domain.repository.ProfileRepository
+import com.sabrina.gooline.feature.profile.domain.model.CreateCargoRequest
+import com.sabrina.gooline.feature.profile.domain.model.ProfileOverview
+import com.sabrina.gooline.feature.profile.domain.repository.ProfileRepository
 import com.sabrina.gooline.features.wallet.domain.repository.WalletRepository
 import io.github.jan.supabase.SupabaseClient
 import io.github.jan.supabase.auth.auth
