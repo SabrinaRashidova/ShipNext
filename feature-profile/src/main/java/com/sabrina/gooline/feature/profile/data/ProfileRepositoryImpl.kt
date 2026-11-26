@@ -1,4 +1,4 @@
-package com.sabrina.gooline.features.profile.data
+package com.sabrina.gooline.feature.profile.data
 
 import com.sabrina.gooline.features.orders.domain.repository.OrdersRepository
 import com.sabrina.gooline.feature.profile.domain.model.CreateCargoRequest
