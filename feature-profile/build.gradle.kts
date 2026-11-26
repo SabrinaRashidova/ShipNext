@@ -45,6 +45,10 @@ dependencies {
     implementation(project(":core-designsystem"))
     implementation(project(":feature-cargo"))
     implementation(project(":feature-wallet"))
+    implementation(project(":feature-auth"))
+
+    implementation(libs.androidx.compose.material.icons.core)
+    implementation(libs.androidx.compose.material.icons.extended)
 
     // supabase
     implementation(libs.supabase.postgrest)

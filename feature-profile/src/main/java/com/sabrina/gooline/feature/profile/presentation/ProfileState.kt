@@ -1,4 +1,4 @@
-package com.sabrina.gooline.features.profile.presentation
+package com.sabrina.gooline.feature.profile.presentation
 
 data class ProfileState(
     val userName: String = "",

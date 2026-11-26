@@ -1,4 +1,4 @@
-package com.sabrina.gooline.features.profile.presentation
+package com.sabrina.gooline.feature.profile.presentation
 
 sealed interface ProfileIntent {
     data object LoadProfileData : ProfileIntent

@@ -1,4 +1,4 @@
-package com.sabrina.gooline.features.profile.presentation
+package com.sabrina.gooline.feature.profile.presentation
 
 import android.widget.Toast
 import androidx.compose.foundation.Image
@@ -59,10 +59,10 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
-import com.sabrina.gooline.R
 import com.sabrina.gooline.core.theme.GooLineSecondary
 import com.sabrina.gooline.core.theme.TextPrimary
 import com.sabrina.gooline.core.theme.TextSecondary
+import com.sabrina.gooline.feature.profile.R
 
 @Composable
 fun ProfileScreen(

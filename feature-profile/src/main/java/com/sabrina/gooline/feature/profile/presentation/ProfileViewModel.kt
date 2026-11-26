@@ -1,4 +1,4 @@
-package com.sabrina.gooline.features.profile.presentation
+package com.sabrina.gooline.feature.profile.presentation
 
 import android.icu.text.DecimalFormat
 import android.icu.text.DecimalFormatSymbols

@@ -43,7 +43,7 @@ import com.sabrina.gooline.features.active_orders.presentation.ActiveOrdersScree
 import com.sabrina.gooline.features.orders.presentation.OrdersIntent
 import com.sabrina.gooline.features.orders.presentation.OrdersScreen
 import com.sabrina.gooline.features.orders.presentation.OrdersViewModel
-import com.sabrina.gooline.features.profile.presentation.ProfileScreen
+import com.sabrina.gooline.feature.profile.presentation.ProfileScreen
 import com.sabrina.gooline.features.wallet.presentation.WalletIntent
 import com.sabrina.gooline.features.wallet.presentation.WalletScreenRoot
 import com.sabrina.gooline.features.wallet.presentation.WalletTab
