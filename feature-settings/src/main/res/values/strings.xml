@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Settings -->
+    <string name="settings_title">Sozlamalar</string>
+    <string name="settings_language">Til</string>
+    <string name="settings_about_app">Ilova haqida</string>
+    <string name="language_uzbek">O‘zbekcha</string>
+    <string name="language_russian">Русский</string>
+    <string name="language_english">English</string>
+
+    <string name="about_title">Ilova haqida</string>
+    <string name="about_description">GooLine — buyurtmachilar va haydovchilarni bog‘laydigan logistika ilovasi.</string>
+    <string name="about_version">Versiya %1$s</string>
+
+    <string name="navigate_back">Orqaga</string>
+</resources>

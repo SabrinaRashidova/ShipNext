@@ -122,4 +122,5 @@ dependencies {
     implementation(project(":feature-wallet"))
     implementation(project(":feature-auth"))
     implementation(project(":feature-profile"))
+    implementation(project(":feature-settings"))
 }

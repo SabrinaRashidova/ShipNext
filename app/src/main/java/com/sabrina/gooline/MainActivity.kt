@@ -30,8 +30,8 @@ import com.sabrina.gooline.features.cargo_detail.presentation.CargoDetailsScreen
 import com.sabrina.gooline.features.cargo_detail.presentation.CargoDetailsViewModel
 import com.sabrina.gooline.features.main.presentation.MainScreen
 import com.sabrina.gooline.features.my_cargos.presentation.MyCargosScreen
-import com.sabrina.gooline.features.settings.presentation.AboutAppScreen
-import com.sabrina.gooline.features.settings.presentation.SettingsScreen
+import com.sabrina.gooline.feature.settings.presentation.AboutAppScreen
+import com.sabrina.gooline.feature.settings.presentation.SettingsScreen
 import com.sabrina.gooline.features.wallet.presentation.topup.TopUpScreenRoot
 import com.sabrina.gooline.navigation.AboutAppRoute
 import com.sabrina.gooline.navigation.CargoDetailsRoute
@@ -161,7 +161,8 @@ class MainActivity : AppCompatActivity() {
                                 AboutAppScreen(
                                     onBackClick = {
                                         rootNavController.popBackStack()
-                                    }
+                                    },
+                                    versionName = BuildConfig.VERSION_NAME
                                 )
                             }
                             composable<SettingsRoute> {

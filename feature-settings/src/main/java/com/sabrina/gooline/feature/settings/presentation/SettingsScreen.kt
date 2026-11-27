@@ -1,4 +1,4 @@
-package com.sabrina.gooline.features.settings.presentation
+package com.sabrina.gooline.feature.settings.presentation
 
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.foundation.background
@@ -22,9 +22,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.os.LocaleListCompat
-import com.sabrina.gooline.R
 import com.sabrina.gooline.core.theme.GooLineBackground
 import com.sabrina.gooline.core.theme.GooLineSecondary
+import com.sabrina.gooline.feature.settings.R
 
 @Composable
 fun SettingsScreen(
