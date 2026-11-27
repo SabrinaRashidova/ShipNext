@@ -1,4 +1,4 @@
-package com.sabrina.gooline.features.main.presentation
+package com.sabrina.gooline.main.presentation
 
 import androidx.annotation.StringRes
 import androidx.compose.material.icons.Icons

@@ -1,4 +1,4 @@
-package com.sabrina.gooline.features.main.presentation
+package com.sabrina.gooline.main.presentation
 
 import android.content.ActivityNotFoundException
 import android.content.Intent
