@@ -15,6 +15,7 @@
             <option value="$PROJECT_DIR$/feature-auth" />
             <option value="$PROJECT_DIR$/feature-cargo" />
             <option value="$PROJECT_DIR$/feature-profile" />
+            <option value="$PROJECT_DIR$/feature-settings" />
             <option value="$PROJECT_DIR$/feature-wallet" />
           </set>
         </option>
