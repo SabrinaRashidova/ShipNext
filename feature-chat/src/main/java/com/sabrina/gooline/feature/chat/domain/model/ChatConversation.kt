@@ -1,0 +1,9 @@
+package com.sabrina.gooline.feature.chat.domain.model
+
+data class ChatConversation(
+    val id: String,
+    val cargoId: String,
+    val clientId: String,
+    val driverId: String,
+    val createdAt: String
+)
