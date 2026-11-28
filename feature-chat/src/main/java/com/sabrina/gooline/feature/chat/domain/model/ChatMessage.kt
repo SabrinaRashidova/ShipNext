@@ -1,0 +1,9 @@
+package com.sabrina.gooline.feature.chat.domain.model
+
+data class ChatMessage(
+    val id: String,
+    val conversationId: String,
+    val senderId: String,
+    val body: String,
+    val createdAt: String
+)
