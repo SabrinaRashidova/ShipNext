@@ -1,0 +1,21 @@
+package com.sabrina.gooline.feature.chat.domain.repository
+
+import com.sabrina.gooline.feature.chat.domain.model.ChatConversation
+import com.sabrina.gooline.feature.chat.domain.model.ChatMessage
+import kotlinx.coroutines.flow.Flow
+
+interface ChatRepository {
+
+    suspend fun getOrCreateConversation(
+        cargoId: String
+    ): Result<ChatConversation>
+
+    fun observeMessages(
+        conversationId: String
+    ): Flow<List<ChatMessage>>
+
+    suspend fun sendMessage(
+        conversationId: String,
+        body: String
+    ): Result<Unit>
+}
