@@ -1,5 +1,7 @@
 package com.sabrina.gooline.feature.chat.data.dto
 
+import com.sabrina.gooline.feature.chat.domain.model.ChatConversation
+import com.sabrina.gooline.feature.chat.domain.model.ChatMessage
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
@@ -27,4 +29,26 @@ data class CreateChatConversationDto(
     @SerialName("cargo_id") val cargoId: String,
     @SerialName("client_id") val clientId: String,
     @SerialName("driver_id") val driverId: String
+)
+
+@Serializable
+data class CargoChatParticipantsDto(
+    @SerialName("client_id") val clientId: String? = null,
+    @SerialName("accepted_by") val driverId: String? = null
+)
+
+fun ChatConversationDto.toDomain() = ChatConversation(
+    id = id,
+    cargoId = cargoId,
+    clientId = clientId,
+    driverId = driverId,
+    createdAt = createdAt
+)
+
+fun ChatMessageDto.toDomain() = ChatMessage(
+    id = id,
+    conversationId = conversationId,
+    senderId = senderId,
+    body = body,
+    createdAt = createdAt
 )
