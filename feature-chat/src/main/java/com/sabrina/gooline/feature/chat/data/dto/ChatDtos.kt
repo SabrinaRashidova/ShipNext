@@ -12,3 +12,12 @@ data class ChatConversationDto(
     @SerialName("created_at") val createdAt: String
 
 )
+
+@Serializable
+data class ChatMessageDto(
+    val id: String,
+    @SerialName("conversation_id") val conversationId: String,
+    @SerialName("sender_id") val senderId: String,
+    val body: String,
+    @SerialName("created_at") val createdAt: String
+)
