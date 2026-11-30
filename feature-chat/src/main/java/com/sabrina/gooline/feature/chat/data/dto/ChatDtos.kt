@@ -37,6 +37,13 @@ data class CargoChatParticipantsDto(
     @SerialName("accepted_by") val driverId: String? = null
 )
 
+@Serializable
+data class CreateChatMessageDto(
+    @SerialName("conversation_id") val conversationId: String,
+    @SerialName("sender_id") val senderId: String,
+    val body: String
+)
+
 fun ChatConversationDto.toDomain() = ChatConversation(
     id = id,
     cargoId = cargoId,
