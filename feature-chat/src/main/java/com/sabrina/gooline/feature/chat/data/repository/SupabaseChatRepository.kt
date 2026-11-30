@@ -1,0 +1,164 @@
+package com.sabrina.gooline.feature.chat.data.repository
+
+import com.sabrina.gooline.feature.chat.data.dto.CargoChatParticipantsDto
+import com.sabrina.gooline.feature.chat.data.dto.ChatConversationDto
+import com.sabrina.gooline.feature.chat.data.dto.ChatMessageDto
+import com.sabrina.gooline.feature.chat.data.dto.CreateChatConversationDto
+import com.sabrina.gooline.feature.chat.data.dto.CreateChatMessageDto
+import com.sabrina.gooline.feature.chat.data.dto.toDomain
+import com.sabrina.gooline.feature.chat.domain.model.ChatConversation
+import com.sabrina.gooline.feature.chat.domain.model.ChatMessage
+import com.sabrina.gooline.feature.chat.domain.repository.ChatRepository
+import io.github.jan.supabase.SupabaseClient
+import io.github.jan.supabase.auth.auth
+import io.github.jan.supabase.postgrest.from
+import io.github.jan.supabase.postgrest.query.Columns
+import io.github.jan.supabase.postgrest.query.Order
+import io.github.jan.supabase.postgrest.query.filter.FilterOperator
+import io.github.jan.supabase.realtime.PostgresAction
+import io.github.jan.supabase.realtime.channel
+import io.github.jan.supabase.realtime.postgresChangeFlow
+import io.github.jan.supabase.realtime.realtime
+import kotlinx.coroutines.channels.awaitClose
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.channelFlow
+import kotlinx.coroutines.launch
+import javax.inject.Inject
+import kotlin.coroutines.cancellation.CancellationException
+
+class SupabaseChatRepository @Inject constructor(
+    private val supabaseClient: SupabaseClient
+) : ChatRepository {
+    override suspend fun getOrCreateConversation(cargoId: String): Result<ChatConversation> = resultOf {
+        require(cargoId.isNotBlank()) {"Cargo ID is required."}
+
+        val userId = supabaseClient.auth.currentUserOrNull()?.id ?: error("Please sign in to open this chat.")
+
+        findConversation(cargoId)?.let { existing ->
+            check(userId == existing.clientId || userId == existing.driverId){
+                "You are not a participant in this conversation."
+            }
+            return@resultOf existing.toDomain()
+        }
+
+        val cargoParticipants = supabaseClient
+            .from("cargos")
+            .select(columns = Columns.raw("client_id, accepted_by")) {
+                filter { eq("id", cargoId) }
+            }
+            .decodeSingleOrNull<CargoChatParticipantsDto>()
+            ?: error("Cargo not found or you cannot access it.")
+
+        val clientId = cargoParticipants.clientId
+            ?: error("This cargo has no client assigned.")
+
+        val driverId = cargoParticipants.driverId
+            ?: error("Chat is available after a driver accepts the cargo.")
+
+        check(userId == clientId || userId == driverId) {
+            "You are not a participant in this cargo."
+        }
+
+        try {
+            supabaseClient
+                .from("chat_conversations")
+                .insert(
+                    CreateChatConversationDto(
+                        cargoId = cargoId,
+                        clientId = clientId,
+                        driverId = driverId
+                    )
+                )
+        } catch (error: Exception) {
+            if (error is CancellationException) throw error
+            findConversation(cargoId)?.let { return@resultOf it.toDomain() }
+            throw error
+        }
+
+        findConversation(cargoId)?.toDomain()
+            ?: error("Conversation was created but could not be loaded.")
+    }
+
+    override fun observeMessages(conversationId: String): Flow<List<ChatMessage>> = channelFlow {
+        val channel = supabaseClient.realtime.channel( "chat-messages-$conversationId")
+        val inserts = channel.postgresChangeFlow<PostgresAction.Insert>(
+            schema = "public"
+        ) {
+            table = "chat_messages"
+            filter("conversation_id", FilterOperator.EQ, conversationId)
+        }
+
+        val updatesJob = launch {
+            inserts.collect {
+                send(loadMessages(conversationId))
+            }
+        }
+
+        channel.subscribe(blockUntilSubscribed = true)
+
+        // Load saved history after subscribing, so messages sent during startup aren't missed.
+        send(loadMessages(conversationId))
+
+        awaitClose {
+            updatesJob.cancel()
+            launch {
+                supabaseClient.realtime.removeChannel(channel)
+            }
+        }
+    }
+
+    override suspend fun sendMessage(
+        conversationId: String,
+        body: String,
+    ): Result<Unit> =  resultOf {
+        require(conversationId.isNotBlank()) { "Conversation ID is required." }
+        require(body.isNotBlank()) { "Message cannot be empty." }
+        require(body.length <= 4000) { "Message is too long." }
+
+        val senderId = supabaseClient.auth.currentUserOrNull()?.id
+            ?: error("Please sign in to send a message.")
+
+        supabaseClient
+            .from("chat_messages")
+            .insert(
+                CreateChatMessageDto(
+                    conversationId = conversationId,
+                    senderId = senderId,
+                    body = body.trim()
+                )
+            )
+    }
+
+    private suspend fun findConversation(
+        cargoId: String
+    ): ChatConversationDto? =
+        supabaseClient
+            .from("chat_conversations")
+            .select {
+                filter { eq("cargo_id", cargoId) }
+            }
+            .decodeSingleOrNull<ChatConversationDto>()
+
+    private suspend fun loadMessages(
+        conversationId: String
+    ): List<ChatMessage> =
+        supabaseClient
+            .from("chat_messages")
+            .select {
+                filter { eq("conversation_id", conversationId) }
+                order("created_at", order = Order.ASCENDING)
+            }
+            .decodeList<ChatMessageDto>()
+            .map { it.toDomain() }
+
+    private suspend fun <T> resultOf(
+        block: suspend () -> T
+    ): Result<T> =
+        try {
+            Result.success(block())
+        }catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (error: Exception) {
+            Result.failure(error)
+        }
+}
