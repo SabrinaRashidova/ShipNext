@@ -6,6 +6,8 @@ import kotlinx.coroutines.flow.Flow
 
 interface ChatRepository {
 
+    suspend fun getCurrentUserId(): String?
+
     suspend fun getOrCreateConversation(
         cargoId: String
     ): Result<ChatConversation>

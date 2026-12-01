@@ -29,6 +29,8 @@ import kotlin.coroutines.cancellation.CancellationException
 class SupabaseChatRepository @Inject constructor(
     private val supabaseClient: SupabaseClient
 ) : ChatRepository {
+    override suspend fun getCurrentUserId(): String? = supabaseClient.auth.currentUserOrNull()?.id
+
     override suspend fun getOrCreateConversation(cargoId: String): Result<ChatConversation> = resultOf {
         require(cargoId.isNotBlank()) {"Cargo ID is required."}
 
