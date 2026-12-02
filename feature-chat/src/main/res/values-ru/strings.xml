@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chat_title">Чат по грузу</string>
+    <string name="chat_cargo_label">Груз №%1$s</string>
+    <string name="chat_loading">Загрузка сообщений…</string>
+    <string name="chat_empty">Сообщений пока нет. Напишите что-нибудь!</string>
+    <string name="chat_message_hint">Введите сообщение…</string>
+    <string name="chat_send">Отправить</string>
+    <string name="chat_load_error">Не удалось загрузить чат. Пожалуйста, попробуйте еще раз.</string>
+    <string name="chat_send_error">Не удалось отправить сообщение.</string>
+    <string name="chat_back">Назад</string>
+    <string name="chat_call">Позвонить</string>
+</resources>

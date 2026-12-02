@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+        <string name="chat_title">Cargo chat</string>
+        <string name="chat_cargo_label">Cargo #%1$s</string>
+        <string name="chat_loading">Loading messages…</string>
+        <string name="chat_empty">No messages yet. Say hello!</string>
+        <string name="chat_message_hint">Write a message…</string>
+        <string name="chat_send">Send</string>
+        <string name="chat_load_error">Could not load the chat. Please try again.</string>
+        <string name="chat_send_error">Message could not be sent.</string>
+        <string name="chat_back">Back</string>
+        <string name="chat_call">Call</string>
+</resources>

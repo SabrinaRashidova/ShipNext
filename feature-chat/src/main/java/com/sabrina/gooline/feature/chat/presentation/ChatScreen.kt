@@ -1,0 +1,185 @@
+package com.sabrina.gooline.feature.chat.presentation
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.Send
+import androidx.compose.material.icons.filled.Call
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
+import com.sabrina.gooline.feature.chat.R
+import com.sabrina.gooline.feature.chat.domain.model.ChatMessage
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun ChatScreen(
+    cargoId: String,
+    onBack: () -> Unit,
+    modifier: Modifier = Modifier,
+    onCallClick: (() -> Unit)? = null,
+    viewModel: ChatViewModel = hiltViewModel()
+){
+    val state by viewModel.state.collectAsState()
+
+    LaunchedEffect(cargoId) {
+        viewModel.loadChat(cargoId)
+    }
+
+    Scaffold(
+        modifier = modifier,
+        topBar = {
+            TopAppBar(
+                title = {
+                    Column {
+                        Text(stringResource(R.string.chat_title))
+                        Text(
+                            text = stringResource(
+                                R.string.chat_cargo_label,
+                                cargoId.takeLast(6)
+                            ),
+                            style = MaterialTheme.typography.labelMedium
+                        )
+                    }
+                },
+                navigationIcon = {
+                    IconButton(onClick = onBack) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = stringResource(R.string.chat_back)
+                        )
+                    }
+                },
+                actions = {
+                    if (onCallClick != null) {
+                        IconButton(onClick = onCallClick) {
+                            Icon(
+                                imageVector = Icons.Default.Call,
+                                contentDescription = stringResource(R.string.chat_call)
+                            )
+                        }
+                    }
+                },
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.background
+                )
+            )
+        },
+        bottomBar = {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .imePadding()
+                    .padding(12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                OutlinedTextField(
+                    value = state.messageInput,
+                    onValueChange = viewModel::onMessageInputChange,
+                    modifier = Modifier.weight(1f),
+                    placeholder = {
+                        Text(stringResource(R.string.chat_message_hint))
+                    },
+                    enabled = !state.isSending && state.conversation != null,
+                    maxLines = 4,
+                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
+                    keyboardActions = KeyboardActions(
+                        onSend = { viewModel.sendMessage() }
+                    )
+                )
+
+                IconButton(
+                    onClick = viewModel::sendMessage,
+                    enabled = state.messageInput.isNotBlank() &&
+                            !state.isSending &&
+                            state.conversation != null
+                ) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Filled.Send,
+                        contentDescription = stringResource(R.string.chat_send)
+                    )
+                }
+            }
+        }
+    ) { contentPadding ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(contentPadding)
+        ) {
+            state.error?.let { error ->
+                Text(
+                    text = stringResource(
+                        when (error) {
+                            ChatUiError.LOAD_FAILED -> R.string.chat_load_error
+                            ChatUiError.SEND_FAILED -> R.string.chat_send_error
+                        }
+                    ),
+                    color = MaterialTheme.colorScheme.error,
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
+                )
+            }
+
+            if (state.isLoading) {
+                CircularProgressIndicator(
+                    modifier = Modifier
+                        .align(Alignment.CenterHorizontally)
+                        .padding(24.dp)
+                )
+            } else if (state.messages.isEmpty()) {
+                Text(
+                    text = stringResource(R.string.chat_empty),
+                    modifier = Modifier
+                        .align(Alignment.CenterHorizontally)
+                        .padding(24.dp)
+                )
+            } else {
+                LazyColumn(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .weight(1f),
+                    contentPadding = androidx.compose.foundation.layout.PaddingValues(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    items(
+                        items = state.messages,
+                        key = ChatMessage::id
+                    ) { message ->
+                        MessageBubble(
+                            message = message,
+                            isMine = message.senderId == state.currentUserId
+                        )
+                    }
+                }
+            }
+        }
+    }
+}

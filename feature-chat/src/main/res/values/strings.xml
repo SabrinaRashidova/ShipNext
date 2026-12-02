@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chat_title">Yuk bo‘yicha chat</string>
+    <string name="chat_cargo_label">Yuk #%1$s</string>
+    <string name="chat_loading">Xabarlar yuklanmoqda…</string>
+    <string name="chat_empty">Hozircha xabarlar yo‘q. Salom deng!</string>
+    <string name="chat_message_hint">Xabar yozing…</string>
+    <string name="chat_send">Yuborish</string>
+    <string name="chat_load_error">Chatni yuklab bo‘lmadi. Iltimos, qayta urinib ko‘ring.</string>
+    <string name="chat_send_error">Xabarni yuborib bo‘lmadi.</string>
+    <string name="chat_back">Orqaga</string>
+    <string name="chat_call">Qo‘ng‘iroq qilish</string>
+</resources>
