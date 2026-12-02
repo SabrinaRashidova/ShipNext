@@ -26,6 +26,7 @@ import androidx.navigation.toRoute
 import com.sabrina.gooline.core.theme.GooLineTheme
 import com.sabrina.gooline.feature.auth.navigation.AuthGraph
 import com.sabrina.gooline.feature.auth.navigation.authNavGraph
+import com.sabrina.gooline.feature.chat.presentation.ChatScreen
 import com.sabrina.gooline.features.cargo_detail.presentation.CargoDetailsScreen
 import com.sabrina.gooline.features.cargo_detail.presentation.CargoDetailsViewModel
 import com.sabrina.gooline.main.presentation.MainScreen
@@ -35,6 +36,7 @@ import com.sabrina.gooline.feature.settings.presentation.SettingsScreen
 import com.sabrina.gooline.features.wallet.presentation.topup.TopUpScreenRoot
 import com.sabrina.gooline.navigation.AboutAppRoute
 import com.sabrina.gooline.navigation.CargoDetailsRoute
+import com.sabrina.gooline.navigation.ChatRoute
 import com.sabrina.gooline.navigation.MainGraph
 import com.sabrina.gooline.navigation.MyCargosRoute
 import com.sabrina.gooline.navigation.SettingsRoute
@@ -169,6 +171,14 @@ class MainActivity : AppCompatActivity() {
                                 SettingsScreen(
                                     onBackClick = { rootNavController.popBackStack() },
                                     onAboutClick = { rootNavController.navigate(AboutAppRoute) }
+                                )
+                            }
+                            composable<ChatRoute> { backStackEntry ->
+                                val route: ChatRoute = backStackEntry.toRoute()
+
+                                ChatScreen(
+                                    cargoId = route.cargoId,
+                                    onBack = { rootNavController.popBackStack() }
                                 )
                             }
                         }
