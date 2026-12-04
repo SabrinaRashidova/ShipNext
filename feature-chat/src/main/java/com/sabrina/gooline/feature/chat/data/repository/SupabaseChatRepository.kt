@@ -3,6 +3,7 @@ package com.sabrina.gooline.feature.chat.data.repository
 import com.sabrina.gooline.feature.chat.data.dto.CargoChatParticipantsDto
 import com.sabrina.gooline.feature.chat.data.dto.ChatConversationDto
 import com.sabrina.gooline.feature.chat.data.dto.ChatMessageDto
+import com.sabrina.gooline.feature.chat.data.dto.ChatParticipantsDto
 import com.sabrina.gooline.feature.chat.data.dto.CreateChatConversationDto
 import com.sabrina.gooline.feature.chat.data.dto.CreateChatMessageDto
 import com.sabrina.gooline.feature.chat.data.dto.toDomain
@@ -97,8 +98,6 @@ class SupabaseChatRepository @Inject constructor(
         }
 
         channel.subscribe(blockUntilSubscribed = true)
-
-        // Load saved history after subscribing, so messages sent during startup aren't missed.
         send(loadMessages(conversationId))
 
         awaitClose {
@@ -163,4 +162,22 @@ class SupabaseChatRepository @Inject constructor(
         } catch (error: Exception) {
             Result.failure(error)
         }
+
+    private suspend fun ChatConversationDto.toDomainFor(
+        currentUserId: String
+    ): ChatConversation {
+        val otherParticipantId = if (currentUserId == clientId) driverId else clientId
+
+        val profile = supabaseClient
+            .from("profiles")
+            .select(columns = Columns.raw("name, phone")) {
+                filter { eq("id",otherParticipantId) }
+            }
+            .decodeSingleOrNull<ChatParticipantsDto>()
+
+        return toDomain().copy(
+            otherParticipantName = profile?.name,
+            otherParticipantPhone = profile?.phone
+        )
+    }
 }
