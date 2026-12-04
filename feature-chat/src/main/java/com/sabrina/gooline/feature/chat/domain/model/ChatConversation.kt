@@ -5,5 +5,7 @@ data class ChatConversation(
     val cargoId: String,
     val clientId: String,
     val driverId: String,
-    val createdAt: String
+    val createdAt: String,
+    val otherParticipantName: String? = null,
+    val otherParticipantPhone: String? = null
 )
