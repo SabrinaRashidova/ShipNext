@@ -37,11 +37,8 @@ class SupabaseChatRepository @Inject constructor(
 
         val userId = supabaseClient.auth.currentUserOrNull()?.id ?: error("Please sign in to open this chat.")
 
-        findConversation(cargoId)?.let { existing ->
-            check(userId == existing.clientId || userId == existing.driverId){
-                "You are not a participant in this conversation."
-            }
-            return@resultOf existing.toDomain()
+        findConversation(cargoId)?.let {
+            return@resultOf it.toDomainFor(userId)
         }
 
         val cargoParticipants = supabaseClient
@@ -78,7 +75,7 @@ class SupabaseChatRepository @Inject constructor(
             throw error
         }
 
-        findConversation(cargoId)?.toDomain()
+        findConversation(cargoId)?.toDomainFor(userId)
             ?: error("Conversation was created but could not be loaded.")
     }
 

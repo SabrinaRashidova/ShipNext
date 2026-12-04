@@ -44,7 +44,7 @@ fun ChatScreen(
     cargoId: String,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
-    onCallClick: (() -> Unit)? = null,
+    onCallClick: (String) -> Unit = {},
     viewModel: ChatViewModel = hiltViewModel()
 ){
     val state by viewModel.state.collectAsState()
@@ -59,7 +59,11 @@ fun ChatScreen(
             TopAppBar(
                 title = {
                     Column {
-                        Text(stringResource(R.string.chat_title))
+                        Text(
+                            text = state.conversation?.otherParticipantName
+                                ?.takeIf { it.isNotBlank() }
+                                ?: stringResource(R.string.chat_title)
+                        )
                         Text(
                             text = stringResource(
                                 R.string.chat_cargo_label,
@@ -78,8 +82,9 @@ fun ChatScreen(
                     }
                 },
                 actions = {
-                    if (onCallClick != null) {
-                        IconButton(onClick = onCallClick) {
+                    val phone = state.conversation?.otherParticipantPhone
+                    if (!phone.isNullOrBlank()) {
+                        IconButton(onClick = { onCallClick(phone) }) {
                             Icon(
                                 imageVector = Icons.Default.Call,
                                 contentDescription = stringResource(R.string.chat_call)

@@ -1,5 +1,7 @@
 package com.sabrina.gooline
 
+import android.content.Intent
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.util.Log
@@ -18,6 +20,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -47,6 +50,7 @@ import io.github.jan.supabase.auth.auth
 import io.github.jan.supabase.auth.status.SessionStatus
 import kotlinx.coroutines.cancel
 import javax.inject.Inject
+import androidx.core.net.toUri
 
 @AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
@@ -179,9 +183,16 @@ class MainActivity : AppCompatActivity() {
                             composable<ChatRoute> { backStackEntry ->
                                 val route: ChatRoute = backStackEntry.toRoute()
 
+                                val context = LocalContext.current
+
                                 ChatScreen(
                                     cargoId = route.cargoId,
-                                    onBack = { rootNavController.popBackStack() }
+                                    onBack = { rootNavController.popBackStack() },
+                                    onCallClick = {phone->
+                                        context.startActivity(
+                                            Intent(Intent.ACTION_DIAL, "tel:$phone".toUri())
+                                        )
+                                    }
                                 )
                             }
                         }
