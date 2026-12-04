@@ -27,7 +27,7 @@ fun MessageBubble(
         }
     ) {
         Text(
-            text = message.body,
+            text = message.body.orEmpty(),
             modifier = Modifier
                 .fillMaxWidth(0.82f)
                 .background(

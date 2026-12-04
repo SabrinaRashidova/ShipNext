@@ -20,7 +20,8 @@ data class ChatMessageDto(
     val id: String,
     @SerialName("conversation_id") val conversationId: String,
     @SerialName("sender_id") val senderId: String,
-    val body: String,
+    val body: String?,
+    @SerialName("attachment_path") val attachmentPath: String? = null,
     @SerialName("created_at") val createdAt: String
 )
 
@@ -41,7 +42,8 @@ data class CargoChatParticipantsDto(
 data class CreateChatMessageDto(
     @SerialName("conversation_id") val conversationId: String,
     @SerialName("sender_id") val senderId: String,
-    val body: String
+    val body: String? = null,
+    @SerialName("attachment_path") val attachmentPath: String? = null,
 )
 
 @Serializable
@@ -63,5 +65,6 @@ fun ChatMessageDto.toDomain() = ChatMessage(
     conversationId = conversationId,
     senderId = senderId,
     body = body,
-    createdAt = createdAt
+    attachmentPath = attachmentPath,
+    createdAt = createdAt,
 )

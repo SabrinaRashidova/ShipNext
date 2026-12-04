@@ -20,4 +20,11 @@ interface ChatRepository {
         conversationId: String,
         body: String
     ): Result<Unit>
+
+    suspend fun sendImage(
+        conversationId: String,
+        imageBytes: ByteArray,
+        mimeType: String,
+        caption: String? = null
+    ): Result<Unit>
 }

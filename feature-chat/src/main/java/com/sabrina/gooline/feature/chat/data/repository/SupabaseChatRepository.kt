@@ -127,6 +127,15 @@ class SupabaseChatRepository @Inject constructor(
             )
     }
 
+    override suspend fun sendImage(
+        conversationId: String,
+        imageBytes: ByteArray,
+        mimeType: String,
+        caption: String?,
+    ): Result<Unit> {
+        TODO("Not yet implemented")
+    }
+
     private suspend fun findConversation(
         cargoId: String
     ): ChatConversationDto? =
