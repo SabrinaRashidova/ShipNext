@@ -88,17 +88,25 @@ dependencies {
 
     implementation(libs.androidx.compose.material.icons.core)
     implementation(libs.androidx.compose.material.icons.extended)
+
     implementation(libs.supabase.postgrest)
     implementation(libs.supabase.auth)
     implementation(libs.supabase.realtime)
+    implementation(libs.supabase.storage)
+
     implementation(libs.androidx.navigation.compose)
     implementation(libs.javapoet)
+
     implementation(libs.hilt.android)
     kapt(libs.hilt.android.compiler)
     implementation(libs.androidx.hilt.navigation.compose)
+
     implementation(libs.ktor.client.okhttp)
+
     implementation(libs.androidx.datastore.preferences)
+
     implementation(libs.gson)
+
     implementation(libs.androidx.room.runtime)
     kapt(libs.androidx.room.compiler)
 

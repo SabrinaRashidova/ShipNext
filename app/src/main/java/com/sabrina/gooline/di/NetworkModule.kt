@@ -16,6 +16,7 @@ import io.github.jan.supabase.postgrest.postgrest
 import javax.inject.Singleton
 import io.github.jan.supabase.realtime.Realtime
 import io.github.jan.supabase.realtime.realtime
+import io.github.jan.supabase.storage.Storage
 import io.ktor.client.engine.okhttp.OkHttp
 
 @Module
@@ -39,6 +40,7 @@ object NetworkModule {
                 this.sessionManager = sessionManager
             }
             install(Realtime)
+            install(Storage)
         }
     }
 
