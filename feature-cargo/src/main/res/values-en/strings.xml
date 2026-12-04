@@ -117,5 +117,6 @@
     <string name="cargo_status_loading">Loading</string>
     <string name="cargo_status_in_transit">In transit</string>
     <string name="cargo_status_delivered">Delivered</string>
+    <string name="my_cargos_chat_with_driver">Chat with driver</string>
 
 </resources>

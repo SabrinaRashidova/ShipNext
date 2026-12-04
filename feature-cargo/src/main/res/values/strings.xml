@@ -115,5 +115,6 @@
     <string name="cargo_status_loading">Yuklanmoqda</string>
     <string name="cargo_status_in_transit">Yo\'lda</string>
     <string name="cargo_status_delivered">Yetkazildi</string>
+    <string name="my_cargos_chat_with_driver">Haydovchi bilan chat</string>
 
 </resources>

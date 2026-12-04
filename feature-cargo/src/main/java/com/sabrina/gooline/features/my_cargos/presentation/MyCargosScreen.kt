@@ -13,6 +13,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.ChatBubbleOutline
+import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -38,7 +40,8 @@ import com.sabrina.gooline.features.orders.presentation.components.CargoCard
 fun MyCargosScreen(
     onBackClick: () -> Unit,
     onCargoClick: (String) -> Unit,
-    viewModel: MyCargosViewModel = hiltViewModel()
+    viewModel: MyCargosViewModel = hiltViewModel(),
+    onChatClick: (String) -> Unit
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
 
@@ -104,12 +107,41 @@ fun MyCargosScreen(
                                 cargo = cargo,
                                 onDetailClick = { onCargoClick(cargo.id) }
                             )
+                            if (cargo.status.canOpenChat()){
+                                Button(
+                                    onClick = { onChatClick(cargo.id)},
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(top = 8.dp)
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Default.ChatBubbleOutline,
+                                        contentDescription = null
+                                    )
+                                    Text(
+                                        text = stringResource(R.string.my_cargos_chat_with_driver),
+                                        modifier = Modifier.padding(start = 8.dp)
+                                    )
+                                }
+                            }
                         }
                     }
                 }
             }
         }
     }
+}
+
+private fun String.canOpenChat(): Boolean = when(uppercase()){
+    "ACCEPTED",
+    "LOADING",
+    "IN_TRANSIT",
+    "IN-TRANSIT",
+    "IN TRANSIT",
+    "COMPLETED",
+    "DELIVERED" -> true
+
+    else -> false
 }
 
 @StringRes

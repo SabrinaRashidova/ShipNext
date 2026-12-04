@@ -150,6 +150,9 @@ class MainActivity : AppCompatActivity() {
                                         rootNavController.navigate(
                                             CargoDetailsRoute(cargoId = cargoId)
                                         )
+                                    },
+                                    onChatClick = {cargoId->
+                                        rootNavController.navigate(ChatRoute(cargoId = cargoId))
                                     }
                                 )
                             }

@@ -115,5 +115,6 @@
     <string name="cargo_status_loading">Загрузка</string>
     <string name="cargo_status_in_transit">В пути</string>
     <string name="cargo_status_delivered">Доставлено</string>
+    <string name="my_cargos_chat_with_driver">Чат с водителем</string>
 
 </resources>
