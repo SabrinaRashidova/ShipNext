@@ -44,6 +44,12 @@ data class CreateChatMessageDto(
     val body: String
 )
 
+@Serializable
+data class ChatParticipantsDto(
+    val name: String? = null,
+    val phone: String? = null
+)
+
 fun ChatConversationDto.toDomain() = ChatConversation(
     id = id,
     cargoId = cargoId,
