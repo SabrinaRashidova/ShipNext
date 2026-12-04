@@ -76,6 +76,8 @@
     <string name="timeline_unloading_destination">Место доставки</string>
     <string name="timeline_en_route_to_format">Направляется в %1$s</string>
 
+    <string name="active_orders_chat">Написать заказчику</string>
+
     <!-- Buttons & Actions -->
     <string name="btn_navigator">Навигатор</string>
     <string name="btn_open_map">Открыть карту</string>

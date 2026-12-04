@@ -31,6 +31,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Call
+import androidx.compose.material.icons.filled.ChatBubbleOutline
 import androidx.compose.material.icons.filled.Navigation
 import androidx.compose.material.icons.filled.WarningAmber
 import androidx.compose.material.icons.outlined.CheckCircle
@@ -90,6 +91,7 @@ import kotlin.collections.getOrNull
 fun ActiveOrdersScreen(
     viewModel: ActiveOrdersViewModel = hiltViewModel(),
     onCargoClick: (String) -> Unit,
+    onChatClick: (String) -> Unit
 ) {
     val state by viewModel.state.collectAsState()
     val context = LocalContext.current
@@ -233,6 +235,19 @@ fun ActiveOrdersScreen(
                                             color = TextPrimary,
                                             fontSize = 24.sp,
                                             fontWeight = FontWeight.Bold
+                                        )
+                                    }
+
+                                    IconButton(
+                                        onClick = {onChatClick(activeCargo.id)},
+                                        modifier = Modifier
+                                            .background(Color(0xFF1E293B),CircleShape)
+                                            .size(44.dp)
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Default.ChatBubbleOutline,
+                                            contentDescription = stringResource(R.string.active_orders_chat),
+                                            tint = GooLineSecondary
                                         )
                                     }
 

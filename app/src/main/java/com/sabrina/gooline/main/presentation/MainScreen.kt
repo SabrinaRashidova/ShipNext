@@ -49,6 +49,7 @@ import com.sabrina.gooline.features.wallet.presentation.WalletScreenRoot
 import com.sabrina.gooline.features.wallet.presentation.WalletTab
 import com.sabrina.gooline.features.wallet.presentation.WalletViewModel
 import com.sabrina.gooline.navigation.CargoDetailsRoute
+import com.sabrina.gooline.navigation.ChatRoute
 import com.sabrina.gooline.navigation.MainGraph
 import com.sabrina.gooline.navigation.MyCargosRoute
 import com.sabrina.gooline.navigation.OrdersRoute
@@ -146,6 +147,9 @@ fun MainScreen(
                 ActiveOrdersScreen(
                     onCargoClick = {cargoId->
                         rootNavController.navigate(CargoDetailsRoute(cargoId = cargoId))
+                    },
+                    onChatClick = { cargoId->
+                        rootNavController.navigate(ChatRoute(cargoId = cargoId))
                     }
                 )
             }

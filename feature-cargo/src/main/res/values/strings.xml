@@ -81,6 +81,8 @@
     <string name="btn_navigator">Navigator</string>
     <string name="btn_open_map">Xaritani ochish</string>
 
+    <string name="active_orders_chat">Mijoz bilan chat</string>
+
     <!-- Cargo Detail -->
     <string name="cargo_detail_accept_loading">Qabul qilinmoqda...</string>
     <string name="cargo_detail_accept_button">Yukni qabul qilish</string>

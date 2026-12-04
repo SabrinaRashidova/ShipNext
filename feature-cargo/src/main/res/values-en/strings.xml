@@ -78,6 +78,8 @@
     <string name="timeline_unloading_destination">Delivery destination</string>
     <string name="timeline_en_route_to_format">On the way to %1$s</string>
 
+    <string name="active_orders_chat">Message customer</string>
+
     <!-- Buttons & Actions -->
     <string name="btn_navigator">Navigator</string>
     <string name="btn_open_map">Open map</string>
