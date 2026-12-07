@@ -20,6 +20,7 @@ import io.github.jan.supabase.realtime.PostgresAction
 import io.github.jan.supabase.realtime.channel
 import io.github.jan.supabase.realtime.postgresChangeFlow
 import io.github.jan.supabase.realtime.realtime
+import io.github.jan.supabase.storage.storage
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.channelFlow
@@ -132,7 +133,54 @@ class SupabaseChatRepository @Inject constructor(
         imageBytes: ByteArray,
         mimeType: String,
         caption: String?,
-    ): Result<Unit> {
+    ): Result<Unit> = resultOf{
+        require(conversationId.isNotBlank()) { "Conversation ID is required." }
+        require(imageBytes.isNotEmpty()) { "The selected image is empty." }
+        require(imageBytes.size <= 5 * 1024 * 1024) {
+            "Image must be 5 MB or smaller."
+        }
+        require(mimeType in setOf("image/jpeg", "image/png", "image/webp")) {
+            "Unsupported image type."
+        }
+
+        val senderId = supabaseClient.auth.currentUserOrNull()?.id ?: error("Please sing in to send an image")
+
+        val extension = when(mimeType){
+            "image/jpeg" -> "jpg"
+            "image/png" -> "png"
+            "image/webp" -> "webp"
+            else -> error("Unsupported image type.")
+        }
+
+        val path = "$conversationId/$senderId/${java.util.UUID.randomUUID()}.$extension"
+        val bucket = supabaseClient.storage.from("chat-attachments")
+
+        bucket.upload(path,imageBytes) {
+            contentType = io.ktor.http.ContentType.parse(mimeType)
+            upsert = false
+        }
+
+        try {
+            supabaseClient
+                .from("chat_messages")
+                .insert(
+                    CreateChatMessageDto(
+                        conversationId = conversationId,
+                        senderId = senderId,
+                        body = caption?.trim()?.takeIf { it.isNotEmpty() },
+                        attachmentPath = path
+                    )
+                )
+        } catch (error: Exception) {
+            try {
+                kotlinx.coroutines.withContext(kotlinx.coroutines.NonCancellable) {
+                    bucket.delete(path)
+                }
+            } catch (cleanupError: Exception) {
+                error.addSuppressed(cleanupError)
+            }
+            throw error
+        }
 
     }
 
