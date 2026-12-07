@@ -31,6 +31,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Call
+import androidx.compose.material.icons.filled.Chat
 import androidx.compose.material.icons.filled.ChatBubbleOutline
 import androidx.compose.material.icons.filled.Navigation
 import androidx.compose.material.icons.filled.WarningAmber
@@ -218,10 +219,10 @@ fun ActiveOrdersScreen(
                             ) {
                                 Row(
                                     modifier = Modifier.fillMaxWidth(),
-                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    horizontalArrangement = Arrangement.spacedBy(6.dp),
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
-                                    Column {
+                                    Column(modifier = Modifier.weight(1f)) {
                                         Text(
                                             text = stringResource(R.string.order_id_format, activeCargo.id.takeLast(5).uppercase()),
                                             color = GooLineSecondary,
@@ -245,7 +246,7 @@ fun ActiveOrdersScreen(
                                             .size(44.dp)
                                     ) {
                                         Icon(
-                                            imageVector = Icons.Default.ChatBubbleOutline,
+                                            imageVector = Icons.Default.Chat,
                                             contentDescription = stringResource(R.string.active_orders_chat),
                                             tint = GooLineSecondary
                                         )
