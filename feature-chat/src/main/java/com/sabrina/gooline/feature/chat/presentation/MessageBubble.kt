@@ -10,7 +10,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.sabrina.gooline.feature.chat.R
 import com.sabrina.gooline.feature.chat.domain.model.ChatMessage
 
 @Composable
@@ -27,7 +29,12 @@ fun MessageBubble(
         }
     ) {
         Text(
-            text = message.body.orEmpty(),
+            text = message.body
+                ?: if (message.attachmentPath != null) {
+                    stringResource(R.string.chat_photo_message)
+                } else {
+                    ""
+                },
             modifier = Modifier
                 .fillMaxWidth(0.82f)
                 .background(

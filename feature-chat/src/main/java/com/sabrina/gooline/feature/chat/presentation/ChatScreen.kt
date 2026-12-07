@@ -1,5 +1,8 @@
 package com.sabrina.gooline.feature.chat.presentation
 
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -14,6 +17,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.Send
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Call
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -48,6 +52,13 @@ fun ChatScreen(
     viewModel: ChatViewModel = hiltViewModel()
 ){
     val state by viewModel.state.collectAsState()
+
+    val imagePicker = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.PickVisualMedia(),
+        onResult = { uri->
+            uri?.let(viewModel::sendImage)
+        }
+    )
 
     LaunchedEffect(cargoId) {
         viewModel.loadChat(cargoId)
@@ -106,6 +117,20 @@ fun ChatScreen(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
+                IconButton(
+                    onClick = {
+                        imagePicker.launch(
+                            PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
+                        )
+                    },
+                    enabled = !state.isSending && state.conversation != null
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Add,
+                        contentDescription = stringResource(R.string.chat_add_image)
+                    )
+                }
+
                 OutlinedTextField(
                     value = state.messageInput,
                     onValueChange = viewModel::onMessageInputChange,
@@ -146,6 +171,7 @@ fun ChatScreen(
                         when (error) {
                             ChatUiError.LOAD_FAILED -> R.string.chat_load_error
                             ChatUiError.SEND_FAILED -> R.string.chat_send_error
+                            ChatUiError.INVALID_IMAGE -> R.string.chat_invalid_image
                         }
                     ),
                     color = MaterialTheme.colorScheme.error,
