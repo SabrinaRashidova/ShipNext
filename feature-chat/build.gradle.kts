@@ -49,6 +49,8 @@ dependencies {
 
     implementation(libs.kotlinx.serialization.json)
 
+    implementation(libs.androidx.activity.compose)
+
     // supabse
     implementation(libs.supabase.postgrest)
     implementation(libs.supabase.realtime)

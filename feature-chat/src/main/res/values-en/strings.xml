@@ -10,4 +10,8 @@
         <string name="chat_send_error">Message could not be sent.</string>
         <string name="chat_back">Back</string>
         <string name="chat_call">Call</string>
+
+        <string name="chat_add_image">Add photo</string>
+        <string name="chat_invalid_image">Choose a JPEG, PNG, or WebP image up to 5 MB.</string>
+        <string name="chat_photo_message">Photo</string>
 </resources>

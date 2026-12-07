@@ -10,4 +10,8 @@
     <string name="chat_send_error">Xabarni yuborib bo‘lmadi.</string>
     <string name="chat_back">Orqaga</string>
     <string name="chat_call">Qo‘ng‘iroq qilish</string>
+
+    <string name="chat_add_image">Rasm qo‘shish</string>
+    <string name="chat_invalid_image">5 MB gacha bo‘lgan JPEG, PNG yoki WebP rasm tanlang.</string>
+    <string name="chat_photo_message">Rasm</string>
 </resources>

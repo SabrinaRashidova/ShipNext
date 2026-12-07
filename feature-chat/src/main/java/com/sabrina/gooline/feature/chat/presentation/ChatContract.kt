@@ -14,5 +14,6 @@ data class ChatUiState(
 )
 enum class ChatUiError {
     LOAD_FAILED,
-    SEND_FAILED
+    SEND_FAILED,
+    INVALID_IMAGE
 }

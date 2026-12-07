@@ -1,21 +1,28 @@
 package com.sabrina.gooline.feature.chat.presentation
 
+import android.content.Context
+import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.sabrina.gooline.feature.chat.domain.repository.ChatRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.io.ByteArrayOutputStream
 import javax.inject.Inject
 
 @HiltViewModel
 class ChatViewModel @Inject constructor(
-    private val chatRepository: ChatRepository
+    private val chatRepository: ChatRepository,
+    @ApplicationContext private val appContext: Context
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(ChatUiState())
@@ -105,6 +112,85 @@ class ChatViewModel @Inject constructor(
                 }
         }
     }
+
+    fun sendImage(uri: Uri){
+        val current = _state.value
+        val conversation = current.conversation ?: return
+        if (current.isSending) return
+
+        val caption = current.messageInput.trim()
+
+        _state.update { it.copy(isSending = true, error = null) }
+
+        viewModelScope.launch {
+            val image = try {
+                withContext(Dispatchers.IO){
+                    readSelectedImage(uri)
+                }
+            }catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                _state.update {
+                    it.copy(isSending = false, error = ChatUiError.INVALID_IMAGE)
+                }
+                return@launch
+            }
+
+            chatRepository.sendImage(
+                conversationId = conversation.id,
+                imageBytes = image.bytes,
+                mimeType = image.mimeType,
+                caption = caption.ifBlank { null }
+            ).onSuccess {
+                _state.update { state ->
+                    state.copy(
+                        messageInput = if (state.messageInput.trim() == caption) "" else state.messageInput,
+                        isSending = false
+                    )
+                }
+            }.onFailure {
+                _state.update {
+                    it.copy(isSending = false, error = ChatUiError.SEND_FAILED)
+                }
+            }
+        }
+
+    }
+
+    private fun readSelectedImage(uri: Uri) : SelectedChatImage {
+        val resolver = appContext.contentResolver
+        val mimeType = resolver.getType(uri) ?: error("Could not determine image type")
+
+        require(mimeType in setOf("image/jpeg", "image/png", "image/webp")) {"Unsupported image type"}
+
+        val bytes = resolver.openInputStream(uri)?.use { input->
+            val output = ByteArrayOutputStream()
+            val buffer = ByteArray(8 * 1024)
+            var totalBytes = 0
+
+            while (true) {
+                val count = input.read(buffer)
+                if (count < 0) break
+
+                totalBytes += count
+                require(totalBytes <= 5 * 1024 * 1024) {
+                    "Image must be 5 MB or smaller."
+                }
+
+                output.write(buffer, 0, count)
+            }
+            output.toByteArray()
+        } ?: error("Could not read the selected image.")
+
+        require(bytes.isNotEmpty()) { "The selected image is empty." }
+
+        return SelectedChatImage(bytes, mimeType)
+    }
+
+    private data class SelectedChatImage(
+        val bytes: ByteArray,
+        val mimeType: String
+    )
 
     fun clearError() {
         _state.update { it.copy(error = null) }

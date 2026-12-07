@@ -10,4 +10,8 @@
     <string name="chat_send_error">Не удалось отправить сообщение.</string>
     <string name="chat_back">Назад</string>
     <string name="chat_call">Позвонить</string>
+
+    <string name="chat_add_image">Добавить фото</string>
+    <string name="chat_invalid_image">Выберите изображение JPEG, PNG или WebP размером до 5 МБ.</string>
+    <string name="chat_photo_message">Фото</string>
 </resources>
