@@ -27,6 +27,7 @@ import kotlinx.coroutines.flow.channelFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 import kotlin.coroutines.cancellation.CancellationException
+import kotlin.time.Duration.Companion.minutes
 
 class SupabaseChatRepository @Inject constructor(
     private val supabaseClient: SupabaseClient
@@ -182,6 +183,14 @@ class SupabaseChatRepository @Inject constructor(
             throw error
         }
 
+    }
+
+    override suspend fun getAttachmentUrl(path: String): Result<Unit> = resultOf {
+        require(path.isNotBlank())  {"Attachment path is required." }
+
+        supabaseClient.storage
+            .from("chat-attachments")
+            .createSignedUrl(path = path, expiresIn = 60.minutes)
     }
 
     private suspend fun findConversation(

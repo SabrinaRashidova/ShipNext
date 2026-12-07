@@ -27,4 +27,6 @@ interface ChatRepository {
         mimeType: String,
         caption: String? = null
     ): Result<Unit>
+
+    suspend fun getAttachmentUrl(path: String) : Result<Unit>
 }
