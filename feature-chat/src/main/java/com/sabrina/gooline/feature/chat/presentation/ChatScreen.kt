@@ -3,7 +3,10 @@ package com.sabrina.gooline.feature.chat.presentation
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -33,12 +36,20 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import androidx.hilt.navigation.compose.hiltViewModel
+import coil.compose.AsyncImage
 import com.sabrina.gooline.feature.chat.R
 import com.sabrina.gooline.feature.chat.domain.model.ChatMessage
 
@@ -52,6 +63,8 @@ fun ChatScreen(
     viewModel: ChatViewModel = hiltViewModel()
 ){
     val state by viewModel.state.collectAsState()
+
+    var selectedImageUrl by remember { mutableStateOf<String?>(null) }
 
     val imagePicker = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.PickVisualMedia(),
@@ -208,10 +221,33 @@ fun ChatScreen(
                             message = message,
                             isMine = message.senderId == state.currentUserId,
                             imageUrl = message.attachmentPath?.let(state.imageUrls::get),
-                            imageLoadFailed = message.attachmentPath in state.failedImagePaths
+                            imageLoadFailed = message.attachmentPath in state.failedImagePaths,
+                            onImageClick = { url -> selectedImageUrl = url }
                         )
                     }
                 }
+            }
+        }
+    }
+
+    selectedImageUrl?.let { url ->
+        Dialog(
+            onDismissRequest = { selectedImageUrl = null },
+            properties = DialogProperties(usePlatformDefaultWidth = false)
+        ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(Color.Black)
+                    .clickable { selectedImageUrl = null },
+                contentAlignment = Alignment.Center
+            ) {
+                AsyncImage(
+                    model = url,
+                    contentDescription = stringResource(R.string.chat_image_description),
+                    contentScale = ContentScale.Fit,
+                    modifier = Modifier.fillMaxWidth()
+                )
             }
         }
     }

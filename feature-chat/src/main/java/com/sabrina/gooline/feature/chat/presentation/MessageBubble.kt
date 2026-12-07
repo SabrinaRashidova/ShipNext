@@ -1,6 +1,7 @@
 package com.sabrina.gooline.feature.chat.presentation
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -26,7 +27,8 @@ fun MessageBubble(
     message: ChatMessage,
     isMine: Boolean,
     imageUrl: String?,
-    imageLoadFailed: Boolean
+    imageLoadFailed: Boolean,
+    onImageClick: (String) -> Unit
 ) {
     Row(
         modifier = Modifier.fillMaxWidth(),
@@ -57,8 +59,11 @@ fun MessageBubble(
                         contentScale = ContentScale.Crop,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(220.dp)
+                            .height(200.dp)
                             .clip(RoundedCornerShape(12.dp))
+                            .clickable(enabled = true){
+                                imageUrl.let(onImageClick)
+                            }
                     )
                 } else {
                     Text(
