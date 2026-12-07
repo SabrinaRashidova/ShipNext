@@ -206,7 +206,9 @@ fun ChatScreen(
                     ) { message ->
                         MessageBubble(
                             message = message,
-                            isMine = message.senderId == state.currentUserId
+                            isMine = message.senderId == state.currentUserId,
+                            imageUrl = message.attachmentPath?.let(state.imageUrls::get),
+                            imageLoadFailed = message.attachmentPath in state.failedImagePaths
                         )
                     }
                 }

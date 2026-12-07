@@ -185,7 +185,7 @@ class SupabaseChatRepository @Inject constructor(
 
     }
 
-    override suspend fun getAttachmentUrl(path: String): Result<Unit> = resultOf {
+    override suspend fun getAttachmentUrl(path: String): Result<String> = resultOf {
         require(path.isNotBlank())  {"Attachment path is required." }
 
         supabaseClient.storage

@@ -18,6 +18,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.ByteArrayOutputStream
 import javax.inject.Inject
+import kotlin.collections.plus
 
 @HiltViewModel
 class ChatViewModel @Inject constructor(
@@ -30,6 +31,8 @@ class ChatViewModel @Inject constructor(
 
     private var loadJob: Job? = null
     private var requestedCargoId: String? = null
+
+    private val requestedImagePaths = mutableSetOf<String>()
 
     fun loadChat(cargoId: String) {
         if (requestedCargoId == cargoId && loadJob?.isActive == true) return
@@ -44,7 +47,9 @@ class ChatViewModel @Inject constructor(
                     messages = emptyList(),
                     currentUserId = null,
                     isLoading = true,
-                    error = null
+                    error = null,
+                    imageUrls = emptyMap(),
+                    failedImagePaths = emptySet()
                 )
             }
 
@@ -66,6 +71,10 @@ class ChatViewModel @Inject constructor(
 
                 chatRepository.observeMessages(conversation.id).collect { messages ->
                     _state.update { it.copy(messages = messages) }
+
+                    messages.mapNotNull { it.attachmentPath }
+                        .distinct()
+                        .forEach { ::loadAttachmentUrl }
                 }
             }catch (cancelled: CancellationException) {
                 throw cancelled
@@ -185,6 +194,30 @@ class ChatViewModel @Inject constructor(
         require(bytes.isNotEmpty()) { "The selected image is empty." }
 
         return SelectedChatImage(bytes, mimeType)
+    }
+
+    private fun loadAttachmentUrl(path: String) {
+        if (_state.value.imageUrls.containsKey(path)) return
+        if (!requestedImagePaths.add(path)) return
+
+        viewModelScope.launch {
+            chatRepository.getAttachmentUrl(path)
+                .onSuccess { url ->
+                    _state.update {
+                        it.copy(
+                            imageUrls = it.imageUrls + (path to url),
+                            failedImagePaths = it.failedImagePaths - path
+                        )
+                    }
+                }
+                .onFailure {
+                    _state.update {
+                        it.copy(failedImagePaths = it.failedImagePaths + path)
+                    }
+                }
+
+            requestedImagePaths.remove(path)
+        }
     }
 
     private data class SelectedChatImage(

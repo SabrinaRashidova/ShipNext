@@ -10,7 +10,9 @@ data class ChatUiState(
     val messageInput: String = "",
     val isLoading: Boolean = false,
     val isSending: Boolean = false,
-    val error: ChatUiError? = null
+    val error: ChatUiError? = null,
+    val imageUrls: Map<String, String> = emptyMap(),
+    val failedImagePaths: Set<String> = emptySet()
 )
 enum class ChatUiError {
     LOAD_FAILED,
