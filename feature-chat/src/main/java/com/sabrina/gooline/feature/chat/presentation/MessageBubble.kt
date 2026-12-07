@@ -13,6 +13,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -35,7 +36,19 @@ fun MessageBubble(
             Arrangement.Start
         }
     ) {
-        Column() {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth(0.78f)
+                .background(
+                    color = if (isMine) {
+                        MaterialTheme.colorScheme.primary
+                    } else {
+                        MaterialTheme.colorScheme.surfaceVariant
+                    },
+                    shape = RoundedCornerShape(18.dp)
+                )
+                .padding(8.dp)
+        ) {
             if (message.attachmentPath != null) {
                 if (imageUrl != null) {
                     AsyncImage(
@@ -58,7 +71,15 @@ fun MessageBubble(
             }
 
             message.body?.takeIf { it.isNotBlank() }?.let { caption ->
-                Text(text = caption)
+                Text(
+                    text = caption,
+                    modifier = Modifier.padding(top = 8.dp),
+                    color = if (isMine) {
+                        MaterialTheme.colorScheme.onPrimary
+                    } else {
+                        Color.White
+                    }
+                )
             }
         }
     }
