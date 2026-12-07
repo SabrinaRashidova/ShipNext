@@ -74,7 +74,7 @@ class ChatViewModel @Inject constructor(
 
                     messages.mapNotNull { it.attachmentPath }
                         .distinct()
-                        .forEach { ::loadAttachmentUrl }
+                        .forEach (::loadAttachmentUrl)
                 }
             }catch (cancelled: CancellationException) {
                 throw cancelled
