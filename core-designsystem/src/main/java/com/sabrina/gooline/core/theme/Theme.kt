@@ -66,7 +66,7 @@ fun GooLineTheme(
 
     MaterialTheme(
         colorScheme = GooLineColorScheme,
-        typography = Typography,
+        typography = GooLineTypography,
         content = content
     )
 }
