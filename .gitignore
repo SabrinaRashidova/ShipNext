@@ -7,3 +7,4 @@ build/reports/problems
 .gradle/vcs-1
 .gradle
 .gitignore
+**/build/
