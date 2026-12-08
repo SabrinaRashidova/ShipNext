@@ -5,6 +5,7 @@ plugins {
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.kotlin.serialization)
+    id("com.google.gms.google-services")
 //    alias(libs.plugins.hilt.android)
 //    alias(libs.plugins.ksp)
 
@@ -124,6 +125,11 @@ dependencies {
     testImplementation(libs.turbine)
     testImplementation(libs.kotlin.test)
     testImplementation(libs.mockwebserver)
+
+    // firebase
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.analytics)
+    implementation(libs.firebase.messaging)
 
     // modules
     implementation(project(":core-designsystem"))

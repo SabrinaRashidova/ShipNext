@@ -8,3 +8,6 @@ build/reports/problems
 .gradle
 .gitignore
 **/build/
+app/google-services.json
+app/src/demo/google-services.json
+app/src/production/google-services.json
