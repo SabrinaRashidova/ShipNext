@@ -6,6 +6,7 @@ import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Intent
 import android.os.Build
+import android.util.Log
 import androidx.annotation.RequiresPermission
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
@@ -13,8 +14,29 @@ import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
 import com.sabrina.gooline.MainActivity
 import com.sabrina.gooline.R
+import com.sabrina.gooline.notifications.domain.PushTokenRepository
+import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
+import javax.inject.Inject
 
+@AndroidEntryPoint
 class GoolineFirebaseMessagingService : FirebaseMessagingService() {
+
+    @Inject lateinit var pushTokenRepository: PushTokenRepository
+
+    override fun onRegistered(installationId: String) {
+        super.onRegistered(installationId)
+
+        CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
+            pushTokenRepository.registerCurrentInstallation(installationId)
+                .onFailure { error ->
+                    Log.e("FCM_DEBUG", "Could not save Firebase installation ID", error)
+                }
+        }
+    }
 
     @RequiresPermission(Manifest.permission.POST_NOTIFICATIONS)
     override fun onMessageReceived(message: RemoteMessage) {

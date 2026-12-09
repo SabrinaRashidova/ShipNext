@@ -217,15 +217,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun registerFcmTokenSignedUser() {
-        FirebaseMessaging.getInstance().token
-            .addOnSuccessListener { token->
-                lifecycleScope.launch {
-                    pushTokenRepository.registerCurrentToken(token)
-                        .onFailure { error->
-                            Log.e("FCM_DEBUG", "Could not save FCM token",error )
-                        }
-                }
-            }
+        FirebaseMessaging.getInstance().register()
             .addOnFailureListener { error->
                 Log.e("FCM_DEBUG", "Could not get FCM token", error)
             }
