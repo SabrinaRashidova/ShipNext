@@ -6,9 +6,7 @@ import io.github.jan.supabase.auth.auth
 import io.github.jan.supabase.postgrest.from
 import io.ktor.utils.io.CancellationException
 import javax.inject.Inject
-import javax.inject.Singleton
 
-@Singleton
 class SupabasePushTokenRepository @Inject constructor(
     private val supabaseClient: SupabaseClient
 ) : PushTokenRepository {

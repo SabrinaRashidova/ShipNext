@@ -56,11 +56,16 @@ import io.github.jan.supabase.auth.status.SessionStatus
 import kotlinx.coroutines.cancel
 import javax.inject.Inject
 import androidx.core.net.toUri
+import androidx.lifecycle.lifecycleScope
+import com.google.firebase.messaging.FirebaseMessaging
+import com.sabrina.gooline.notifications.domain.PushTokenRepository
+import kotlinx.coroutines.launch
 
 @AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
 
     @Inject lateinit var supabaseClient: SupabaseClient
+    @Inject lateinit var pushTokenRepository: PushTokenRepository
 
     @RequiresApi(Build.VERSION_CODES.O)
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -87,6 +92,7 @@ class MainActivity : AppCompatActivity() {
                                     )
 
                                     startRoute = MainGraph
+                                    registerFcmTokenSignedUser()
                                 }
                                 SessionStatus.Initializing -> {
                                     Log.d(
@@ -130,6 +136,8 @@ class MainActivity : AppCompatActivity() {
                             authNavGraph(
                                 navController = rootNavController,
                                 onAuthSuccess = {
+                                    registerFcmTokenSignedUser()
+
                                     rootNavController.navigate(MainGraph) {
                                         popUpTo<AuthGraph> { inclusive = true }
                                     }
@@ -207,6 +215,22 @@ class MainActivity : AppCompatActivity() {
             }
         }
     }
+
+    private fun registerFcmTokenSignedUser() {
+        FirebaseMessaging.getInstance().token
+            .addOnSuccessListener { token->
+                lifecycleScope.launch {
+                    pushTokenRepository.registerCurrentToken(token)
+                        .onFailure { error->
+                            Log.e("FCM_DEBUG", "Could not save FCM token",error )
+                        }
+                }
+            }
+            .addOnFailureListener { error->
+                Log.e("FCM_DEBUG", "Could not get FCM token", error)
+            }
+    }
+
 }
 
 @Composable
