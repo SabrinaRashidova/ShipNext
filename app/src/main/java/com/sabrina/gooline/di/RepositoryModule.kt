@@ -18,6 +18,8 @@ import com.sabrina.gooline.features.wallet.data.repository.WalletRepositoryImpl
 import com.sabrina.gooline.features.wallet.domain.repository.BankCardRepository
 import com.sabrina.gooline.features.wallet.domain.repository.WalletRepository
 import com.sabrina.gooline.features.wallet.domain.repository.TopUpCheckoutRepository
+import com.sabrina.gooline.notifications.data.SupabasePushTokenRepository
+import com.sabrina.gooline.notifications.domain.PushTokenRepository
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -83,6 +85,12 @@ abstract class RepositoryModule {
     abstract fun bindCargoIssueRepository(
         repository: SupabaseCargoIssueRepositoryImpl
     ): CargoIssueRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindPushTokenRepository(
+        pushTokenRepository: SupabasePushTokenRepository
+    ) : PushTokenRepository
 }
 
 
