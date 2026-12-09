@@ -222,5 +222,7 @@
 
     <string name="navigate_back">Back</string>
 
+    <string name="messages_channel_name">Messages</string>
+
 
 </resources>
