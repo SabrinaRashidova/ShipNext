@@ -5,6 +5,6 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class DevicePushTokenDto(
-    val token: String,
+    @SerialName("installation_id") val installationId: String,
     @SerialName("user_id") val userId: String
 )

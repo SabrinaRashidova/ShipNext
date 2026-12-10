@@ -10,17 +10,17 @@ import javax.inject.Inject
 class SupabasePushTokenRepository @Inject constructor(
     private val supabaseClient: SupabaseClient
 ) : PushTokenRepository {
-    override suspend fun registerCurrentToken(token: String): Result<Unit> {
+    override suspend fun registerCurrentInstallation(installationId: String): Result<Unit> {
         return try {
-            require(token.isNotBlank()) {"FCM token is empty"}
+            require(installationId.isNotBlank()) {"Firebase installation ID is empty"}
 
             val userId = supabaseClient.auth.currentUserOrNull()?.id
-                ?: error("A signed-in user required to register an FCM token")
+                ?: error("A signed-in user required to register an installation")
 
             supabaseClient
                 .from("device_push_tokens")
-                .upsert(DevicePushTokenDto(token = token, userId = userId)){
-                    onConflict = "token"
+                .upsert(DevicePushTokenDto(installationId = installationId, userId = userId)){
+                    onConflict = "installation_id"
                 }
             Result.success(Unit)
         }catch (cancellation: CancellationException){
