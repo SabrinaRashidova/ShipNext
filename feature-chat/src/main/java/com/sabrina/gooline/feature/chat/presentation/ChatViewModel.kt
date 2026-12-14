@@ -2,6 +2,7 @@ package com.sabrina.gooline.feature.chat.presentation
 
 import android.content.Context
 import android.net.Uri
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.sabrina.gooline.feature.chat.domain.repository.ChatRepository
@@ -65,12 +66,12 @@ class ChatViewModel @Inject constructor(
                     it.copy(
                         conversation = conversation,
                         currentUserId = userId,
-                        isLoading = false
+                        isLoading = true
                     )
                 }
 
                 chatRepository.observeMessages(conversation.id).collect { messages ->
-                    _state.update { it.copy(messages = messages) }
+                    _state.update { it.copy(messages = messages, isLoading = false) }
 
                     messages.mapNotNull { it.attachmentPath }
                         .distinct()
@@ -83,6 +84,41 @@ class ChatViewModel @Inject constructor(
                     it.copy(isLoading = false, error = ChatUiError.LOAD_FAILED)
                 }
             }
+        }
+    }
+
+    fun refreshMessages() {
+        val conversationId = _state.value.conversation?.id
+        if (conversationId == null) {
+            Log.w("ChatSync", "Refresh skipped: conversation is not loaded")
+            return
+        }
+
+        Log.d("ChatSync", "Refreshing messages")
+
+        viewModelScope.launch {
+            chatRepository.getMessages(conversationId)
+                .onSuccess { latestMessages->
+                    Log.d("ChatSync", "Refresh id $conversationId ")
+                    Log.d("ChatSync", "Refresh returned ${latestMessages.size} messages")
+                    _state.update { current->
+                        if (current.conversation?.id == conversationId){
+                            current.copy(messages = latestMessages, error = null)
+                        }else{
+                            current
+                        }
+                    }
+                }
+                .onFailure {error->
+                    Log.e("ChatSync", "Message refresh failed", error)
+                    _state.update { current->
+                        if (current.conversation?.id == conversationId) {
+                            current.copy(error = ChatUiError.LOAD_FAILED)
+                        } else {
+                            current
+                        }
+                    }
+                }
         }
     }
 

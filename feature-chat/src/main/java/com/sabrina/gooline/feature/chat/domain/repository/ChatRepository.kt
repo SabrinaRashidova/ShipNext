@@ -29,4 +29,6 @@ interface ChatRepository {
     ): Result<Unit>
 
     suspend fun getAttachmentUrl(path: String) : Result<String>
+
+    suspend fun getMessages(conversationId: String) : Result<List<ChatMessage>>
 }

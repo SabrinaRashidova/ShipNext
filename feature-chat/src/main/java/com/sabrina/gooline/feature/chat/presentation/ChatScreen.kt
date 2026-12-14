@@ -1,5 +1,6 @@
 package com.sabrina.gooline.feature.chat.presentation
 
+import android.util.Log
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -33,6 +34,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -49,6 +51,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import coil.compose.AsyncImage
 import com.sabrina.gooline.feature.chat.R
 import com.sabrina.gooline.feature.chat.domain.model.ChatMessage
@@ -63,6 +68,7 @@ fun ChatScreen(
     viewModel: ChatViewModel = hiltViewModel()
 ){
     val state by viewModel.state.collectAsState()
+    val lifecycleOwner = LocalLifecycleOwner.current
 
     var selectedImageUrl by remember { mutableStateOf<String?>(null) }
 
@@ -72,6 +78,20 @@ fun ChatScreen(
             uri?.let(viewModel::sendImage)
         }
     )
+
+    DisposableEffect(lifecycleOwner,viewModel) {
+        val observer = LifecycleEventObserver{_,event ->
+            if (event == Lifecycle.Event.ON_RESUME){
+                Log.d("ChatSync", "Chat screen resumed")
+                viewModel.refreshMessages()
+            }
+        }
+
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose {
+            lifecycleOwner.lifecycle.removeObserver(observer)
+        }
+    }
 
     LaunchedEffect(cargoId) {
         viewModel.loadChat(cargoId)

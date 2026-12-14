@@ -193,6 +193,11 @@ class SupabaseChatRepository @Inject constructor(
             .createSignedUrl(path = path, expiresIn = 60.minutes)
     }
 
+    override suspend fun getMessages(conversationId: String): Result<List<ChatMessage>> = resultOf{
+        require(conversationId.isNotBlank()) { "Conversation ID is required." }
+        loadMessages(conversationId)
+    }
+
     private suspend fun findConversation(
         cargoId: String
     ): ChatConversationDto? =
