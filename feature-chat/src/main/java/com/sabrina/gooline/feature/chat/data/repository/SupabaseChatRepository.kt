@@ -1,5 +1,6 @@
 package com.sabrina.gooline.feature.chat.data.repository
 
+import android.util.Log
 import com.sabrina.gooline.feature.chat.data.dto.CargoChatParticipantsDto
 import com.sabrina.gooline.feature.chat.data.dto.ChatConversationDto
 import com.sabrina.gooline.feature.chat.data.dto.ChatMessageDto
@@ -12,6 +13,7 @@ import com.sabrina.gooline.feature.chat.domain.model.ChatMessage
 import com.sabrina.gooline.feature.chat.domain.repository.ChatRepository
 import io.github.jan.supabase.SupabaseClient
 import io.github.jan.supabase.auth.auth
+import io.github.jan.supabase.auth.status.SessionStatus
 import io.github.jan.supabase.postgrest.from
 import io.github.jan.supabase.postgrest.query.Columns
 import io.github.jan.supabase.postgrest.query.Order
@@ -24,6 +26,7 @@ import io.github.jan.supabase.storage.storage
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.channelFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 import kotlin.coroutines.cancellation.CancellationException
@@ -32,7 +35,11 @@ import kotlin.time.Duration.Companion.minutes
 class SupabaseChatRepository @Inject constructor(
     private val supabaseClient: SupabaseClient
 ) : ChatRepository {
-    override suspend fun getCurrentUserId(): String? = supabaseClient.auth.currentUserOrNull()?.id
+    override suspend fun getCurrentUserId(): String?  {
+        val id = supabaseClient.auth.currentUserOrNull()?.id
+        Log.d("ChatSync", "getCurrentUserId:$id ")
+        return id
+    }
 
     override suspend fun getOrCreateConversation(cargoId: String): Result<ChatConversation> = resultOf {
         require(cargoId.isNotBlank()) {"Cargo ID is required."}
@@ -82,6 +89,8 @@ class SupabaseChatRepository @Inject constructor(
     }
 
     override fun observeMessages(conversationId: String): Flow<List<ChatMessage>> = channelFlow {
+        require(conversationId.isNotBlank()) {"Conversation ID is required."}
+       awaitSignedInUserId()
         val channel = supabaseClient.realtime.channel( "chat-messages-$conversationId")
         val inserts = channel.postgresChangeFlow<PostgresAction.Insert>(
             schema = "public"
@@ -195,7 +204,14 @@ class SupabaseChatRepository @Inject constructor(
 
     override suspend fun getMessages(conversationId: String): Result<List<ChatMessage>> = resultOf{
         require(conversationId.isNotBlank()) { "Conversation ID is required." }
-        loadMessages(conversationId)
+
+        val userId = awaitSignedInUserId()
+        Log.d("ChatSync", "getMessages userId=$userId conversationId=$conversationId")
+
+        val messages = loadMessages(conversationId)
+
+        Log.d("ChatSync", "getMessages count=${messages.size}")
+        messages
     }
 
     private suspend fun findConversation(
@@ -219,6 +235,21 @@ class SupabaseChatRepository @Inject constructor(
             }
             .decodeList<ChatMessageDto>()
             .map { it.toDomain() }
+
+
+    private suspend fun awaitSignedInUserId(): String {
+        val status = supabaseClient.auth.sessionStatus.first{
+            it !is SessionStatus.Initializing
+        }
+
+        check(status is SessionStatus.Authenticated) {
+            "Supabase session is not authenticated."
+        }
+
+        return supabaseClient.auth.currentUserOrNull()?.id
+            ?: error("Authenticated status has no current user.")
+    }
+
 
     private suspend fun <T> resultOf(
         block: suspend () -> T

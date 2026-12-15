@@ -60,14 +60,12 @@ abstract class RepositoryModule {
         walletRepositoryImpl: WalletRepositoryImpl
     ): WalletRepository
 
-    //  keep saved-card persistence independent from wallet balance and ledger operations.
     @Binds
     @Singleton
     abstract fun bindBankCardRepository(
         bankCardRepositoryImpl: BankCardRepositoryImpl
     ): BankCardRepository
 
-    //  keep checkout integration explicit and unavailable until a real provider is configured.
     @Binds
     @Singleton
     abstract fun bindTopUpCheckoutRepository(

@@ -12,6 +12,7 @@ import javax.inject.Singleton
 @Singleton
 class AuthRepositoryImpl @Inject constructor(
     private val supabaseClient: SupabaseClient,
+    private val rememberMeDataSource: RememberMeDataSource
 ) : AuthRepository {
     override suspend fun loginWithPhone(
         phone: String,
@@ -20,6 +21,8 @@ class AuthRepositoryImpl @Inject constructor(
     ): Result<Unit> {
         return try {
             val fullPhoneNumber = if (!phone.startsWith("+")) "+998$phone" else phone
+
+            rememberMeDataSource.setRememberMe(rememberMe)
 
             supabaseClient.auth.signInWith(Phone) {
                 this.phone = fullPhoneNumber

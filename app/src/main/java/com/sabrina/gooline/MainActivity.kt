@@ -108,17 +108,9 @@ class MainActivity : AppCompatActivity() {
 
                                     startRoute = AuthGraph
                                 }
-
-                                else -> {
-                                    Log.d(
-                                        "AUTH_DEBUG",
-                                        "Other auth state: $status"
-                                    )
+                                is SessionStatus.RefreshFailure -> {
+                                    Log.e("AUTH_DEBUG", "Session refresh failed")
                                 }
-                            }
-
-                            if (startRoute != null){
-                                this.cancel()
                             }
                         }
                     }
