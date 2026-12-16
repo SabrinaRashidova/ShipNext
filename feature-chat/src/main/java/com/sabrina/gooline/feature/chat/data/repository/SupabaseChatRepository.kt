@@ -99,8 +99,19 @@ class SupabaseChatRepository @Inject constructor(
             filter("conversation_id", FilterOperator.EQ, conversationId)
         }
 
-        val updatesJob = launch {
+        val updates = channel.postgresChangeFlow<PostgresAction.Update>(schema = "public"){
+            table = "chat_messages"
+            filter("conversation_id", FilterOperator.EQ, conversationId)
+        }
+
+        val insertsJob = launch {
             inserts.collect {
+                send(loadMessages(conversationId))
+            }
+        }
+
+        val messageUpdatesJob = launch {
+            updates.collect {
                 send(loadMessages(conversationId))
             }
         }
@@ -110,7 +121,8 @@ class SupabaseChatRepository @Inject constructor(
         send(loadMessages(conversationId))
 
         awaitClose {
-            updatesJob.cancel()
+            insertsJob.cancel()
+            messageUpdatesJob.cancel()
             launch {
                 supabaseClient.realtime.removeChannel(channel)
             }
