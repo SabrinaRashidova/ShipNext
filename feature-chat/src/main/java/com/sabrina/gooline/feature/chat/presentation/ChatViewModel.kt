@@ -288,11 +288,11 @@ class ChatViewModel @Inject constructor(
         }
     }
 
-    fun deleteMessage(messageId: String){
+    fun deleteMessage(messageId: String,attachmentPath: String?){
         val conversationId = _state.value.conversation?.id ?: return
 
         viewModelScope.launch {
-            chatRepository.deleteMessage(messageId)
+            chatRepository.deleteMessage(messageId,attachmentPath)
                 .onSuccess {
                     _state.update { current->
                         if (current.conversation?.id != conversationId){

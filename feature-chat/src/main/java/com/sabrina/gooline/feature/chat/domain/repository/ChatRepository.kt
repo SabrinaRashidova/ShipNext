@@ -34,5 +34,5 @@ interface ChatRepository {
 
     suspend fun editMessages(messageId: String,newBody: String) : Result<Unit>
 
-    suspend fun deleteMessage(messageId: String) : Result<Unit>
+    suspend fun deleteMessage(messageId: String,attachmentPath: String?) : Result<Unit>
 }

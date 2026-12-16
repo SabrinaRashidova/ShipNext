@@ -251,7 +251,7 @@ class SupabaseChatRepository @Inject constructor(
             }
     }
 
-    override suspend fun deleteMessage(messageId: String): Result<Unit> = resultOf{
+    override suspend fun deleteMessage(messageId: String,attachmentPath: String?): Result<Unit> = resultOf{
         val senderId = supabaseClient.auth.currentUserOrNull()?.id
             ?: error("Please sign in to delete a message.")
 
@@ -267,6 +267,20 @@ class SupabaseChatRepository @Inject constructor(
                     eq("sender_id",senderId)
                 }
             }
+        if (!attachmentPath.isNullOrBlank()) {
+            try {
+                supabaseClient.storage
+                    .from("chat-attachments")
+                    .delete(attachmentPath)
+            } catch (error: Exception) {
+                if (error is CancellationException) throw error
+                Log.e(
+                    "ChatSync",
+                    "Message was marked deleted, but attachment cleanup failed",
+                    error
+                )
+            }
+        }
     }
 
     private suspend fun findConversation(

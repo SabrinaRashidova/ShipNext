@@ -328,7 +328,7 @@ fun ChatScreen(
             confirmButton = {
                 TextButton(
                     onClick = {
-                        viewModel.deleteMessage(message.id)
+                        viewModel.deleteMessage(message.id,message.attachmentPath)
                         messageToDelete = null
                     }
                 ) {

@@ -43,7 +43,13 @@ fun MessageBubble(
 ) {
     var menuExpanded by remember(message.id) { mutableStateOf(false) }
 
-    val canManageMessage = isMine && !message.isDeleted && message.attachmentPath == null && !message.body.isNullOrBlank()
+    val canEditMessage =
+        isMine &&
+        !message.isDeleted &&
+        message.attachmentPath == null &&
+        !message.body.isNullOrBlank()
+
+    val canDeleteMessage = isMine && !message.isDeleted
 
     Row(
         modifier = Modifier.fillMaxWidth(),
@@ -65,7 +71,7 @@ fun MessageBubble(
                     shape = RoundedCornerShape(18.dp)
                 )
                 .combinedClickable(
-                    enabled = canManageMessage,
+                    enabled = canEditMessage ||  canDeleteMessage,
                     onClick = {},
                     onLongClick = { menuExpanded = true }
                 )
@@ -122,20 +128,24 @@ fun MessageBubble(
                 expanded = menuExpanded,
                 onDismissRequest = { menuExpanded = false}
             ) {
-                DropdownMenuItem(
-                    text = { Text("Edit") },
-                    onClick = {
-                        menuExpanded = false
-                        onEditClick()
-                    }
-                )
-                DropdownMenuItem(
-                    text = { Text("Delete") },
-                    onClick = {
-                        menuExpanded = false
-                        onDeleteClick()
-                    }
-                )
+                if (canEditMessage){
+                    DropdownMenuItem(
+                        text = { Text("Edit") },
+                        onClick = {
+                            menuExpanded = false
+                            onEditClick()
+                        }
+                    )
+                }
+                if (canDeleteMessage){
+                    DropdownMenuItem(
+                        text = { Text("Delete") },
+                        onClick = {
+                            menuExpanded = false
+                            onDeleteClick()
+                        }
+                    )
+                }
             }
         }
     }
