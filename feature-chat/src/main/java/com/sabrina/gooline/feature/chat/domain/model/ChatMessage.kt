@@ -6,5 +6,6 @@ data class ChatMessage(
     val senderId: String,
     val body: String?,
     val attachmentPath: String?,
-    val createdAt: String
+    val createdAt: String,
+    val isDeleted: Boolean = false
 )

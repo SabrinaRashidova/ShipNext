@@ -299,8 +299,13 @@ class ChatViewModel @Inject constructor(
                             current
                         }else{
                             current.copy(
-                                messages = current.messages.filterNot { it.id == messageId },
-                                error = null
+                                messages =  current.messages.map { message ->
+                                    if (message.id == messageId) {
+                                        message.copy(body = null, isDeleted = true)
+                                    } else {
+                                        message
+                                    }
+                                }
                             )
                         }
                     }

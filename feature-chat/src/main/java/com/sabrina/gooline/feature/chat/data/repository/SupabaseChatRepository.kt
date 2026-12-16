@@ -259,7 +259,9 @@ class SupabaseChatRepository @Inject constructor(
 
         supabaseClient
             .from("chat_messages")
-            .delete {
+            .update({
+                set("is_deleted",true)
+            }) {
                 filter {
                     eq("id",messageId)
                     eq("sender_id",senderId)

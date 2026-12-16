@@ -22,7 +22,9 @@ data class ChatMessageDto(
     @SerialName("sender_id") val senderId: String,
     val body: String?,
     @SerialName("attachment_path") val attachmentPath: String? = null,
-    @SerialName("created_at") val createdAt: String
+    @SerialName("created_at") val createdAt: String,
+    @SerialName("is_deleted")
+    val isDeleted: Boolean = false
 )
 
 @Serializable
@@ -67,4 +69,5 @@ fun ChatMessageDto.toDomain() = ChatMessage(
     body = body,
     attachmentPath = attachmentPath,
     createdAt = createdAt,
+    isDeleted = isDeleted
 )

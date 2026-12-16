@@ -43,7 +43,7 @@ fun MessageBubble(
 ) {
     var menuExpanded by remember(message.id) { mutableStateOf(false) }
 
-    val canManageMessage = isMine && message.attachmentPath == null && !message.body.isNullOrBlank()
+    val canManageMessage = isMine && !message.isDeleted && message.attachmentPath == null && !message.body.isNullOrBlank()
 
     Row(
         modifier = Modifier.fillMaxWidth(),
@@ -71,40 +71,51 @@ fun MessageBubble(
                 )
                 .padding(8.dp)
         ) {
-            if (message.attachmentPath != null) {
-                if (imageUrl != null) {
-                    AsyncImage(
-                        model = imageUrl,
-                        contentDescription = stringResource(R.string.chat_image_description),
-                        contentScale = ContentScale.Crop,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(200.dp)
-                            .clip(RoundedCornerShape(12.dp))
-                            .clickable(enabled = true){
-                                imageUrl.let(onImageClick)
-                            }
-                    )
-                } else {
-                    Text(
-                        text = stringResource(
-                            if (imageLoadFailed) R.string.chat_image_load_failed
-                            else R.string.chat_photo_message
-                        )
-                    )
-                }
-            }
-
-            message.body?.takeIf { it.isNotBlank() }?.let { caption ->
+            if (message.isDeleted){
                 Text(
-                    text = caption,
-                    modifier = Modifier.padding(top = 8.dp),
+                    text = "This message was deleted",
                     color = if (isMine) {
                         MaterialTheme.colorScheme.onPrimary
                     } else {
                         Color.White
                     }
                 )
+            }else{
+                if (message.attachmentPath != null) {
+                    if (imageUrl != null) {
+                        AsyncImage(
+                            model = imageUrl,
+                            contentDescription = stringResource(R.string.chat_image_description),
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(200.dp)
+                                .clip(RoundedCornerShape(12.dp))
+                                .clickable(enabled = true){
+                                    onImageClick(imageUrl)
+                                }
+                        )
+                    } else {
+                        Text(
+                            text = stringResource(
+                                if (imageLoadFailed) R.string.chat_image_load_failed
+                                else R.string.chat_photo_message
+                            )
+                        )
+                    }
+                }
+
+                message.body?.takeIf { it.isNotBlank() }?.let { caption ->
+                    Text(
+                        text = caption,
+                        modifier = Modifier.padding(top = 8.dp),
+                        color = if (isMine) {
+                            MaterialTheme.colorScheme.onPrimary
+                        } else {
+                            Color.White
+                        }
+                    )
+                }
             }
 
             DropdownMenu(
