@@ -31,4 +31,8 @@ interface ChatRepository {
     suspend fun getAttachmentUrl(path: String) : Result<String>
 
     suspend fun getMessages(conversationId: String) : Result<List<ChatMessage>>
+
+    suspend fun editMessages(messageId: String,newBody: String) : Result<Unit>
+
+    suspend fun deleteMessage(messageId: String) : Result<Unit>
 }

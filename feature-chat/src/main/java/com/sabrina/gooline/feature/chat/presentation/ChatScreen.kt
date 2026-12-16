@@ -24,6 +24,7 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.Send
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Call
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -32,6 +33,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -80,6 +82,13 @@ fun ChatScreen(
     val listState = rememberLazyListState()
 
     var selectedImageUrl by remember { mutableStateOf<String?>(null) }
+
+    var messageToEdit by remember { mutableStateOf<ChatMessage?>(null) }
+    var messageToDelete by remember { mutableStateOf<ChatMessage?>(null) }
+
+    var editText by remember(messageToEdit?.id) {
+        mutableStateOf(messageToEdit?.body.orEmpty())
+    }
 
     val imagePicker = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.PickVisualMedia(),
@@ -182,8 +191,9 @@ fun ChatScreen(
                 OutlinedTextField(
                     value = state.messageInput,
                     onValueChange = viewModel::onMessageInputChange,
-                    modifier = Modifier.weight(1f)
-                        .onPreviewKeyEvent{event ->
+                    modifier = Modifier
+                        .weight(1f)
+                        .onPreviewKeyEvent { event ->
                             if (
                                 event.key == Key.Enter &&
                                 event.type == KeyEventType.KeyDown &&
@@ -270,12 +280,67 @@ fun ChatScreen(
                             isMine = message.senderId == state.currentUserId,
                             imageUrl = message.attachmentPath?.let(state.imageUrls::get),
                             imageLoadFailed = message.attachmentPath in state.failedImagePaths,
-                            onImageClick = { url -> selectedImageUrl = url }
+                            onImageClick = { url -> selectedImageUrl = url },
+                            onEditClick = { messageToEdit = message},
+                            onDeleteClick = { messageToDelete = message }
                         )
                     }
                 }
             }
         }
+    }
+
+    messageToEdit?.let { message ->
+        AlertDialog(
+            onDismissRequest = { messageToEdit = null},
+            title = { Text("Edit message")},
+            text = {
+                OutlinedTextField(
+                    value = editText,
+                    onValueChange = { editText = it },
+                    maxLines = 4
+                )
+            },
+            confirmButton = {
+                TextButton(
+                    enabled = editText.isNotBlank(),
+                    onClick = {
+                        viewModel.editMessage(message.id, editText)
+                        messageToEdit = null
+                    }
+                ) {
+                    Text("Save")
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { messageToEdit = null }) {
+                    Text("Cancel")
+                }
+            }
+        )
+    }
+
+    messageToDelete?.let { message ->
+        AlertDialog(
+            onDismissRequest = { messageToDelete = null },
+            title = { Text("Delete message?") },
+            text = { Text("This message will be deleted for both participants.") },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        viewModel.deleteMessage(message.id)
+                        messageToDelete = null
+                    }
+                ) {
+                    Text("Delete")
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { messageToDelete = null }) {
+                    Text("Cancel")
+                }
+            }
+        )
     }
 
     selectedImageUrl?.let { url ->

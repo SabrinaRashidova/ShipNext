@@ -261,7 +261,53 @@ class ChatViewModel @Inject constructor(
         val mimeType: String
     )
 
-    fun clearError() {
-        _state.update { it.copy(error = null) }
+    fun editMessage(messageId: String,newBody: String){
+        val conversationId = _state.value.conversation?.id ?: return
+        val body = newBody.trim()
+
+        viewModelScope.launch {
+            chatRepository.editMessages(messageId,body)
+                .onSuccess {
+                    _state.update { current->
+                        if (current.conversation?.id != conversationId) {
+                            current
+                        } else {
+                            current.copy(
+                                messages = current.messages.map { message ->
+                                    if (message.id == messageId) message.copy(body = body)
+                                    else message
+                                },
+                                error = null
+                            )
+                        }
+                    }
+                }
+                .onFailure {
+                    _state.update { it.copy(error = ChatUiError.SEND_FAILED) }
+                }
+        }
+    }
+
+    fun deleteMessage(messageId: String){
+        val conversationId = _state.value.conversation?.id ?: return
+
+        viewModelScope.launch {
+            chatRepository.deleteMessage(messageId)
+                .onSuccess {
+                    _state.update { current->
+                        if (current.conversation?.id != conversationId){
+                            current
+                        }else{
+                            current.copy(
+                                messages = current.messages.filterNot { it.id == messageId },
+                                error = null
+                            )
+                        }
+                    }
+                }
+                .onFailure {
+                    _state.update { it.copy(error = ChatUiError.SEND_FAILED) }
+                }
+        }
     }
 }

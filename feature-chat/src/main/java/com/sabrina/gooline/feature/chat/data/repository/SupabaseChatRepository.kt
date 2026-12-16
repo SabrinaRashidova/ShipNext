@@ -215,6 +215,46 @@ class SupabaseChatRepository @Inject constructor(
         messages
     }
 
+    override suspend fun editMessages(
+        messageId: String,
+        newBody: String,
+    ): Result<Unit> =  resultOf{
+        val senderId = supabaseClient.auth.currentUserOrNull()?.id
+            ?: error("Please sign in to edit a message.")
+
+        val body = newBody.trim()
+        require(messageId.isNotBlank()) {"Message ID is required."}
+        require(body.isNotEmpty()) {"Message cannot be empty"}
+        require(body.length <= 4000) {"Message is too long"}
+
+        supabaseClient
+            .from("chat_messages")
+            .update({
+                set("body",body)
+            }){
+                filter {
+                    eq("id", messageId)
+                    eq("sender_id", senderId)
+                }
+            }
+    }
+
+    override suspend fun deleteMessage(messageId: String): Result<Unit> = resultOf{
+        val senderId = supabaseClient.auth.currentUserOrNull()?.id
+            ?: error("Please sign in to delete a message.")
+
+        require(messageId.isNotBlank()) {"Message ID is required."}
+
+        supabaseClient
+            .from("chat_messages")
+            .delete {
+                filter {
+                    eq("id",messageId)
+                    eq("sender_id",senderId)
+                }
+            }
+    }
+
     private suspend fun findConversation(
         cargoId: String
     ): ChatConversationDto? =
