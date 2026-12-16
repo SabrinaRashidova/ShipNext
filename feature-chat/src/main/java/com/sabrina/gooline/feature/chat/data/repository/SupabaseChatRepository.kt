@@ -105,6 +105,7 @@ class SupabaseChatRepository @Inject constructor(
             }
         }
 
+        send(loadMessages(conversationId))
         channel.subscribe(blockUntilSubscribed = true)
         send(loadMessages(conversationId))
 

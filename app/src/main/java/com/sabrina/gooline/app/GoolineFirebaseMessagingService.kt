@@ -50,10 +50,16 @@ class GoolineFirebaseMessagingService : FirebaseMessagingService() {
 
         createNotificationChannel()
 
-        val openAppIntent = Intent(this, MainActivity::class.java)
+        val openAppIntent = Intent(this, MainActivity::class.java).apply {
+            message.data["cargo_id"]?.let { cargoId->
+                putExtra(MainActivity.EXTRA_CHAT_CARGO_ID,cargoId)
+            }
+        }
+
+        val notificationId = message.messageId?.hashCode() ?: System.currentTimeMillis().toInt()
         val pendingIntent = PendingIntent.getActivity(
             this,
-            0,
+            notificationId,
             openAppIntent,
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_MUTABLE
         )
@@ -68,7 +74,7 @@ class GoolineFirebaseMessagingService : FirebaseMessagingService() {
             .build()
 
         NotificationManagerCompat.from(this)
-            .notify(message.messageId?.hashCode() ?: System.currentTimeMillis().toInt(),notification)
+            .notify(notificationId,notification)
     }
 
     private fun createNotificationChannel(){

@@ -67,9 +67,13 @@ class MainActivity : AppCompatActivity() {
     @Inject lateinit var supabaseClient: SupabaseClient
     @Inject lateinit var pushTokenRepository: PushTokenRepository
 
+    private val pendingChatCargoId = mutableStateOf<String?>(null)
+
     @RequiresApi(Build.VERSION_CODES.O)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        pendingChatCargoId.value = cargoIdFromIntent(intent)
 
         setContent {
             GooLineTheme {
@@ -112,6 +116,16 @@ class MainActivity : AppCompatActivity() {
                                     Log.e("AUTH_DEBUG", "Session refresh failed")
                                 }
                             }
+                        }
+                    }
+
+                    LaunchedEffect(startRoute,pendingChatCargoId.value) {
+                        val cargoId = pendingChatCargoId.value
+                        if (startRoute == MainGraph && !cargoId.isNullOrBlank()){
+                            rootNavController.navigate(ChatRoute(cargoId)){
+                                launchSingleTop = true
+                            }
+                            pendingChatCargoId.value = null
                         }
                     }
 
@@ -208,11 +222,24 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    companion object {
+        const val EXTRA_CHAT_CARGO_ID = "com.sabrina.gooline.extra.CHAT_CARGO_ID"
+    }
+
+    private fun cargoIdFromIntent(intent: Intent?): String? =
+        intent?.getStringExtra(EXTRA_CHAT_CARGO_ID) ?: intent?.getStringExtra("cargo_id")
+
     private fun registerFcmTokenSignedUser() {
         FirebaseMessaging.getInstance().register()
             .addOnFailureListener { error->
                 Log.e("FCM_DEBUG", "Could not get FCM token", error)
             }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        pendingChatCargoId.value = cargoIdFromIntent(intent)
     }
 
 }
