@@ -31,7 +31,6 @@ import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import com.sabrina.gooline.feature.chat.R
 import com.sabrina.gooline.feature.chat.domain.model.ChatMessage
-import java.time.Instant
 import java.time.OffsetDateTime
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -47,7 +46,8 @@ fun MessageBubble(
     imageLoadFailed: Boolean,
     onImageClick: (String) -> Unit,
     onEditClick: () -> Unit,
-    onDeleteClick: () -> Unit
+    onDeleteClick: () -> Unit,
+    isSeen: Boolean = false
 ) {
     var menuExpanded by remember(message.id) { mutableStateOf(false) }
 
@@ -142,6 +142,15 @@ fun MessageBubble(
                     Color.White.copy(alpha = 0.7f)
                 }
             )
+
+            if (isMine) {
+                Text(
+                    text = if (isSeen) "Seen" else "Unseen",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.7f),
+                    modifier = Modifier.align(Alignment.End)
+                )
+            }
 
             DropdownMenu(
                 expanded = menuExpanded,

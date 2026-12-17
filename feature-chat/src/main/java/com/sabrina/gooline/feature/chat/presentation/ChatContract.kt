@@ -2,6 +2,7 @@ package com.sabrina.gooline.feature.chat.presentation
 
 import com.sabrina.gooline.feature.chat.domain.model.ChatConversation
 import com.sabrina.gooline.feature.chat.domain.model.ChatMessage
+import com.sabrina.gooline.feature.chat.domain.model.ChatReadCursor
 
 data class ChatUiState(
     val conversation: ChatConversation? = null,
@@ -12,7 +13,8 @@ data class ChatUiState(
     val isSending: Boolean = false,
     val error: ChatUiError? = null,
     val imageUrls: Map<String, String> = emptyMap(),
-    val failedImagePaths: Set<String> = emptySet()
+    val failedImagePaths: Set<String> = emptySet(),
+    val readCursors: List<ChatReadCursor> = emptyList()
 )
 enum class ChatUiError {
     LOAD_FAILED,

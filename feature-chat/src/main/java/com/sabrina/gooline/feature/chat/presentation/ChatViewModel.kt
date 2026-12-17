@@ -70,8 +70,22 @@ class ChatViewModel @Inject constructor(
                     )
                 }
 
+                launch {
+                    chatRepository.observeReadCursors(conversation.id).collect { cursors ->
+                        _state.update { current->
+                            if (current.conversation?.id == conversation.id) {
+                                current.copy(readCursors = cursors)
+                            } else {
+                                current
+                            }
+                        }
+                    }
+                }
+
                 chatRepository.observeMessages(conversation.id).collect { messages ->
                     _state.update { it.copy(messages = messages, isLoading = false) }
+
+                    markCurrentMessagesRead()
 
                     messages.mapNotNull { it.attachmentPath }
                         .distinct()
@@ -99,8 +113,6 @@ class ChatViewModel @Inject constructor(
         viewModelScope.launch {
             chatRepository.getMessages(conversationId)
                 .onSuccess { latestMessages->
-                    Log.d("ChatSync", "Refresh id $conversationId ")
-                    Log.d("ChatSync", "Refresh returned ${latestMessages.size} messages")
                     _state.update { current->
                         if (current.conversation?.id == conversationId){
                             current.copy(messages = latestMessages, error = null)
@@ -108,6 +120,7 @@ class ChatViewModel @Inject constructor(
                             current
                         }
                     }
+                    markCurrentMessagesRead()
                 }
                 .onFailure {error->
                     Log.e("ChatSync", "Message refresh failed", error)
@@ -312,6 +325,19 @@ class ChatViewModel @Inject constructor(
                 }
                 .onFailure {
                     _state.update { it.copy(error = ChatUiError.SEND_FAILED) }
+                }
+        }
+    }
+
+    fun markCurrentMessagesRead() {
+        val current = _state.value
+        val conversationId = current.conversation?.id ?: return
+        val latestMessageTime = current.messages.lastOrNull()?.createdAt ?: return
+
+        viewModelScope.launch {
+            chatRepository.markConversationRead(conversationId, latestMessageTime)
+                .onFailure { error ->
+                    Log.e("ChatSync", "Could not mark conversation read", error)
                 }
         }
     }

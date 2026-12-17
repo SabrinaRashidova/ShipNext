@@ -66,6 +66,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import coil.compose.AsyncImage
 import com.sabrina.gooline.feature.chat.R
 import com.sabrina.gooline.feature.chat.domain.model.ChatMessage
+import java.time.OffsetDateTime
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -275,6 +276,16 @@ fun ChatScreen(
                         items = state.messages,
                         key = ChatMessage::id
                     ) { message ->
+                        val isMine = message.senderId == state.currentUserId
+                        val otherReadAt = state.readCursors
+                            .firstOrNull { it.userId != state.currentUserId }
+                            ?.lastReadAt
+
+                        val isSeen = isMine && otherReadAt != null && runCatching {
+                            OffsetDateTime.parse(otherReadAt).toInstant() >=
+                                    OffsetDateTime.parse(message.createdAt).toInstant()
+                        }.getOrDefault(false)
+
                         MessageBubble(
                             message = message,
                             isMine = message.senderId == state.currentUserId,
@@ -282,7 +293,8 @@ fun ChatScreen(
                             imageLoadFailed = message.attachmentPath in state.failedImagePaths,
                             onImageClick = { url -> selectedImageUrl = url },
                             onEditClick = { messageToEdit = message},
-                            onDeleteClick = { messageToDelete = message }
+                            onDeleteClick = { messageToDelete = message },
+                            isSeen = isSeen
                         )
                     }
                 }

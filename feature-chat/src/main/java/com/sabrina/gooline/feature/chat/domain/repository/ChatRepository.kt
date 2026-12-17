@@ -2,19 +2,23 @@ package com.sabrina.gooline.feature.chat.domain.repository
 
 import com.sabrina.gooline.feature.chat.domain.model.ChatConversation
 import com.sabrina.gooline.feature.chat.domain.model.ChatMessage
+import com.sabrina.gooline.feature.chat.domain.model.ChatReadCursor
 import kotlinx.coroutines.flow.Flow
 
 interface ChatRepository {
+
+
+    fun observeMessages(
+        conversationId: String
+    ): Flow<List<ChatMessage>>
+
+    fun observeReadCursors(conversationId: String): Flow<List<ChatReadCursor>>
 
     suspend fun getCurrentUserId(): String?
 
     suspend fun getOrCreateConversation(
         cargoId: String
     ): Result<ChatConversation>
-
-    fun observeMessages(
-        conversationId: String
-    ): Flow<List<ChatMessage>>
 
     suspend fun sendMessage(
         conversationId: String,
@@ -35,4 +39,9 @@ interface ChatRepository {
     suspend fun editMessages(messageId: String,newBody: String) : Result<Unit>
 
     suspend fun deleteMessage(messageId: String,attachmentPath: String?) : Result<Unit>
+
+    suspend fun markConversationRead(
+        conversationId: String,
+        lastReadAt: String
+    ): Result<Unit>
 }

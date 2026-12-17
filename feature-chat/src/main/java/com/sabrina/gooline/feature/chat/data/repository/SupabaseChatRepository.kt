@@ -5,11 +5,13 @@ import com.sabrina.gooline.feature.chat.data.dto.CargoChatParticipantsDto
 import com.sabrina.gooline.feature.chat.data.dto.ChatConversationDto
 import com.sabrina.gooline.feature.chat.data.dto.ChatMessageDto
 import com.sabrina.gooline.feature.chat.data.dto.ChatParticipantsDto
+import com.sabrina.gooline.feature.chat.data.dto.ChatReadCursorDto
 import com.sabrina.gooline.feature.chat.data.dto.CreateChatConversationDto
 import com.sabrina.gooline.feature.chat.data.dto.CreateChatMessageDto
 import com.sabrina.gooline.feature.chat.data.dto.toDomain
 import com.sabrina.gooline.feature.chat.domain.model.ChatConversation
 import com.sabrina.gooline.feature.chat.domain.model.ChatMessage
+import com.sabrina.gooline.feature.chat.domain.model.ChatReadCursor
 import com.sabrina.gooline.feature.chat.domain.repository.ChatRepository
 import io.github.jan.supabase.SupabaseClient
 import io.github.jan.supabase.auth.auth
@@ -126,6 +128,44 @@ class SupabaseChatRepository @Inject constructor(
             launch {
                 supabaseClient.realtime.removeChannel(channel)
             }
+        }
+    }
+
+    override fun observeReadCursors(conversationId: String): Flow<List<ChatReadCursor>> = channelFlow {
+        require(conversationId.isNotBlank()) { "Conversation ID is required." }
+        awaitSignedInUserId()
+
+        val channel = supabaseClient.realtime.channel("chat-read-cursors-$conversationId")
+
+        val inserts = channel.postgresChangeFlow<PostgresAction.Insert>(
+            schema = "public"
+        ){
+            table = "chat_conversation_reads"
+            filter("conversation_id", FilterOperator.EQ, conversationId)
+        }
+
+        val updates = channel.postgresChangeFlow<PostgresAction.Update>(
+            schema = "public"
+        ){
+            table = "chat_conversation_reads"
+            filter("conversation_id", FilterOperator.EQ, conversationId)
+        }
+
+        val insertJob = launch {
+            inserts.collect { send(loadReadCursors(conversationId)) }
+        }
+        val updateJob = launch {
+            updates.collect { send(loadReadCursors(conversationId)) }
+        }
+
+        send(loadReadCursors(conversationId))
+        channel.subscribe(blockUntilSubscribed = true)
+        send(loadReadCursors(conversationId))
+
+        awaitClose {
+            insertJob.cancel()
+            updateJob.cancel()
+            launch { supabaseClient.realtime.removeChannel(channel) }
         }
     }
 
@@ -283,6 +323,30 @@ class SupabaseChatRepository @Inject constructor(
         }
     }
 
+    override suspend fun markConversationRead(
+        conversationId: String,
+        lastReadAt: String,
+    ): Result<Unit> = resultOf{
+        require(conversationId.isNotBlank()) { "Conversation ID is required." }
+        require(lastReadAt.isNotBlank()) {"Read timestamp is required."}
+
+        val userId = awaitSignedInUserId()
+
+        supabaseClient
+            .from("chat_conversation_reads")
+            .upsert(
+                listOf(
+                    ChatReadCursorDto(
+                        conversationId = conversationId,
+                        userId = userId,
+                        lastReadAt = lastReadAt
+                    )
+                )
+            ){
+                onConflict = "conversation_id,user_id"
+            }
+    }
+
     private suspend fun findConversation(
         cargoId: String
     ): ChatConversationDto? =
@@ -348,4 +412,15 @@ class SupabaseChatRepository @Inject constructor(
             otherParticipantPhone = profile?.phone
         )
     }
+
+    private suspend fun loadReadCursors(
+        conversationId: String
+    ): List<ChatReadCursor> =
+        supabaseClient
+            .from("chat_conversation_reads")
+            .select {
+                filter { eq("conversation_id", conversationId) }
+            }
+            .decodeList<ChatReadCursorDto>()
+            .map { it.toDomain() }
 }
