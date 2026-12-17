@@ -1,5 +1,6 @@
 package com.sabrina.gooline.feature.chat.presentation
 
+import android.util.Log
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -20,6 +21,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
@@ -29,6 +31,12 @@ import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import com.sabrina.gooline.feature.chat.R
 import com.sabrina.gooline.feature.chat.domain.model.ChatMessage
+import java.time.Instant
+import java.time.OffsetDateTime
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
+import java.util.Locale
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -124,6 +132,17 @@ fun MessageBubble(
                 }
             }
 
+            Text(
+                text = formatMessageTime(message.createdAt),
+                modifier = Modifier.align(Alignment.End),
+                style = MaterialTheme.typography.labelSmall,
+                color = if (isMine) {
+                    MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.7f)
+                } else {
+                    Color.White.copy(alpha = 0.7f)
+                }
+            )
+
             DropdownMenu(
                 expanded = menuExpanded,
                 onDismissRequest = { menuExpanded = false}
@@ -150,3 +169,14 @@ fun MessageBubble(
         }
     }
 }
+
+private fun formatMessageTime(createdAt: String): String = runCatching {
+    val instant = OffsetDateTime.parse(createdAt).toInstant()
+    DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT)
+        .withLocale(Locale.getDefault())
+        .withZone(ZoneId.systemDefault())
+        .format(instant)
+}.onFailure { error->
+    Log.e("ChatTime", "Could not parse createdAt: $createdAt", error)
+}
+    .getOrDefault("")
