@@ -2,6 +2,7 @@ package com.sabrina.gooline.feature.chat.data.dto
 
 import com.sabrina.gooline.feature.chat.domain.model.ChatConversation
 import com.sabrina.gooline.feature.chat.domain.model.ChatMessage
+import com.sabrina.gooline.feature.chat.domain.model.ChatReadCursor
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
@@ -54,6 +55,13 @@ data class ChatParticipantsDto(
     val phone: String? = null
 )
 
+@Serializable
+data class ChatReadCursorDto(
+    @SerialName("conversation_id") val conversationId: String,
+    @SerialName("user_id") val userId: String,
+    @SerialName("last_read_at") val lastReadAt: String
+)
+
 fun ChatConversationDto.toDomain() = ChatConversation(
     id = id,
     cargoId = cargoId,
@@ -70,4 +78,10 @@ fun ChatMessageDto.toDomain() = ChatMessage(
     attachmentPath = attachmentPath,
     createdAt = createdAt,
     isDeleted = isDeleted
+)
+
+fun ChatReadCursorDto.toDomain() = ChatReadCursor(
+    conversationId = conversationId,
+    userId = userId,
+    lastReadAt = lastReadAt
 )
