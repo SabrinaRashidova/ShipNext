@@ -44,4 +44,6 @@ interface ChatRepository {
         conversationId: String,
         lastReadAt: String
     ): Result<Unit>
+
+    suspend fun getMyConversations(): Result<List<ChatConversation>>
 }

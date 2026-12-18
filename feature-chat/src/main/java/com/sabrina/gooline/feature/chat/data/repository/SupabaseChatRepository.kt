@@ -37,6 +37,9 @@ import kotlin.time.Duration.Companion.minutes
 class SupabaseChatRepository @Inject constructor(
     private val supabaseClient: SupabaseClient
 ) : ChatRepository {
+
+    val chatConversations = "chat_conversations"
+
     override suspend fun getCurrentUserId(): String?  {
         val id = supabaseClient.auth.currentUserOrNull()?.id
         Log.d("ChatSync", "getCurrentUserId:$id ")
@@ -345,6 +348,28 @@ class SupabaseChatRepository @Inject constructor(
             ){
                 onConflict = "conversation_id,user_id"
             }
+    }
+
+    override suspend fun getMyConversations(): Result<List<ChatConversation>> = resultOf{
+        val userId = awaitSignedInUserId()
+
+        val asClient = supabaseClient
+            .from(chatConversations)
+            .select {
+                filter { eq("client_id",userId) }
+            }
+            .decodeList<ChatConversationDto>()
+
+        val asDriver = supabaseClient
+            .from(chatConversations)
+            .select {
+                filter { eq("driver_id", userId) }
+            }
+            .decodeList<ChatConversationDto>()
+
+        (asClient + asDriver)
+            .distinctBy { it.id }
+            .map { it.toDomainFor(userId) }
     }
 
     private suspend fun findConversation(
