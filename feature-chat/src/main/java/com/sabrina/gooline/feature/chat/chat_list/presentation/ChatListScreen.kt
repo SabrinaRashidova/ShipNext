@@ -9,7 +9,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -79,7 +81,7 @@ fun ChatListScreen(
             LazyColumn(
                 modifier = modifier.fillMaxSize()
             ) {
-                items(items = state.conversations, key = {it.id}){conversation->
+                itemsIndexed(items = state.conversations, key = {_,conversation -> conversation.id}){index,conversation->
                     ListItem(
                         headlineContent = {
                             Text(
@@ -95,6 +97,12 @@ fun ChatListScreen(
                                 onConversationClick(conversation.cargoId)
                             }
                     )
+
+                    if (index < state.conversations.lastIndex){
+                        HorizontalDivider(
+                            modifier = Modifier.padding(start = 16.dp)
+                        )
+                    }
                 }
             }
         }
