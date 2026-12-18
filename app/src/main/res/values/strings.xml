@@ -6,6 +6,7 @@
     <string name="nav_process">Jarayon</string>
     <string name="nav_wallet">Hamyon</string>
     <string name="nav_profile">Profil</string>
+    <string name="nav_chats">Chatlar</string>
 
     <!-- Orders screen -->
     <string name="orders_connection_error">Ulanishda xatolik yuz berdi</string>

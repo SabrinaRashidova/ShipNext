@@ -58,11 +58,13 @@ import com.sabrina.gooline.navigation.ProfileRoute
 import com.sabrina.gooline.navigation.SettingsRoute
 import com.sabrina.gooline.navigation.TopUpRoute
 import com.sabrina.gooline.navigation.WalletRoute
+import androidx.core.net.toUri
+import com.sabrina.gooline.navigation.ChatListRoute
 
 @RequiresApi(Build.VERSION_CODES.O)
 @Composable
 fun MainScreen(
-    rootNavController: NavHostController
+    rootNavController: NavHostController,
 ) {
     val bottomNavController = rememberNavController()
     val items = listOf(
@@ -75,7 +77,6 @@ fun MainScreen(
     val ordersViewModel: OrdersViewModel = hiltViewModel()
     val walletViewModel: WalletViewModel = hiltViewModel()
 
-    val uriHandler = LocalUriHandler.current
     val context = LocalContext.current
 
     Scaffold(
@@ -163,7 +164,7 @@ fun MainScreen(
                     onContactOperatorClick = {
                         val intent = Intent(
                             Intent.ACTION_VIEW,
-                            Uri.parse("https://t.me/rrr_s_r")
+                            "https://t.me/de_rinaa".toUri()
                         )
 
                         try {
@@ -178,6 +179,11 @@ fun MainScreen(
                     }
                 )
             }
+
+            composable<ChatListRoute> {
+                Text(text = stringResource(R.string.nav_chats))
+            }
+
             composable<ProfileRoute>{
                 ProfileScreen(
                     onNavigateToMyCargo = {

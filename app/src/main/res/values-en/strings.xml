@@ -23,6 +23,7 @@
     <string name="nav_process">In progress</string>
     <string name="nav_wallet">Wallet</string>
     <string name="nav_profile">Profile</string>
+    <string name="nav_chats">Chats</string>
     <string name="issue_reported_success">Issue reported successfully</string>
     <string name="direction_heading_format">Route to %1$s</string>
     <string name="timeline_default_location_note">Passing through Jizzakh Region</string>

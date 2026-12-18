@@ -23,6 +23,7 @@
     <string name="nav_process">В пути</string>
     <string name="nav_wallet">Кошелёк</string>
     <string name="nav_profile">Профиль</string>
+    <string name="nav_chats">Чаты</string>
     <string name="issue_reported_success">Проблема успешно отправлена</string>
 
     <string name="direction_heading_format">Маршрут: %1$s</string>
