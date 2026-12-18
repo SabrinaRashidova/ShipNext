@@ -4,6 +4,7 @@ import android.util.Log
 import com.sabrina.gooline.feature.chat.data.dto.CargoChatParticipantsDto
 import com.sabrina.gooline.feature.chat.data.dto.ChatConversationDto
 import com.sabrina.gooline.feature.chat.data.dto.ChatMessageDto
+import com.sabrina.gooline.feature.chat.data.dto.ChatMessageIdDto
 import com.sabrina.gooline.feature.chat.data.dto.ChatParticipantsDto
 import com.sabrina.gooline.feature.chat.data.dto.ChatReadCursorDto
 import com.sabrina.gooline.feature.chat.data.dto.CreateChatConversationDto
@@ -40,6 +41,7 @@ class SupabaseChatRepository @Inject constructor(
 ) : ChatRepository {
 
     val chatConversations = "chat_conversations"
+    val chatMessages = "chat_messages"
 
     override suspend fun getCurrentUserId(): String?  {
         val id = supabaseClient.auth.currentUserOrNull()?.id
@@ -368,9 +370,30 @@ class SupabaseChatRepository @Inject constructor(
             }
             .decodeList<ChatConversationDto>()
 
-        (asClient + asDriver)
-            .distinctBy { it.id }
-            .map { it.toDomainFor(userId) }
+        val readCursors = supabaseClient
+            .from("chat_conversation_reads")
+            .select {
+                filter { eq("user_id", userId) }
+            }
+            .decodeList<ChatReadCursorDto>()
+
+        val lastReadByConversation = readCursors.associate {
+            it.conversationId to it.lastReadAt
+        }
+
+        val inboxItems = mutableListOf<ChatInboxItem>()
+
+        for (dto in (asClient + asDriver).distinctBy { it.id }) {
+            val conversation = dto.toDomainFor(userId)
+            val unreadCount = loadUnreadCount(
+                conversationId = dto.id,
+                userId = userId,
+                lastReadAt = lastReadByConversation[dto.id]
+            )
+            inboxItems += ChatInboxItem(conversation, unreadCount)
+        }
+
+        inboxItems
     }
 
     private suspend fun findConversation(
@@ -449,4 +472,26 @@ class SupabaseChatRepository @Inject constructor(
             }
             .decodeList<ChatReadCursorDto>()
             .map { it.toDomain() }
+
+    private suspend fun loadUnreadCount(
+        conversationId: String,
+        userId: String,
+        lastReadAt: String?
+    ): Int{
+        val messages = supabaseClient
+            .from(chatMessages)
+            .select(columns = Columns.raw("id")) {
+                filter {
+                    eq("conversation_id", conversationId)
+                    neq("sender_id", userId)
+                    eq("is_deleted", false)
+                    if (lastReadAt != null) {
+                        gt("created_at", lastReadAt)
+                    }
+                }
+            }
+            .decodeList<ChatMessageIdDto>()
+
+        return messages.size
+    }
 }

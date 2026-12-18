@@ -8,8 +8,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.material3.Badge
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.ListItem
@@ -81,7 +81,8 @@ fun ChatListScreen(
             LazyColumn(
                 modifier = modifier.fillMaxSize()
             ) {
-                itemsIndexed(items = state.conversations, key = {_,conversation -> conversation.id}){index,conversation->
+                itemsIndexed(items = state.conversations, key = {_,inboxItem -> inboxItem.conversation.id}){index,inboxItem->
+                    val conversation = inboxItem.conversation
                     ListItem(
                         headlineContent = {
                             Text(
@@ -90,6 +91,13 @@ fun ChatListScreen(
                         },
                         supportingContent = {
                             Text("Cargo #${conversation.cargoId.takeLast(6)}")
+                        },
+                        trailingContent = {
+                            if (inboxItem.unreadCount > 0) {
+                                Badge {
+                                    Text(inboxItem.unreadCount.toString())
+                                }
+                            }
                         },
                         modifier = Modifier
                             .fillMaxWidth()
