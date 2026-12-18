@@ -1,6 +1,7 @@
 package com.sabrina.gooline.feature.chat.domain.repository
 
 import com.sabrina.gooline.feature.chat.domain.model.ChatConversation
+import com.sabrina.gooline.feature.chat.domain.model.ChatInboxItem
 import com.sabrina.gooline.feature.chat.domain.model.ChatMessage
 import com.sabrina.gooline.feature.chat.domain.model.ChatReadCursor
 import kotlinx.coroutines.flow.Flow
@@ -45,5 +46,7 @@ interface ChatRepository {
         lastReadAt: String
     ): Result<Unit>
 
-    suspend fun getMyConversations(): Result<List<ChatConversation>>
+    suspend fun getMyConversations(): Result<List<ChatInboxItem>>
+
+
 }

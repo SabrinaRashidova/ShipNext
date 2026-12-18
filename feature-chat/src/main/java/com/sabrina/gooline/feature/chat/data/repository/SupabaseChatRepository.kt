@@ -10,6 +10,7 @@ import com.sabrina.gooline.feature.chat.data.dto.CreateChatConversationDto
 import com.sabrina.gooline.feature.chat.data.dto.CreateChatMessageDto
 import com.sabrina.gooline.feature.chat.data.dto.toDomain
 import com.sabrina.gooline.feature.chat.domain.model.ChatConversation
+import com.sabrina.gooline.feature.chat.domain.model.ChatInboxItem
 import com.sabrina.gooline.feature.chat.domain.model.ChatMessage
 import com.sabrina.gooline.feature.chat.domain.model.ChatReadCursor
 import com.sabrina.gooline.feature.chat.domain.repository.ChatRepository
@@ -350,7 +351,7 @@ class SupabaseChatRepository @Inject constructor(
             }
     }
 
-    override suspend fun getMyConversations(): Result<List<ChatConversation>> = resultOf{
+    override suspend fun getMyConversations(): Result<List<ChatInboxItem>> = resultOf{
         val userId = awaitSignedInUserId()
 
         val asClient = supabaseClient

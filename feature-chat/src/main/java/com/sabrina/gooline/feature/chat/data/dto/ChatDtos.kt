@@ -62,6 +62,11 @@ data class ChatReadCursorDto(
     @SerialName("last_read_at") val lastReadAt: String
 )
 
+@Serializable
+data class ChatMessageIdDto(
+    val id: String
+)
+
 fun ChatConversationDto.toDomain() = ChatConversation(
     id = id,
     cargoId = cargoId,
