@@ -59,6 +59,7 @@ import com.sabrina.gooline.navigation.SettingsRoute
 import com.sabrina.gooline.navigation.TopUpRoute
 import com.sabrina.gooline.navigation.WalletRoute
 import androidx.core.net.toUri
+import com.sabrina.gooline.feature.chat.chat_list.presentation.ChatListScreen
 import com.sabrina.gooline.navigation.ChatListRoute
 
 @RequiresApi(Build.VERSION_CODES.O)
@@ -181,7 +182,11 @@ fun MainScreen(
             }
 
             composable<ChatListRoute> {
-                Text(text = stringResource(R.string.nav_chats))
+                ChatListScreen(
+                    onConversationClick = { cargoId ->
+                        rootNavController.navigate(ChatRoute(cargoId = cargoId))
+                    }
+                )
             }
 
             composable<ProfileRoute>{
