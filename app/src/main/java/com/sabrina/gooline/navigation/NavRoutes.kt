@@ -36,6 +36,9 @@ object SettingsRoute
 @Serializable
 data class ChatRoute(val cargoId: String)
 
+@Serializable
+object ChatListRoute
+
 
 
 
