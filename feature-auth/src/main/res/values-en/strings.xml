@@ -13,7 +13,7 @@
     <string name="login_forgot_password">Forgot password?</string>
     <string name="login_button_text">Sign in</string>
     <string name="login_or_divider">OR</string>
-    <string name="login_register_button">Register as a new driver</string>
+    <string name="login_register_button">Create an account</string>
     <string name="login_terms_disclaimer">By signing in, you agree to our Terms of Service and Privacy Policy.</string>
     <string name="register_welcome_tag">SIGN UP</string>
     <string name="register_title">Create a new account</string>
