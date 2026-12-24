@@ -1,5 +1,7 @@
 package com.sabrina.gooline.features.cargo_detail.presentation.components
 
+import com.sabrina.gooline.core.theme.TextPrimary
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -41,7 +43,7 @@ fun CompanyCard(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(20.dp))
-            .background(Color(0xFF131C2E))
+            .background(Color(0xFFF9FAF6))
             .padding(16.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween
@@ -51,11 +53,11 @@ fun CompanyCard(
                 modifier = Modifier
                     .size(48.dp)
                     .clip(CircleShape)
-                    .background(Color(0xFF1E293B))
+                    .background(Color(0xFFE3EBE5))
             )
             Spacer(modifier = Modifier.width(12.dp))
             Column {
-                Text(text = companyName, color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                Text(text = companyName, color = TextPrimary, fontSize = 15.sp, fontWeight = FontWeight.Bold)
                 Spacer(modifier = Modifier.height(4.dp))
 
                 Row(
@@ -68,7 +70,7 @@ fun CompanyCard(
                         tint = Color(0xFFF59E0B),
                         modifier = Modifier.size(14.dp)
                     )
-                    Text(text = rating, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                    Text(text = rating, color = TextPrimary, fontSize = 13.sp, fontWeight = FontWeight.Bold)
                     Text(text = "($trips)", color = Color(0xFF94A3B8), fontSize = 13.sp)
                 }
             }
@@ -79,12 +81,12 @@ fun CompanyCard(
             modifier = Modifier
                 .size(40.dp)
                 .clip(CircleShape)
-                .background(Color(0xFF1E293B))
+                .background(Color(0xFFE3EBE5))
         ) {
             Icon(
                 imageVector = Icons.Default.Call,
                 contentDescription = stringResource(R.string.cargo_detail_call),
-                tint = Color.White,
+                tint = TextPrimary,
                 modifier = Modifier.size(18.dp)
             )
         }

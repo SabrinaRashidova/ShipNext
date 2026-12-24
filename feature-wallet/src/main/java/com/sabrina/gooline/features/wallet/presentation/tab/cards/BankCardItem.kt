@@ -1,5 +1,7 @@
 package com.sabrina.gooline.features.wallet.presentation.tab.cards
 
+import com.sabrina.gooline.core.theme.TextPrimary
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -70,7 +72,7 @@ fun BankCardItem(
                     Icon(
                         imageVector = Icons.Default.CreditCard,
                         contentDescription = null,
-                        tint = if (card.isPrimary) GooLineWarningAmber else Color.White.copy(alpha = 0.7f),
+                        tint = if (card.isPrimary) GooLineWarningAmber else TextPrimary.copy(alpha = 0.7f),
                         modifier = Modifier.size(28.dp)
                     )
                     Spacer(modifier = Modifier.width(10.dp))
@@ -80,7 +82,7 @@ fun BankCardItem(
                         } else {
                             card.cardType.displayName
                         },
-                        color = Color.White,
+                        color = TextPrimary,
                         fontSize = 15.sp,
                         fontWeight = FontWeight.Bold
                     )
@@ -130,7 +132,7 @@ fun BankCardItem(
             // Card PAN Masked
             Text(
                 text = card.panMasked,
-                color = Color.White,
+                color = TextPrimary,
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Bold,
                 letterSpacing = 2.sp
@@ -152,7 +154,7 @@ fun BankCardItem(
                 )
                 Text(
                     text = card.expiryDate,
-                    color = Color.White,
+                    color = TextPrimary,
                     fontSize = 13.sp,
                     fontWeight = FontWeight.Bold
                 )

@@ -1,5 +1,7 @@
 package com.sabrina.gooline.features.wallet.presentation.tab
 
+import com.sabrina.gooline.core.theme.TextPrimary
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -94,7 +96,7 @@ fun WithdrawBottomSheet(
         ) {
             Text(
                 text = stringResource(id = R.string.withdraw_title),
-                color = Color.White,
+                color = TextPrimary,
                 fontSize = 20.sp,
                 fontWeight = FontWeight.ExtraBold
             )
@@ -214,7 +216,7 @@ fun WithdrawBottomSheet(
                 },
                 modifier = Modifier.fillMaxWidth(),
                 label = { Text(stringResource(id = R.string.enter_amount_label), color = TextSecondary) },
-                suffix = { Text(currency, color = Color.White, fontWeight = FontWeight.Bold) },
+                suffix = { Text(currency, color = TextPrimary, fontWeight = FontWeight.Bold) },
                 isError = isExceedingBalance,
                 supportingText = {
                     if (isExceedingBalance) {
@@ -226,7 +228,7 @@ fun WithdrawBottomSheet(
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedBorderColor = GooLineSecondary,
                     unfocusedBorderColor = GooLineCardBorder,
-                    focusedTextColor = Color.White
+                    focusedTextColor = TextPrimary
                 ),
                 singleLine = true
             )

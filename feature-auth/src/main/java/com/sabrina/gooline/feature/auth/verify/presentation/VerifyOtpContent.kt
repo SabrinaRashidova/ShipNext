@@ -1,5 +1,7 @@
 package com.sabrina.gooline.feature.auth.verify.presentation
 
+import com.sabrina.gooline.core.theme.TextPrimary
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -19,7 +21,6 @@ import com.sabrina.gooline.feature.auth.R
 import com.sabrina.gooline.feature.auth.components.GooLineButton
 import com.sabrina.gooline.feature.auth.components.GooLineTextField
 import com.sabrina.gooline.core.theme.GooLineSecondary
-import com.sabrina.gooline.core.theme.TextPrimary
 import com.sabrina.gooline.core.theme.TextSecondary
 
 @Composable

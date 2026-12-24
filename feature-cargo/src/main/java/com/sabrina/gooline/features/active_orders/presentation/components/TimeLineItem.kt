@@ -1,5 +1,7 @@
 package com.sabrina.gooline.features.active_orders.presentation.components
 
+import com.sabrina.gooline.core.theme.TextPrimary
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
@@ -26,7 +28,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.res.stringResource
-import com.sabrina.gooline.core.theme.TextPrimary
 import com.sabrina.gooline.core.theme.TextSecondary
 import com.sabrina.gooline.features.active_orders.domain.StepState
 import com.sabrina.gooline.features.cargo.R
@@ -43,8 +44,8 @@ fun TimelineItem(
 ) {
     val nodeBgColor = when (stepState) {
         StepState.COMPLETED -> Color(0xFF064E3B).copy(alpha = 0.4f)
-        StepState.ACTIVE -> Color(0xFFFF7A00)
-        StepState.PENDING -> Color(0xFF1E293B)
+        StepState.ACTIVE -> Color(0xFF006B5E)
+        StepState.PENDING -> Color(0xFFE3EBE5)
     }
 
     val iconColor = when (stepState) {
@@ -55,12 +56,12 @@ fun TimelineItem(
 
     val nodeBorderModifier = when (stepState) {
         StepState.COMPLETED -> Modifier.border(1.dp, Color(0xFF10B981).copy(alpha = 0.5f), CircleShape)
-        StepState.ACTIVE -> Modifier.border(4.dp, Color(0xFFFF7A00).copy(alpha = 0.3f), CircleShape)
+        StepState.ACTIVE -> Modifier.border(4.dp, Color(0xFF006B5E).copy(alpha = 0.3f), CircleShape)
         StepState.PENDING -> Modifier
     }
 
     val titleColor = when (stepState) {
-        StepState.ACTIVE -> Color(0xFFFF7A00)
+        StepState.ACTIVE -> Color(0xFF006B5E)
         else -> TextPrimary
     }
 
@@ -88,7 +89,7 @@ fun TimelineItem(
                         .height(52.dp)
                         .background(
                             if (stepState == StepState.COMPLETED) Color(0xFF10B981).copy(alpha = 0.4f)
-                            else Color(0xFF1E293B)
+                            else Color(0xFFE3EBE5)
                         )
                 )
             }
@@ -126,8 +127,8 @@ fun TimelineItem(
                             .fillMaxWidth(0.65f)
                             .height(6.dp)
                             .clip(RoundedCornerShape(3.dp)),
-                        color = Color(0xFFFF7A00),
-                        trackColor = Color(0xFF1E293B),
+                        color = Color(0xFF006B5E),
+                        trackColor = Color(0xFFE3EBE5),
                         drawStopIndicator = {},
 //                        strokeCap = StrokeCap.Round
                     )
@@ -141,7 +142,7 @@ fun TimelineItem(
             } else {
                 val badgeBgColor = when (stepState) {
                     StepState.COMPLETED -> Color(0xFF064E3B).copy(alpha = 0.4f)
-                    else -> Color(0xFF1E293B)
+                    else -> Color(0xFFE3EBE5)
                 }
                 val badgeTextColor = when (stepState) {
                     StepState.COMPLETED -> Color(0xFF10B981)

@@ -1,5 +1,7 @@
 package com.sabrina.gooline.features.cargo_detail.presentation.components
 
+import com.sabrina.gooline.core.theme.TextPrimary
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -37,7 +39,7 @@ fun AcceptCargoButton(
     isLoading: Boolean = false
 ){
     val buttonGradient = Brush.horizontalGradient(
-        colors = listOf(Color(0xFFFF9800), Color(0xFFE65100))
+        colors = listOf(Color(0xFF006B5E), Color(0xFF006B5E))
     )
 
     Row(
@@ -60,14 +62,14 @@ fun AcceptCargoButton(
             if (isLoading) {
                 CircularProgressIndicator(
                     modifier = Modifier.size(24.dp),
-                    color = Color(0xFFE65100),
+                    color = Color(0xFF006B5E),
                     strokeWidth = 2.5.dp
                 )
             }else{
                 Icon(
                     imageVector = Icons.Default.ArrowForward,
                     contentDescription = null,
-                    tint = Color(0xFFE65100),
+                    tint = Color(0xFF006B5E),
                     modifier = Modifier.size(20.dp)
                 )
             }
@@ -88,7 +90,7 @@ fun AcceptCargoButton(
                 Spacer(modifier = Modifier.width(6.dp))
                 Text(
                     text = "→",
-                    color = Color.White.copy(alpha = 0.6f),
+                    color = Color.White.copy(alpha = 0.8f),
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Bold
                 )

@@ -1,5 +1,7 @@
 package com.sabrina.gooline.features.orders.presentation
 
+import com.sabrina.gooline.core.theme.TextPrimary
+
 import com.sabrina.gooline.features.cargo.R
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -119,7 +121,7 @@ fun OrdersScreen(
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
                         text = stringResource(R.string.orders_heading_title),
-                        color = Color.White,
+                        color = TextPrimary,
                         fontSize = 26.sp,
                         fontWeight = FontWeight.ExtraBold
                     )
@@ -136,7 +138,7 @@ fun OrdersScreen(
                     Icon(
                         imageVector = Icons.Default.Tune,
                         contentDescription = stringResource(R.string.orders_filter_desc),
-                        tint = Color.White,
+                        tint = TextPrimary,
                         modifier = Modifier.size(20.dp)
                     )
                 }
@@ -164,7 +166,7 @@ fun OrdersScreen(
                             Icon(
                                 imageVector = category.icon,
                                 contentDescription = null,
-                                tint = if (isSelected) Color(0xFF0B121F) else Color.White,
+                                tint = if (isSelected) Color.White else TextPrimary,
                                 modifier = Modifier.size(16.dp)
                             )
                             Spacer(modifier = Modifier.width(6.dp))
@@ -172,7 +174,7 @@ fun OrdersScreen(
 
                         Text(
                             text = stringResource(category.labelRes),
-                            color = if (isSelected) Color(0xFF0B121F) else Color.White,
+                            color = if (isSelected) Color.White else TextPrimary,
                             fontWeight = FontWeight.Bold,
                             fontSize = 14.sp
                         )

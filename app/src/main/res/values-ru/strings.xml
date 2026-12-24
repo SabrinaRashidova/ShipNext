@@ -45,7 +45,7 @@
     <string name="login_forgot_password">Забыли пароль?</string>
     <string name="login_button_text">Войти</string>
     <string name="login_or_divider">ИЛИ</string>
-    <string name="login_register_button">Зарегистрироваться как новый водитель</string>
+<!--    <string name="login_register_button">Зарегистрироваться как новый водитель</string>-->
     <string name="login_terms_disclaimer">Входя в систему, вы соглашаетесь с Условиями использования и Политикой конфиденциальности.</string>
     <string name="register_welcome_tag">РЕГИСТРАЦИЯ</string>
     <string name="register_title">Создать аккаунт</string>

@@ -1,5 +1,7 @@
 package com.sabrina.gooline.features.wallet.presentation.tab.weeklyearning
 
+import com.sabrina.gooline.core.theme.TextPrimary
+
 import android.icu.text.DecimalFormat
 import android.icu.text.DecimalFormatSymbols
 import androidx.compose.animation.core.animateFloatAsState
@@ -64,7 +66,7 @@ fun WeeklyEarningsChart(
             if (selectedDay != null){
                 Text(
                     text = "${decimalFormatter.format(selectedDay.amount)} UZS",
-                    color = Color.White,
+                    color = TextPrimary,
                     fontSize = 13.sp,
                     fontWeight = FontWeight.Bold
                 )

@@ -1,5 +1,7 @@
 package com.sabrina.gooline.features.wallet.presentation.tab.history
 
+import com.sabrina.gooline.core.theme.TextPrimary
+
 import android.icu.text.DecimalFormat
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -40,7 +42,7 @@ fun HistoryTabContent(
     Column(modifier = modifier.fillMaxWidth()) {
         Text(
             text =stringResource(R.string.wallet_history_heading),
-            color = Color.White,
+            color = TextPrimary,
             fontSize = 18.sp,
             fontWeight = FontWeight.Bold,
             modifier = Modifier.padding(vertical = 8.dp)

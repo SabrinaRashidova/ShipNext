@@ -16,4 +16,5 @@
     <string name="chat_photo_message">Фото</string>
     <string name="chat_image_description">Изображение в чате</string>
     <string name="chat_image_load_failed">Не удалось загрузить изображение</string>
+    <string name="chat_inbox_title">Чаты</string>
 </resources>

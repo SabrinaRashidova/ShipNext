@@ -16,4 +16,5 @@
     <string name="chat_photo_message">Rasm</string>
     <string name="chat_image_description">Chatdagi rasm</string>
     <string name="chat_image_load_failed">Rasmni yuklab bo‘lmadi</string>
+    <string name="chat_inbox_title">Chatlar</string>
 </resources>

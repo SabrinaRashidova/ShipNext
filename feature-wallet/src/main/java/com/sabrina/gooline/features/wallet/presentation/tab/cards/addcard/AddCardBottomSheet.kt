@@ -1,5 +1,7 @@
 package com.sabrina.gooline.features.wallet.presentation.tab.cards.addcard
 
+import com.sabrina.gooline.core.theme.TextPrimary
+
 import android.os.Build
 import android.widget.Toast
 import androidx.annotation.RequiresApi
@@ -106,7 +108,7 @@ fun AddCardBottomSheet(
         },
         sheetState = sheetState,
         containerColor = GooLineBackground,
-        contentColor = Color.White,
+        contentColor = TextPrimary,
         modifier = modifier
     ) {
         Column(
@@ -116,7 +118,7 @@ fun AddCardBottomSheet(
         ) {
             Text(
                 text = stringResource(R.string.wallet_add_card),
-                color = Color.White,
+                color = TextPrimary,
                 fontSize = 20.sp,
                 fontWeight = FontWeight.Bold
             )
@@ -147,9 +149,9 @@ fun AddCardBottomSheet(
                 },
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedBorderColor = GooLineSecondary,
-                    unfocusedBorderColor = Color.White.copy(alpha = 0.2f),
-                    focusedTextColor = Color.White,
-                    unfocusedTextColor = Color.White
+                    unfocusedBorderColor = TextPrimary.copy(alpha = 0.2f),
+                    focusedTextColor = TextPrimary,
+                    unfocusedTextColor = TextPrimary
                 ),
                 modifier = Modifier.fillMaxWidth()
             )
@@ -177,9 +179,9 @@ fun AddCardBottomSheet(
                     ),
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedBorderColor = GooLineSecondary,
-                        unfocusedBorderColor = Color.White.copy(alpha = 0.2f),
-                        focusedTextColor = Color.White,
-                        unfocusedTextColor = Color.White
+                        unfocusedBorderColor = TextPrimary.copy(alpha = 0.2f),
+                        focusedTextColor = TextPrimary,
+                        unfocusedTextColor = TextPrimary
                     ),
                     modifier = Modifier.weight(1f)
                 )
@@ -199,9 +201,9 @@ fun AddCardBottomSheet(
                     ),
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedBorderColor = GooLineSecondary,
-                        unfocusedBorderColor = Color.White.copy(alpha = 0.2f),
-                        focusedTextColor = Color.White,
-                        unfocusedTextColor = Color.White
+                        unfocusedBorderColor = TextPrimary.copy(alpha = 0.2f),
+                        focusedTextColor = TextPrimary,
+                        unfocusedTextColor = TextPrimary
                     ),
                     modifier = Modifier.weight(1.4f)
                 )
@@ -235,7 +237,7 @@ fun AddCardBottomSheet(
                     CircularProgressIndicator(
                         modifier = Modifier.size(20.dp),
                         strokeWidth = 2.dp,
-                        color = Color.White
+                        color = TextPrimary
                     )
                 } else {
                     Text(stringResource(R.string.wallet_add_card), fontWeight = FontWeight.Bold)

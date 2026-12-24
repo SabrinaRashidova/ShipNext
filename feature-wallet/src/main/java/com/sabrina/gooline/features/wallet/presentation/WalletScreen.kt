@@ -1,5 +1,7 @@
 package com.sabrina.gooline.features.wallet.presentation
 
+import com.sabrina.gooline.core.theme.TextPrimary
+
 import android.icu.text.DecimalFormat
 import android.icu.text.DecimalFormatSymbols
 import android.os.Build
@@ -197,7 +199,7 @@ fun WalletScreen(
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
                         text = stringResource(id = R.string.wallet_title),
-                        color = Color.White,
+                        color = TextPrimary,
                         fontSize = 15.sp,
                         fontWeight = FontWeight.ExtraBold
                     )
@@ -214,7 +216,7 @@ fun WalletScreen(
                     Icon(
                         imageVector = Icons.Default.Description,
                         contentDescription = stringResource(R.string.wallet_statement_desc),
-                        tint = Color.White,
+                        tint = TextPrimary,
                         modifier = Modifier.size(20.dp)
                     )
                 }

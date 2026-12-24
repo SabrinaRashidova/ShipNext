@@ -1,5 +1,7 @@
 package com.sabrina.gooline.features.cargo_detail.presentation.components
 
+import com.sabrina.gooline.core.theme.TextPrimary
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -27,7 +29,7 @@ fun RouteTimelineVisual(fromCity: String, toCity: String) {
         ) {
             CityBadge(cityName = fromCity, dotColor = Color(0xFFF59E0B))
             Text("• • • • • • • • •", color = Color(0xFFF59E0B), fontWeight = FontWeight.Bold)
-            CityBadge(cityName = toCity, dotColor = Color.White)
+            CityBadge(cityName = toCity, dotColor = TextPrimary)
         }
     }
 }

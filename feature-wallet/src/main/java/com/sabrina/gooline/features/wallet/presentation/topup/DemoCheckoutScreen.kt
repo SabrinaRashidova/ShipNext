@@ -1,5 +1,7 @@
 package com.sabrina.gooline.features.wallet.presentation.topup
 
+import com.sabrina.gooline.core.theme.TextPrimary
+
 import android.icu.text.DecimalFormat
 import android.icu.text.DecimalFormatSymbols
 import androidx.compose.foundation.layout.Arrangement
@@ -57,7 +59,7 @@ fun DemoCheckoutScreen(
         topBar = {
             TopAppBar(
                 title = {
-                    Text(stringResource(R.string.demo_checkout_title), color = Color.White, fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.demo_checkout_title), color = TextPrimary, fontWeight = FontWeight.Bold)
                 },
                 navigationIcon = {
                     IconButton(
@@ -67,7 +69,7 @@ fun DemoCheckoutScreen(
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription = stringResource(R.string.demo_checkout_cancel_desc),
-                            tint = Color.White
+                            tint = TextPrimary
                         )
                     }
                 },
@@ -97,10 +99,10 @@ fun DemoCheckoutScreen(
                     .padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                Text(stringResource(R.string.demo_provider_format, payment.provider), color = Color.White)
+                Text(stringResource(R.string.demo_provider_format, payment.provider), color = TextPrimary)
                 Text(
                     stringResource(R.string.demo_amount_format, formatter.format(payment.amount)),
-                    color = Color.White,
+                    color = TextPrimary,
                     fontSize = 22.sp,
                     fontWeight = FontWeight.Bold
                 )
@@ -139,7 +141,7 @@ fun DemoCheckoutScreen(
                     onClick = { onOutcome(DemoTopUpOutcome.DECLINE) },
                     modifier = Modifier.weight(1f)
                 ) {
-                    Text(stringResource(R.string.demo_decline), color = Color.White)
+                    Text(stringResource(R.string.demo_decline), color = TextPrimary)
                 }
 
                 OutlinedButton(
@@ -147,7 +149,7 @@ fun DemoCheckoutScreen(
                     onClick = { onOutcome(DemoTopUpOutcome.CANCEL) },
                     modifier = Modifier.weight(1f)
                 ) {
-                    Text(stringResource(R.string.demo_cancel), color = Color.White)
+                    Text(stringResource(R.string.demo_cancel), color = TextPrimary)
                 }
             }
         }

@@ -1,5 +1,7 @@
 package com.sabrina.gooline.features.wallet.presentation.tab.main
 
+import com.sabrina.gooline.core.theme.TextPrimary
+
 import android.icu.text.DecimalFormat
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -108,7 +110,7 @@ fun MainWalletTabContent(
                             Row(verticalAlignment = Alignment.Bottom) {
                                 Text(
                                     text = decimalFormatter.format(state.balance),
-                                    color = Color.White,
+                                    color = TextPrimary,
                                     fontSize = 28.sp,
                                     fontWeight = FontWeight.ExtraBold
                                 )
@@ -126,7 +128,7 @@ fun MainWalletTabContent(
                         Icon(
                             imageVector = Icons.Default.AccountBalanceWallet,
                             contentDescription = null,
-                            tint = Color.White.copy(alpha = 0.15f),
+                            tint = TextPrimary.copy(alpha = 0.15f),
                             modifier = Modifier.size(40.dp)
                         )
                     }
@@ -171,7 +173,7 @@ fun MainWalletTabContent(
                             Icon(
                                 imageVector = Icons.Default.Add,
                                 contentDescription = stringResource(R.string.wallet_add_funds_desc),
-                                tint = Color.White,
+                                tint = TextPrimary,
                                 modifier = Modifier.size(24.dp)
                             )
                         }
@@ -194,7 +196,7 @@ fun MainWalletTabContent(
                     ) {
                         Text(
                             text = stringResource(id = R.string.weekly_earnings),
-                            color = Color.White,
+                            color = TextPrimary,
                             fontSize = 16.sp,
                             fontWeight = FontWeight.Bold
                         )
@@ -210,7 +212,7 @@ fun MainWalletTabContent(
         item {
             Text(
                 text = stringResource(id = R.string.recent_transactions),
-                color = Color.White,
+                color = TextPrimary,
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier.padding(top = 8.dp)
@@ -255,7 +257,7 @@ fun MainWalletTabContent(
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
                             text = stringResource(id = R.string.support_needed_title),
-                            color = Color.White,
+                            color = TextPrimary,
                             fontSize = 16.sp,
                             fontWeight = FontWeight.Bold
                         )
@@ -273,7 +275,7 @@ fun MainWalletTabContent(
                         ) {
                             Text(
                                 text = stringResource(id = R.string.contact_operator),
-                                color = Color.White,
+                                color = TextPrimary,
                                 fontSize = 13.sp,
                                 fontWeight = FontWeight.Bold
                             )

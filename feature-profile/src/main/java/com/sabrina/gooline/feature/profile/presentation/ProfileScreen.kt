@@ -1,5 +1,7 @@
 package com.sabrina.gooline.feature.profile.presentation
 
+import com.sabrina.gooline.core.theme.TextPrimary
+
 import android.widget.Toast
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -60,7 +62,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.sabrina.gooline.core.theme.GooLineSecondary
-import com.sabrina.gooline.core.theme.TextPrimary
 import com.sabrina.gooline.core.theme.TextSecondary
 import com.sabrina.gooline.feature.profile.R
 
@@ -137,7 +138,7 @@ fun ProfileScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFF0B121F))
+            .background(Color(0xFFF4F3ED))
             .verticalScroll(rememberScrollState())
             .padding(horizontal = 16.dp, vertical = 20.dp)
     ) {
@@ -179,7 +180,7 @@ fun ProfileScreen(
             IconButton(
                 onClick = onSettingsClick,
                 modifier = Modifier
-                    .background(Color(0xFF1E293B), CircleShape)
+                    .background(Color(0xFFE3EBE5), CircleShape)
                     .size(42.dp)
             ) {
                 Icon(
@@ -204,7 +205,7 @@ fun ProfileScreen(
                     .fillMaxWidth()
                     .background(
                         brush = Brush.horizontalGradient(
-                            colors = listOf(Color(0xFFFF9800), Color(0xFFFF5722))
+                            colors = listOf(Color(0xFFD5EDE2), Color(0xFFB9DFCE))
                         )
                     )
                     .padding(20.dp)
@@ -217,7 +218,7 @@ fun ProfileScreen(
                     ) {
                         Text(
                             text = stringResource(R.string.profile_balance_title),
-                            color = Color.White.copy(alpha = 0.8f),
+                            color = TextPrimary.copy(alpha = 0.8f),
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold,
                             letterSpacing = 1.sp
@@ -225,14 +226,14 @@ fun ProfileScreen(
                         Icon(
                             imageVector = Icons.Default.Wallet,
                             contentDescription = null,
-                            tint = Color.White.copy(alpha = 0.8f),
+                            tint = TextPrimary.copy(alpha = 0.8f),
                             modifier = Modifier.size(22.dp)
                         )
                     }
                     Spacer(modifier = Modifier.height(6.dp))
                     Text(
                         text = "${state.balance} UZS",
-                        color = Color.White,
+                        color = TextPrimary,
                         fontSize = 26.sp,
                         fontWeight = FontWeight.Bold
                     )
@@ -248,7 +249,7 @@ fun ProfileScreen(
                         ) {
                             Text(
                                 text = stringResource(R.string.profile_top_up),
-                                color = Color(0xFFFF5722),
+                                color = Color(0xFF006B5E),
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 14.sp
                             )
@@ -264,7 +265,7 @@ fun ProfileScreen(
                         ) {
                             Text(
                                 text = stringResource(R.string.profile_history),
-                                color = Color.White,
+                                color = TextPrimary,
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 14.sp
                             )
@@ -289,7 +290,7 @@ fun ProfileScreen(
         Card(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(20.dp),
-            colors = CardDefaults.cardColors(containerColor = Color(0xFF10172A))
+            colors = CardDefaults.cardColors(containerColor = Color(0xFFFFFFFF))
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
                 // From Location Field
@@ -309,8 +310,8 @@ fun ProfileScreen(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(12.dp),
                     colors = OutlinedTextFieldDefaults.colors(
-                        focusedContainerColor = Color(0xFF1E293B),
-                        unfocusedContainerColor = Color(0xFF1E293B),
+                        focusedContainerColor = Color(0xFFE3EBE5),
+                        unfocusedContainerColor = Color(0xFFE3EBE5),
                         focusedBorderColor = GooLineSecondary,
                         unfocusedBorderColor = Color.Transparent,
                         focusedTextColor = TextPrimary,
@@ -330,15 +331,15 @@ fun ProfileScreen(
                             Box(
                                 modifier = Modifier
                                     .size(10.dp)
-                                    .background(Color(0xFFFF9800), CircleShape)
+                                    .background(Color(0xFF006B5E), CircleShape)
                             )
                         }
                     },
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(12.dp),
                     colors = OutlinedTextFieldDefaults.colors(
-                        focusedContainerColor = Color(0xFF1E293B),
-                        unfocusedContainerColor = Color(0xFF1E293B),
+                        focusedContainerColor = Color(0xFFE3EBE5),
+                        unfocusedContainerColor = Color(0xFFE3EBE5),
                         focusedBorderColor = GooLineSecondary,
                         unfocusedBorderColor = Color.Transparent,
                         focusedTextColor = TextPrimary,
@@ -365,8 +366,8 @@ fun ProfileScreen(
                             modifier = Modifier.fillMaxWidth(),
                             shape = RoundedCornerShape(12.dp),
                             colors = OutlinedTextFieldDefaults.colors(
-                                focusedContainerColor = Color(0xFF1E293B),
-                                unfocusedContainerColor = Color(0xFF1E293B),
+                                focusedContainerColor = Color(0xFFE3EBE5),
+                                unfocusedContainerColor = Color(0xFFE3EBE5),
                                 focusedBorderColor = GooLineSecondary,
                                 unfocusedBorderColor = Color.Transparent,
                                 focusedTextColor = TextPrimary,
@@ -390,8 +391,8 @@ fun ProfileScreen(
                             modifier = Modifier.fillMaxWidth(),
                             shape = RoundedCornerShape(12.dp),
                             colors = OutlinedTextFieldDefaults.colors(
-                                focusedContainerColor = Color(0xFF1E293B),
-                                unfocusedContainerColor = Color(0xFF1E293B),
+                                focusedContainerColor = Color(0xFFE3EBE5),
+                                unfocusedContainerColor = Color(0xFFE3EBE5),
                                 focusedBorderColor = GooLineSecondary,
                                 unfocusedBorderColor = Color.Transparent,
                                 focusedTextColor = TextPrimary,
@@ -423,7 +424,7 @@ fun ProfileScreen(
                                 .weight(1f)
                                 .height(38.dp),
                             colors = ButtonDefaults.buttonColors(
-                                containerColor = if (isSelected) GooLineSecondary else Color(0xFF1E293B)
+                                containerColor = if (isSelected) GooLineSecondary else Color(0xFFE3EBE5)
                             ),
                             shape = RoundedCornerShape(10.dp),
                             contentPadding = PaddingValues(0.dp)
@@ -456,8 +457,8 @@ fun ProfileScreen(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(12.dp),
                     colors = OutlinedTextFieldDefaults.colors(
-                        focusedContainerColor = Color(0xFF1E293B),
-                        unfocusedContainerColor = Color(0xFF1E293B),
+                        focusedContainerColor = Color(0xFFE3EBE5),
+                        unfocusedContainerColor = Color(0xFFE3EBE5),
                         focusedBorderColor = GooLineSecondary,
                         unfocusedBorderColor = Color.Transparent,
                         focusedTextColor = TextPrimary,
@@ -493,7 +494,7 @@ fun ProfileScreen(
                 ) {
                     if (state.isPublishing){
                         CircularProgressIndicator(
-                            color = Color(0xFF0B121F),
+                            color = TextPrimary,
                             modifier = Modifier.size(22.dp),
                             strokeWidth = 2.dp
                         )
@@ -501,13 +502,13 @@ fun ProfileScreen(
                         Icon(
                             imageVector = Icons.Default.Add,
                             contentDescription = null,
-                            tint = Color(0xFF0B121F),
+                            tint = TextPrimary,
                             modifier = Modifier.size(18.dp)
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
                             text = stringResource(R.string.profile_publish_cargo),
-                            color = Color(0xFF0B121F),
+                            color = TextPrimary,
                             fontSize = 15.sp,
                             fontWeight = FontWeight.Bold
                         )
@@ -529,7 +530,7 @@ fun ProfileScreen(
         Card(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(20.dp),
-            colors = CardDefaults.cardColors(containerColor = Color(0xFF10172A))
+            colors = CardDefaults.cardColors(containerColor = Color(0xFFFFFFFF))
         ) {
             Column(modifier = Modifier.padding(vertical = 4.dp)) {
                 ProfileMenuItem(

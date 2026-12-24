@@ -1,5 +1,7 @@
 package com.sabrina.gooline.features.wallet.presentation.tab
 
+import com.sabrina.gooline.core.theme.TextPrimary
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -101,7 +103,7 @@ fun TransactionItemRow(
             ) {
                 Text(
                     text = localizedTitle,
-                    color = Color.White,
+                    color = TextPrimary,
                     fontSize = 15.sp,
                     fontWeight = FontWeight.Bold
                 )

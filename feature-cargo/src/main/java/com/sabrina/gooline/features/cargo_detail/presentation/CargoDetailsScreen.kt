@@ -61,7 +61,7 @@ fun CargoDetailsScreen(
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),
-        containerColor = Color(0xFF0B121F)
+        containerColor = Color(0xFFF4F3ED)
     ){paddingValues ->
 
         when{

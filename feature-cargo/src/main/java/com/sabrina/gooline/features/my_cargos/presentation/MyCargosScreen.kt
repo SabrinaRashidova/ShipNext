@@ -1,5 +1,7 @@
 package com.sabrina.gooline.features.my_cargos.presentation
 
+import com.sabrina.gooline.core.theme.TextPrimary
+
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -60,12 +62,12 @@ fun MyCargosScreen(
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                     contentDescription =stringResource(R.string.navigate_back),
-                    tint = Color.White
+                    tint = TextPrimary
                 )
             }
             Text(
                 text =  stringResource(R.string.my_cargos_title),
-                color = Color.White,
+                color = TextPrimary,
                 fontSize = 22.sp,
                 fontWeight = FontWeight.Bold
             )

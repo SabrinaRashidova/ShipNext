@@ -1,5 +1,7 @@
 package com.sabrina.gooline.features.active_orders.presentation.components
 
+import com.sabrina.gooline.core.theme.TextPrimary
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -103,7 +105,7 @@ fun ReportProblemBottomSheet(
             ) {
                 Text(
                     text = stringResource(R.string.btn_send),
-                    color = Color.White,
+                    color = TextPrimary,
                     fontWeight = FontWeight.Bold
                 )
             }

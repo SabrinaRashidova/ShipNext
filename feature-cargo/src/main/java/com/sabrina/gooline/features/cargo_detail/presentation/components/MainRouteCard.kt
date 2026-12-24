@@ -1,5 +1,7 @@
 package com.sabrina.gooline.features.cargo_detail.presentation.components
 
+import com.sabrina.gooline.core.theme.TextPrimary
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -31,7 +33,7 @@ import com.sabrina.gooline.features.orders.presentation.components.localizedCarg
 @Composable
 fun MainRouteCard(cargo: CargoInfo) {
     Card(
-        colors = CardDefaults.cardColors(containerColor = Color(0xFF151F32)),
+        colors = CardDefaults.cardColors(containerColor = Color(0xFFFFFFFF)),
         shape = RoundedCornerShape(24.dp),
         modifier = Modifier.fillMaxWidth()
     ) {
@@ -43,13 +45,13 @@ fun MainRouteCard(cargo: CargoInfo) {
             ) {
                 Column {
                     Text(stringResource(R.string.cargo_detail_loading_label), fontSize = 10.sp, color = Color.Gray, fontWeight = FontWeight.Bold)
-                    Text(cargo.fromCity, fontSize = 20.sp, color = Color.White, fontWeight = FontWeight.ExtraBold)
+                    Text(cargo.fromCity, fontSize = 20.sp, color = TextPrimary, fontWeight = FontWeight.ExtraBold)
                     Text(localizedCargoDate(cargo.fromDate), fontSize = 12.sp, color = Color(0xFFF59E0B))
                 }
 
                 Box(
                     modifier = Modifier
-                        .background(Color(0xFF1E293B), RoundedCornerShape(8.dp))
+                        .background(Color(0xFFE3EBE5), RoundedCornerShape(8.dp))
                         .padding(horizontal = 8.dp, vertical = 4.dp)
                 ) {
                     Text(cargoDistanceText(cargo.distance), fontSize = 10.sp, color = Color.LightGray)
@@ -57,13 +59,13 @@ fun MainRouteCard(cargo: CargoInfo) {
 
                 Column(horizontalAlignment = Alignment.End) {
                     Text(stringResource(R.string.cargo_detail_unloading_label), fontSize = 10.sp, color = Color.Gray, fontWeight = FontWeight.Bold)
-                    Text(cargo.toCity, fontSize = 20.sp, color = Color.White, fontWeight = FontWeight.ExtraBold)
+                    Text(cargo.toCity, fontSize = 20.sp, color = TextPrimary, fontWeight = FontWeight.ExtraBold)
                     Text(localizedCargoDate(cargo.toDate), fontSize = 12.sp, color = Color.LightGray)
                 }
             }
 
             Spacer(modifier = Modifier.height(20.dp))
-            HorizontalDivider(color = Color.White.copy(alpha = 0.05f))
+            HorizontalDivider(color = TextPrimary.copy(alpha = 0.05f))
             Spacer(modifier = Modifier.height(16.dp))
 
             Row(

@@ -1,5 +1,7 @@
 package com.sabrina.gooline.features.wallet.presentation.tab
 
+import com.sabrina.gooline.core.theme.TextPrimary
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -44,7 +46,7 @@ fun TabButton(
             Icon(
                 imageVector = icon,
                 contentDescription = null,
-                tint = Color.White.copy(alpha = 0.7f),
+                tint = TextPrimary.copy(alpha = 0.7f),
                 modifier = Modifier.size(16.dp)
             )
             Spacer(modifier = Modifier.width(6.dp))
@@ -52,7 +54,7 @@ fun TabButton(
 
         Text(
             text = title,
-            color = if (isSelected) Color(0xFF0B121F) else Color.White,
+            color = if (isSelected) Color.White else TextPrimary,
             fontWeight = FontWeight.Bold,
             fontSize = 13.sp
         )

@@ -2,64 +2,27 @@ package com.sabrina.gooline.core.theme
 
 import androidx.compose.ui.graphics.Color
 
+// Dispatch desk: warm paper, ink and a deep teal accent.
+val GooLineBackground = Color(0xFFF4F3ED)
+val GooLineSurface = Color(0xFFFFFFFF)
+val GooLineSurfaceVariant = Color(0xFFE5EFEA)
+val GooLinePrimary = Color(0xFF006B5E)
+val GooLineSecondary = Color(0xFF087565)
+val GooLineSuccess = Color(0xFF087553)
+val GooLineError = Color(0xFFB52D35)
+val TextPrimary = Color(0xFF172F2B)
+val TextSecondary = Color(0xFF49635D)
+val GooLineBackgroundDarker = Color(0xFFE3EBE5)
+val GooLineBottomSheetContainer = Color(0xFFF9FAF6)
+val GooLineCardBorder = Color(0xFFC9D8D0)
+val GooLineCardIconBackground = Color(0xFFDCEBE3)
+val GooLineWarningAmber = Color(0xFF895300)
+val GooLineBadgeBgAmber = Color(0xFFFFEAC2)
+val GooLineButtonTextDark = Color(0xFF172F2B)
+val GooLineSupportIconTint = Color(0xFF49635D)
 val Purple80 = Color(0xFFD0BCFF)
 val PurpleGrey80 = Color(0xFFCCC2DC)
 val Pink80 = Color(0xFFEFB8C8)
-
-val Purple40 = Color(0xFF6650a4)
-val PurpleGrey40 = Color(0xFF625b71)
+val Purple40 = Color(0xFF6650A4)
+val PurpleGrey40 = Color(0xFF625B71)
 val Pink40 = Color(0xFF7D5260)
-
-val GooLineBackground = Color(0xFF0E1729)
-val GooLineSurface = Color(0xFF162235)
-val GooLineSurfaceVariant = Color(0xFF1F2E45)
-
-val GooLinePrimary = Color(0xFFFF8A00)
-val GooLineSecondary = Color(0xFFFFB800)
-
-val GooLineSuccess = Color(0xFF10B981)
-val GooLineError = Color(0xFFEF4444)
-
-val TextPrimary = Color(0xFFFFFFFF)
-val TextSecondary = Color(0xFF8A99AD)
-val GooLineBackgroundDarker = Color(0xFF1E293B)
-
-val GooLineBottomSheetContainer = Color(0xFF0E1726)
-val GooLineCardBorder = Color(0xFF243044)
-val GooLineCardIconBackground =  Color(0xFF1E293B)
-val GooLineWarningAmber = Color(0xFFF59E0B)
-val GooLineBadgeBgAmber = Color(0xFF3B2B15)
-val GooLineButtonTextDark = Color(0xFF0B121F)
-val GooLineSupportIconTint = Color(0xFF3A4B64)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

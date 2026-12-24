@@ -1,5 +1,7 @@
 package com.sabrina.gooline.features.active_orders.presentation
 
+import com.sabrina.gooline.core.theme.TextPrimary
+
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -73,7 +75,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.sabrina.gooline.core.theme.GooLineSecondary
-import com.sabrina.gooline.core.theme.TextPrimary
 import com.sabrina.gooline.core.theme.TextSecondary
 import com.sabrina.gooline.features.active_orders.presentation.components.ReportProblemBottomSheet
 import com.sabrina.gooline.features.active_orders.presentation.components.TimelineItem
@@ -135,7 +136,7 @@ fun ActiveOrdersScreen(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(Color(0xFF0B121F)),
+                .background(Color(0xFFF4F3ED)),
             contentAlignment = Alignment.Center
         ) {
             when {
@@ -176,14 +177,14 @@ fun ActiveOrdersScreen(
                             Row(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .background(Color(0xFF1E293B))
+                                    .background(Color(0xFFE3EBE5))
                                     .padding(horizontal = 16.dp, vertical = 8.dp),
                                 horizontalArrangement = Arrangement.SpaceBetween,
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Text(
                                     text = stringResource(R.string.active_orders_pager_format, pagerState.currentPage + 1, state.activeCargos.size),
-                                    color = Color.White,
+                                    color = TextPrimary,
                                     fontSize = 13.sp,
                                     fontWeight = FontWeight.Bold
                                 )
@@ -195,8 +196,8 @@ fun ActiveOrdersScreen(
                                                 .size(if (pagerState.currentPage == index) 10.dp else 6.dp)
                                                 .clip(CircleShape)
                                                 .background(
-                                                    if (pagerState.currentPage == index) Color(0xFFFF7A00)
-                                                    else Color.White.copy(alpha = 0.3f)
+                                                    if (pagerState.currentPage == index) Color(0xFF006B5E)
+                                                    else TextPrimary.copy(alpha = 0.3f)
                                                 )
                                         )
                                     }
@@ -242,7 +243,7 @@ fun ActiveOrdersScreen(
                                     IconButton(
                                         onClick = {onChatClick(activeCargo.id)},
                                         modifier = Modifier
-                                            .background(Color(0xFF1E293B),CircleShape)
+                                            .background(Color(0xFFE3EBE5),CircleShape)
                                             .size(44.dp)
                                     ) {
                                         Icon(
@@ -259,7 +260,7 @@ fun ActiveOrdersScreen(
                                             }
                                         },
                                         modifier = Modifier
-                                            .background(Color(0xFF1E293B), CircleShape)
+                                            .background(Color(0xFFE3EBE5), CircleShape)
                                             .size(44.dp)
                                     ) {
                                         Icon(
@@ -274,7 +275,7 @@ fun ActiveOrdersScreen(
 
                                 Card(
                                     modifier = Modifier.fillMaxWidth(),
-                                    colors = CardDefaults.cardColors(containerColor = Color(0xFF0E1726)),
+                                    colors = CardDefaults.cardColors(containerColor = Color(0xFFF9FAF6)),
                                     shape = RoundedCornerShape(16.dp)
                                 ) {
                                     Column(modifier = Modifier.padding(16.dp)) {
@@ -319,7 +320,7 @@ fun ActiveOrdersScreen(
                                         }
 
                                         Spacer(modifier = Modifier.height(16.dp))
-                                        Divider(color = Color.White.copy(alpha = 0.08f))
+                                        Divider(color = TextPrimary.copy(alpha = 0.08f))
                                         Spacer(modifier = Modifier.height(16.dp))
 
                                         Row(modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Max)) {
@@ -327,14 +328,14 @@ fun ActiveOrdersScreen(
                                             Row(
                                                 modifier = Modifier
                                                     .weight(1f)
-                                                    .background(Color(0xFF1E293B), RoundedCornerShape(12.dp))
+                                                    .background(Color(0xFFE3EBE5), RoundedCornerShape(12.dp))
                                                     .padding(horizontal = 10.dp, vertical = 12.dp),
                                                 verticalAlignment = Alignment.CenterVertically
                                             ) {
                                                 Box(
                                                     modifier = Modifier
                                                         .size(36.dp)
-                                                        .background(Color(0xFF2D3748), CircleShape),
+                                                        .background(Color(0xFFD9E6DD), CircleShape),
                                                     contentAlignment = Alignment.Center
                                                 ) {
                                                     Text("📦", fontSize = 14.sp)
@@ -360,14 +361,14 @@ fun ActiveOrdersScreen(
                                                 modifier = Modifier
                                                     .weight(1f)
                                                     .fillMaxHeight()
-                                                    .background(Color(0xFF1E293B), RoundedCornerShape(12.dp))
+                                                    .background(Color(0xFFE3EBE5), RoundedCornerShape(12.dp))
                                                     .padding(10.dp, vertical = 12.dp),
                                                 verticalAlignment = Alignment.CenterVertically
                                             ) {
                                                 Box(
                                                     modifier = Modifier
                                                         .size(36.dp)
-                                                        .background(Color(0xFF2D3748), CircleShape),
+                                                        .background(Color(0xFFD9E6DD), CircleShape),
                                                     contentAlignment = Alignment.Center
                                                 ) {
                                                     Text("💵", fontSize = 14.sp)
@@ -440,7 +441,7 @@ fun ActiveOrdersScreen(
 
                                 Card(
                                     modifier = Modifier.fillMaxWidth(),
-                                    colors = CardDefaults.cardColors(containerColor = Color(0xFF0E1726)),
+                                    colors = CardDefaults.cardColors(containerColor = Color(0xFFF9FAF6)),
                                     shape = RoundedCornerShape(16.dp)
                                 ) {
                                     Column(modifier = Modifier.padding(16.dp)) {
@@ -493,7 +494,7 @@ fun ActiveOrdersScreen(
                                         modifier = Modifier
                                             .weight(1.1f)
                                             .height(54.dp),
-                                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFFF7A00)),
+                                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF006B5E)),
                                         shape = RoundedCornerShape(14.dp)
                                     ) {
                                         Icon(Icons.Default.Navigation, contentDescription = null, tint = Color.White)
@@ -511,7 +512,7 @@ fun ActiveOrdersScreen(
                                         modifier = Modifier
                                             .weight(0.9f)
                                             .height(54.dp)
-                                            .border(1.dp, Color(0xFF334155), RoundedCornerShape(14.dp)),
+                                            .border(1.dp, Color(0xFFB9CDC1), RoundedCornerShape(14.dp)),
                                         colors = ButtonDefaults.outlinedButtonColors(contentColor = Color(0xFFEF4444)),
                                         shape = RoundedCornerShape(14.dp)
                                     ) {

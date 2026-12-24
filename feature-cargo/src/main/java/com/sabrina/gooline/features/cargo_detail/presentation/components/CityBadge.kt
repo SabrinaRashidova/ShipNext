@@ -1,5 +1,7 @@
 package com.sabrina.gooline.features.cargo_detail.presentation.components
 
+import com.sabrina.gooline.core.theme.TextPrimary
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -23,10 +25,10 @@ fun CityBadge(cityName: String, dotColor: Color) {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         Box(
             modifier = Modifier
-                .background(Color(0xFF1E293B), RoundedCornerShape(6.dp))
+                .background(Color(0xFFE3EBE5), RoundedCornerShape(6.dp))
                 .padding(horizontal = 10.dp, vertical = 4.dp)
         ) {
-            Text(cityName, color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+            Text(cityName, color = TextPrimary, fontSize = 11.sp, fontWeight = FontWeight.Bold)
         }
         Spacer(modifier = Modifier.height(6.dp))
         Box(modifier = Modifier.size(10.dp).background(dotColor, CircleShape))

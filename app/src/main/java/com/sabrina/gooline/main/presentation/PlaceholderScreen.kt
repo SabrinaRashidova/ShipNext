@@ -1,5 +1,7 @@
 package com.sabrina.gooline.main.presentation
 
+import com.sabrina.gooline.core.theme.TextPrimary
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -9,12 +11,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import com.sabrina.gooline.core.theme.TextPrimary
 
 @Composable
 fun PlaceholderScreen(title: String){
     Box(
-        modifier = Modifier.fillMaxSize().background(Color(0xFF0B121F)),
+        modifier = Modifier.fillMaxSize().background(Color(0xFFF4F3ED)),
         contentAlignment = Alignment.Center
     ) {
         Text(

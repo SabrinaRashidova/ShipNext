@@ -1,15 +1,70 @@
-Authentication
-GooLine uses Supabase for authentication. Phone OTP is implemented through a demo OTP provider because real SMS delivery requires an external SMS provider. In demo mode, the verification code is 123456.
-The OTP functionality is isolated behind OtpRepository, allowing the demo implementation to be replaced with a real Supabase/SMS implementation without changing the presentation layer.
+# GooLine
 
-## Wallet
+GooLine is an Android logistics marketplace connecting cargo clients with drivers. Clients can publish cargo requests, drivers can browse and manage orders, and participants can communicate in the app.
 
-Wallet and saved-card persistence use separate repository interfaces. Card data is cached in a user-scoped Room table; its schema migration is handled by `WalletDatabase`.
+**Work in progress.** GooLine is under active development. Some features use demo services or still need production integrations.
 
-Apply `supabase/migrations/202610110001_wallet_atomic_operations.sql` to the Supabase project before using the revised card and withdrawal operations. Withdrawals create a pending request atomically; a payout provider still needs to be connected before funds are actually transferred.
+## Features
 
-Top-up is intentionally unavailable until a trusted provider checkout endpoint and verified payment callback are configured. The Android client no longer writes wallet credits directly.
+- Phone and password account flows, registration, and password recovery
+- Cargo browsing, filtering, details, and active orders
+- Cargo publishing and management
+- Chat inbox with unread badges, text and image messages, editing, deletion, timestamps, and read receipts
+- Push notification handling for chat messages
+- Wallet overview, transaction history, and saved cards
+- Profile and settings screens
+- Uzbek, English, and Russian resources
 
-<img width="427" height="875" alt="image" src="https://github.com/user-attachments/assets/c1369625-553e-4888-89ec-72d1d9f8e660" />
-<img width="429" height="887" alt="image" src="https://github.com/user-attachments/assets/63d64dc2-7c59-44a6-9813-45e09dea32c1" />
+## Built with
 
+- Kotlin and Jetpack Compose
+- Material 3
+- Android ViewModel, StateFlow, and Navigation Compose
+- Hilt for dependency injection
+- Supabase Auth, PostgREST, Realtime, and Storage
+- Firebase Cloud Messaging
+- Room and DataStore
+- Gradle Kotlin DSL
+
+## Project structure
+
+| Module | Purpose |
+| --- | --- |
+| `app` | Android application, navigation, and dependency wiring |
+| `core-designsystem` | Shared theme, colors, and typography |
+| `feature-auth` | Login, registration, and account recovery |
+| `feature-cargo` | Cargo listings, details, and active orders |
+| `feature-chat` | Conversations, messages, and inbox |
+| `feature-wallet` | Wallet, cards, and transaction screens |
+| `feature-profile` | Profile and cargo publishing |
+| `feature-settings` | Settings and app information |
+| `supabase` | Database migrations |
+
+## Getting started
+
+1. Open the project in Android Studio.
+2. Use JDK 17 and install Android SDK 36.
+3. Configure your Supabase project. The app reads `SUPABASE_URL` and `SUPABASE_KEY` from `local.properties`. The values must be quoted Kotlin string literals for the Gradle build.
+4. Configure Firebase for the application variant if you want to receive push notifications.
+5. Sync Gradle and run the `demoDebug` variant on an Android device or emulator.
+
+You can also compile the demo variant from the project root.
+
+```bash
+./gradlew :app:compileDemoDebugKotlin
+```
+
+The app supports Android 7.0 and newer (API 24+).
+
+## Development status
+
+- Phone OTP currently uses a demo implementation. The demo code is `123456`. Real SMS delivery requires an SMS provider.
+- The demo and production payment variants are separate. Real top-ups require a payment provider and verified callback. Withdrawals currently create pending requests and require a payout integration to transfer funds.
+- Some hosted Supabase configuration, including chat and notification setup, may need to be configured separately from the checked-in migrations.
+
+## Screenshots
+
+<img width="360" alt="GooLine app preview" src="https://github.com/user-attachments/assets/c1369625-553e-4888-89ec-72d1d9f8e660" />
+<img width="360" alt="GooLine app preview" src="https://github.com/user-attachments/assets/63d64dc2-7c59-44a6-9813-45e09dea32c1" />
+
+Screenshots may show an earlier version of the interface as the design continues to evolve.

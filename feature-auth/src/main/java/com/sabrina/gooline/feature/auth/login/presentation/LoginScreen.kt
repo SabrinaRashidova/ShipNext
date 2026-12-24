@@ -1,5 +1,7 @@
 package com.sabrina.gooline.feature.auth.login.presentation
 
+import com.sabrina.gooline.core.theme.TextPrimary
+
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -44,7 +46,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sabrina.gooline.core.theme.GooLineSecondary
-import com.sabrina.gooline.core.theme.TextPrimary
 import com.sabrina.gooline.core.theme.TextSecondary
 import com.sabrina.gooline.feature.auth.R
 import com.sabrina.gooline.feature.auth.components.GooLineButton
@@ -108,23 +109,9 @@ fun LoginContent(
         else -> state.errorMessage?.let { stringResource(R.string.auth_unknown_error) }
     }
     Box(modifier = Modifier.fillMaxSize()) {
-        Image(
-            painter = painterResource(id = R.drawable.bg_login),
-            contentDescription = null,
-            modifier = Modifier.fillMaxSize(),
-            contentScale = ContentScale.Crop
-        )
         Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(
-                    Brush.verticalGradient(
-                        colors = listOf(
-                            Color(0xFF0B121F).copy(alpha = 0.6f),
-                            Color(0xFF0B121F).copy(alpha = 0.95f)
-                        )
-                    )
-                )
+            modifier = Modifier.fillMaxSize()
+                .background(com.sabrina.gooline.core.theme.GooLineBackground)
         )
 
         Column(
@@ -146,13 +133,13 @@ fun LoginContent(
                     fontSize = 14.sp,
                     modifier = Modifier
                         .clip(RoundedCornerShape(20.dp))
-                        .background(Color.White.copy(alpha = 0.1f))
+                        .background(TextPrimary.copy(alpha = 0.1f))
                         .padding(horizontal = 12.dp, vertical = 6.dp)
                         .clickable {}
                 )
             }
 
-            Spacer(modifier = Modifier.height(40.dp))
+            Spacer(modifier = Modifier.height(28.dp))
 
             Text(
                 text = stringResource(R.string.login_welcome_tag),
@@ -165,7 +152,7 @@ fun LoginContent(
             Text(
                 text = stringResource(R.string.login_title),
                 color = TextPrimary,
-                fontSize = 32.sp,
+                fontSize = 40.sp,
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier.padding(vertical = 4.dp)
             )
@@ -183,7 +170,7 @@ fun LoginContent(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(24.dp))
-                    .background(Color(0xFF0E1726).copy(alpha = 0.9f))
+                    .background(com.sabrina.gooline.core.theme.GooLineSurface)
                     .padding(20.dp)
             ) {
                 GooLineTextField(

@@ -1,5 +1,7 @@
 package com.sabrina.gooline.features.cargo_detail.presentation.components
 
+import com.sabrina.gooline.core.theme.TextPrimary
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -51,7 +53,7 @@ fun SpecsGrid(cargo: CargoInfo) {
 @Composable
 fun SpecBox(modifier: Modifier, title: String, value: String,icon: ImageVector, iconColor: Color) {
     Card(
-        colors = CardDefaults.cardColors(containerColor = Color(0xFF151F32)),
+        colors = CardDefaults.cardColors(containerColor = Color(0xFFFFFFFF)),
         shape = RoundedCornerShape(18.dp),
         modifier = modifier
     ) {
@@ -66,7 +68,7 @@ fun SpecBox(modifier: Modifier, title: String, value: String,icon: ImageVector, 
             }
             Spacer(modifier = Modifier.height(12.dp))
             Text(title, fontSize = 11.sp, color = Color.Gray)
-            Text(value, fontSize = 15.sp, color = Color.White, fontWeight = FontWeight.Bold)
+            Text(value, fontSize = 15.sp, color = TextPrimary, fontWeight = FontWeight.Bold)
         }
     }
 }

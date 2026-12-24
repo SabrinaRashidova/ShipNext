@@ -65,7 +65,7 @@
     <string name="login_forgot_password">Parolni unutdingizmi?</string>
     <string name="login_button_text">Kirish</string>
     <string name="login_or_divider">YOKI</string>
-    <string name="login_register_button">Yangi haydovchi sifatida ro\'yxatdan o\'tish</string>
+<!--    <string name="login_register_button">Yangi haydovchi sifatida ro\'yxatdan o\'tish</string>-->
     <string name="login_terms_disclaimer">Tizimga kirish orqali siz bizning Foydalanish shartlari va Maxfiylik siyosatimizga rozilik bildirasiz.</string>
 
     <!-- Register Screen -->

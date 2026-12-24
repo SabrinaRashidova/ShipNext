@@ -1,5 +1,7 @@
 package com.sabrina.gooline.features.orders.presentation.components
 
+import com.sabrina.gooline.core.theme.TextPrimary
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -46,15 +48,15 @@ fun FilterBottomSheet(
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
-        containerColor = Color(0xFF161F30),
-        contentColor = Color.White,
+        containerColor = Color(0xFFFFFFFF),
+        contentColor = TextPrimary,
         dragHandle = {
             Box(
                 modifier = Modifier
                     .padding(vertical = 12.dp)
                     .width(40.dp)
                     .height(4.dp)
-                    .background(Color(0xFF222E42), RoundedCornerShape(2.dp))
+                    .background(Color(0xFFE5EFEA), RoundedCornerShape(2.dp))
             )
         }
     ) {
@@ -72,7 +74,7 @@ fun FilterBottomSheet(
                     text = stringResource(R.string.orders_filter_title),
                     fontSize = 20.sp,
                     fontWeight = FontWeight.Bold,
-                    color = Color.White
+                    color = TextPrimary
                 )
                 Text(
                     text = stringResource(R.string.orders_filter_reset),
@@ -143,9 +145,9 @@ fun FilterBottomSheet(
                 },
                 valueRange = 0f..50f,
                 colors = SliderDefaults.colors(
-                    thumbColor = Color(0xFFF59E0B),
-                    activeTrackColor = Color(0xFFF59E0B),
-                    inactiveTrackColor = Color(0xFF222E42)
+                    thumbColor = Color(0xFF006B5E),
+                    activeTrackColor = Color(0xFF006B5E),
+                    inactiveTrackColor = Color(0xFFE5EFEA)
                 )
             )
             Spacer(modifier = Modifier.height(24.dp))
@@ -159,8 +161,8 @@ fun FilterBottomSheet(
                     .fillMaxWidth()
                     .height(52.dp),
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = Color(0xFFF59E0B),
-                    contentColor = Color(0xFF0B121F)
+                    containerColor = Color(0xFF006B5E),
+                    contentColor = Color.White
                 ),
                 shape = RoundedCornerShape(14.dp)
             ) {
@@ -185,7 +187,7 @@ private fun SortChip(
     Box(
         modifier = modifier
             .background(
-                color = if (isSelected) Color(0xFFF59E0B) else Color(0xFF222E42),
+                color = if (isSelected) Color(0xFF006B5E) else Color(0xFFE5EFEA),
                 shape = RoundedCornerShape(10.dp)
             )
             .clickable{onClick()}
@@ -194,7 +196,7 @@ private fun SortChip(
     ){
         Text(
             text = label,
-            color = if (isSelected) Color(0xFF0B121F) else Color.White,
+            color = if (isSelected) Color.White else TextPrimary,
             fontSize = 12.sp,
             fontWeight = FontWeight.Bold
         )

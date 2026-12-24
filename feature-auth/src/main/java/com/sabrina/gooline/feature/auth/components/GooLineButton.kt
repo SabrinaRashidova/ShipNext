@@ -1,5 +1,7 @@
 package com.sabrina.gooline.feature.auth.components
 
+import com.sabrina.gooline.core.theme.TextPrimary
+
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -21,7 +23,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.sabrina.gooline.core.theme.GooLinePrimary
-import com.sabrina.gooline.core.theme.TextPrimary
 
 @Composable
 fun GooLineButton(
@@ -40,7 +41,7 @@ fun GooLineButton(
             .fillMaxWidth()
             .height(56.dp),
         enabled = enabled && !isLoading,
-        shape = RoundedCornerShape(12.dp),
+        shape = RoundedCornerShape(16.dp),
         colors = ButtonDefaults.buttonColors(
             containerColor = containerColor,
             disabledContainerColor = containerColor.copy(alpha = 0.5f)
@@ -49,7 +50,7 @@ fun GooLineButton(
         if (isLoading) {
             CircularProgressIndicator(
                 modifier = Modifier.size(24.dp),
-                color = TextPrimary,
+                color = Color.White,
                 strokeWidth = 2.dp
             )
         } else {
@@ -57,7 +58,7 @@ fun GooLineButton(
                 Icon(
                     imageVector = it,
                     contentDescription = null,
-                    tint = TextPrimary,
+                    tint = Color.White,
                     modifier = Modifier.size(20.dp)
                 )
                 Spacer(modifier = Modifier.width(8.dp))
@@ -65,7 +66,7 @@ fun GooLineButton(
 
             Text(
                 text = text,
-                color = TextPrimary,
+                color = Color.White,
                 fontSize = 16.sp,
                 fontWeight = FontWeight.Bold
             )
@@ -75,7 +76,7 @@ fun GooLineButton(
                 Icon(
                     imageVector = it,
                     contentDescription = null,
-                    tint = TextPrimary,
+                    tint = Color.White,
                     modifier = Modifier.size(20.dp)
                 )
             }

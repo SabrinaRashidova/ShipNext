@@ -1,5 +1,7 @@
 package com.sabrina.gooline.feature.chat.presentation
 
+import com.sabrina.gooline.core.theme.TextPrimary
+
 import android.util.Log
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -76,14 +78,14 @@ fun MessageBubble(
                     } else {
                         MaterialTheme.colorScheme.surfaceVariant
                     },
-                    shape = RoundedCornerShape(18.dp)
+                    shape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp, bottomEnd = if (isMine) 4.dp else 20.dp, bottomStart = if (isMine) 20.dp else 4.dp)
                 )
                 .combinedClickable(
                     enabled = canEditMessage ||  canDeleteMessage,
                     onClick = {},
                     onLongClick = { menuExpanded = true }
                 )
-                .padding(8.dp)
+                .padding(12.dp)
         ) {
             if (message.isDeleted){
                 Text(
@@ -91,7 +93,7 @@ fun MessageBubble(
                     color = if (isMine) {
                         MaterialTheme.colorScheme.onPrimary
                     } else {
-                        Color.White
+                        TextPrimary
                     }
                 )
             }else{
@@ -126,7 +128,7 @@ fun MessageBubble(
                         color = if (isMine) {
                             MaterialTheme.colorScheme.onPrimary
                         } else {
-                            Color.White
+                            TextPrimary
                         }
                     )
                 }
@@ -139,7 +141,7 @@ fun MessageBubble(
                 color = if (isMine) {
                     MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.7f)
                 } else {
-                    Color.White.copy(alpha = 0.7f)
+                    MaterialTheme.colorScheme.onSurfaceVariant
                 }
             )
 

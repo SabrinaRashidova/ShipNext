@@ -1,5 +1,7 @@
 package com.sabrina.gooline.feature.auth.register.presentation
 
+import com.sabrina.gooline.core.theme.TextPrimary
+
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -27,7 +29,6 @@ import androidx.compose.ui.unit.sp
 import com.sabrina.gooline.feature.auth.components.GooLineButton
 import com.sabrina.gooline.feature.auth.components.GooLineTextField
 import com.sabrina.gooline.core.theme.GooLineSecondary
-import com.sabrina.gooline.core.theme.TextPrimary
 import com.sabrina.gooline.core.theme.TextSecondary
 import com.sabrina.gooline.feature.auth.R
 
@@ -48,24 +49,7 @@ fun RegisterScreen(
     }
 
     Box(modifier = Modifier.fillMaxSize()) {
-        Image(
-            painter = painterResource(id = R.drawable.bg_login),
-            contentDescription = null,
-            modifier = Modifier.fillMaxSize(),
-            contentScale = ContentScale.Crop
-        )
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(
-                    Brush.verticalGradient(
-                        colors = listOf(
-                            Color(0xFF0B121F).copy(alpha = 0.6f),
-                            Color(0xFF0B121F).copy(alpha = 0.95f)
-                        )
-                    )
-                )
-        )
+        Box(modifier = Modifier.fillMaxSize().background(com.sabrina.gooline.core.theme.GooLineBackground))
 
         Column(
             modifier = Modifier
@@ -107,7 +91,7 @@ fun RegisterScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(24.dp))
-                    .background(Color(0xFF0E1726).copy(alpha = 0.9f))
+                    .background(Color(0xFFF9FAF6).copy(alpha = 0.9f))
                     .padding(20.dp)
             ) {
                 GooLineTextField(

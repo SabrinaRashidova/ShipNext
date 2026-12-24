@@ -1,14 +1,22 @@
 package com.sabrina.gooline.main.presentation
 
+import com.sabrina.gooline.core.theme.TextPrimary
+
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.widget.Toast
 import androidx.annotation.RequiresApi
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationBarItemDefaults
@@ -36,7 +44,6 @@ import androidx.navigation.compose.rememberNavController
 import com.sabrina.gooline.BuildConfig
 import com.sabrina.gooline.core.theme.GooLineSecondary
 import com.sabrina.gooline.R
-import com.sabrina.gooline.core.theme.TextPrimary
 import com.sabrina.gooline.core.theme.TextSecondary
 import com.sabrina.gooline.feature.auth.navigation.LoginRoute
 import com.sabrina.gooline.features.active_orders.presentation.ActiveOrdersScreen
@@ -82,45 +89,47 @@ fun MainScreen(
 
     Scaffold(
         bottomBar = {
-            NavigationBar(
-                containerColor = Color(0xFF0E1726),
-                tonalElevation = 8.dp
+            val navBackStackEntry by bottomNavController.currentBackStackEntryAsState()
+            val currentDestination = navBackStackEntry?.destination
+            androidx.compose.foundation.layout.Column(
+                modifier = Modifier.fillMaxWidth()
+                    .background(MaterialTheme.colorScheme.surface)
+                    .navigationBarsPadding()
             ) {
-                val navBackStackEntry by bottomNavController.currentBackStackEntryAsState()
-                val currentDestination = navBackStackEntry?.destination
-
-                items.forEach { item ->
-                    val isSelected = currentDestination?.hierarchy?.any{ it.hasRoute(item.route::class)} == true
-
-                    NavigationBarItem(
-                        icon = {
-                            Icon(
-                                imageVector = item.icon,
-                                contentDescription = stringResource(item.titleRes),
-                                tint = if (isSelected) GooLineSecondary else TextSecondary
-                            )
-                        },
-                        label = {
-                            Text(
-                                text = stringResource(item.titleRes),
-                                color = if (isSelected) TextPrimary else TextSecondary,
-                                style = MaterialTheme.typography.labelMedium
-                            )
-                        },
-                        selected = isSelected,
-                        colors = NavigationBarItemDefaults.colors(
-                            indicatorColor = Color(0xFF1E293B)
-                        ),
-                        onClick = {
-                                bottomNavController.navigate(item.route) {
-                                    popUpTo(bottomNavController.graph.findStartDestination().id){
-                                        saveState = true
+                androidx.compose.material3.HorizontalDivider(color = com.sabrina.gooline.core.theme.GooLineCardBorder)
+                androidx.compose.foundation.layout.Row(
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 8.dp),
+                    horizontalArrangement = androidx.compose.foundation.layout.Arrangement.SpaceAround
+                ) {
+                    items.forEach { item ->
+                        val selected = currentDestination?.hierarchy?.any { it.hasRoute(item.route::class) } == true
+                        androidx.compose.foundation.layout.Column(
+                            modifier = Modifier.weight(1f)
+                                .clip(androidx.compose.foundation.shape.RoundedCornerShape(16.dp))
+                                .clickable {
+                                    bottomNavController.navigate(item.route) {
+                                        popUpTo(bottomNavController.graph.findStartDestination().id) { saveState = true }
+                                        launchSingleTop = true
+                                        restoreState = true
                                     }
-                                    launchSingleTop = true
-                                    restoreState = true
-                                }
+                                }.padding(vertical = 4.dp),
+                            horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally
+                        ) {
+                            androidx.compose.foundation.layout.Box(
+                                modifier = Modifier.size(width = 52.dp, height = 30.dp)
+                                    .background(if (selected) MaterialTheme.colorScheme.primaryContainer else Color.Transparent,
+                                        androidx.compose.foundation.shape.CircleShape),
+                                contentAlignment = androidx.compose.ui.Alignment.Center
+                            ) {
+                                Icon(item.icon, contentDescription = null,
+                                    tint = if (selected) MaterialTheme.colorScheme.primary else TextSecondary,
+                                    modifier = Modifier.size(21.dp))
+                            }
+                            Text(stringResource(item.titleRes), style = MaterialTheme.typography.labelSmall,
+                                color = if (selected) MaterialTheme.colorScheme.primary else TextSecondary,
+                                fontWeight = if (selected) androidx.compose.ui.text.font.FontWeight.Bold else androidx.compose.ui.text.font.FontWeight.Medium)
                         }
-                    )
+                    }
                 }
             }
         }

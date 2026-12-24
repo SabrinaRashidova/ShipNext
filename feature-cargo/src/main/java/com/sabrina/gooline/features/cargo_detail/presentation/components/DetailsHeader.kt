@@ -1,5 +1,7 @@
 package com.sabrina.gooline.features.cargo_detail.presentation.components
 
+import com.sabrina.gooline.core.theme.TextPrimary
+
 import android.content.Intent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -42,14 +44,14 @@ fun DetailsHeader(
     ) {
         IconButton(
             onClick = onBackClick,
-            modifier = Modifier.background(Color(0xFF1E293B).copy(alpha = 0.6f), CircleShape)
+            modifier = Modifier.background(Color(0xFFE3EBE5).copy(alpha = 0.6f), CircleShape)
         ) {
-            Icon(Icons.Default.ArrowBack, contentDescription = stringResource(R.string.cargo_detail_back), tint = Color.White)
+            Icon(Icons.Default.ArrowBack, contentDescription = stringResource(R.string.cargo_detail_back), tint = TextPrimary)
         }
 
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Text(stringResource(R.string.cargo_detail_header_tag), fontSize = 11.sp, color = Color.Gray, fontWeight = FontWeight.SemiBold)
-            Text(stringResource(R.string.cargo_detail_title_format, cargoId), fontSize = 18.sp, color = Color.White, fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.cargo_detail_title_format, cargoId), fontSize = 18.sp, color = TextPrimary, fontWeight = FontWeight.Bold)
         }
 
         IconButton(
@@ -67,9 +69,9 @@ fun DetailsHeader(
                     context.startActivity(Intent.createChooser(shareIntent, context.getString(R.string.cargo_detail_share_chooser)))
                 }
             },
-            modifier = Modifier.background(Color(0xFF1E293B).copy(alpha = 0.6f), CircleShape)
+            modifier = Modifier.background(Color(0xFFE3EBE5).copy(alpha = 0.6f), CircleShape)
         ) {
-            Icon(Icons.Default.Share, contentDescription = stringResource(R.string.cargo_detail_share), tint = Color.White)
+            Icon(Icons.Default.Share, contentDescription = stringResource(R.string.cargo_detail_share), tint = TextPrimary)
         }
     }
 }

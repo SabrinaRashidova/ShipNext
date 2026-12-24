@@ -1,5 +1,7 @@
 package com.sabrina.gooline.features.cargo_detail.presentation.components
 
+import com.sabrina.gooline.core.theme.TextPrimary
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -28,7 +30,7 @@ fun AdditionalNotesCard(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(20.dp))
-            .background(Color(0xFF131C2E))
+            .background(Color(0xFFF9FAF6))
             .padding(16.dp)
     ) {
         Text(
@@ -41,7 +43,7 @@ fun AdditionalNotesCard(
         Spacer(modifier = Modifier.height(8.dp))
         Text(
             text = notes,
-            color = Color.White,
+            color = TextPrimary,
             fontSize = 14.sp,
             lineHeight = 20.sp
         )

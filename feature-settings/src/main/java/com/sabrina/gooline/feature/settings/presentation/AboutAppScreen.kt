@@ -1,5 +1,7 @@
 package com.sabrina.gooline.feature.settings.presentation
 
+import com.sabrina.gooline.core.theme.TextPrimary
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -52,12 +54,12 @@ fun AboutAppScreen(
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                     contentDescription = stringResource(R.string.navigate_back),
-                    tint = Color.White
+                    tint = TextPrimary
                 )
             }
             Text(
                 text = stringResource(R.string.about_title),
-                color = Color.White,
+                color = TextPrimary,
                 fontSize = 22.sp,
                 fontWeight = FontWeight.Bold
             )
@@ -85,7 +87,7 @@ fun AboutAppScreen(
                 )
                 Text(
                     text = "GooLine",
-                    color = Color.White,
+                    color = TextPrimary,
                     fontSize = 26.sp,
                     fontWeight = FontWeight.ExtraBold
                 )

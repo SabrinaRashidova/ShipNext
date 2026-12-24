@@ -1,5 +1,7 @@
 package com.sabrina.gooline.features.wallet.presentation.tab.cards
 
+import com.sabrina.gooline.core.theme.TextPrimary
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -71,7 +73,7 @@ fun EmptyCardsCard(
 
             Text(
                 text = stringResource(R.string.wallet_cards_empty_title),
-                color = Color.White,
+                color = TextPrimary,
                 fontSize = 16.sp,
                 fontWeight = FontWeight.Bold
             )

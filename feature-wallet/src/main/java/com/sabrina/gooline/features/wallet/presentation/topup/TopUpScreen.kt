@@ -1,5 +1,7 @@
 package com.sabrina.gooline.features.wallet.presentation.topup
 
+import com.sabrina.gooline.core.theme.TextPrimary
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -74,7 +76,7 @@ fun TopUpScreen(
                 title ={
                     Text(
                         text = stringResource(id = R.string.top_up_title),
-                        color = Color.White,
+                        color = TextPrimary,
                         fontSize = 18.sp,
                         fontWeight = FontWeight.Bold
                     )
@@ -84,7 +86,7 @@ fun TopUpScreen(
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription = stringResource(R.string.top_up_back_desc),
-                            tint = Color.White
+                            tint = TextPrimary
                         )
                     }
                 },
@@ -155,7 +157,7 @@ fun TopUpScreen(
                                     }
                                     Text(
                                         text = provider.displayName,
-                                        color = Color.White,
+                                        color = TextPrimary,
                                         fontSize = 15.sp,
                                         fontWeight = FontWeight.SemiBold
                                     )
@@ -212,8 +214,8 @@ fun TopUpScreen(
                         unfocusedContainerColor = GooLineBackgroundDarker,
                         focusedBorderColor = GooLineSecondary,
                         unfocusedBorderColor = GooLineCardBorder,
-                        focusedTextColor = Color.White,
-                        unfocusedTextColor = Color.White
+                        focusedTextColor = TextPrimary,
+                        unfocusedTextColor = TextPrimary
                     )
                 )
 
@@ -242,7 +244,7 @@ fun TopUpScreen(
                         ){
                             Text(
                                 text = stringResource(R.string.preset_thousand_format, amount / 1000),
-                                color = if (isPresetSelected) GooLineButtonTextDark else Color.White,
+                                color = if (isPresetSelected) GooLineButtonTextDark else TextPrimary,
                                 fontSize = 13.sp,
                                 fontWeight = FontWeight.Bold
                             )

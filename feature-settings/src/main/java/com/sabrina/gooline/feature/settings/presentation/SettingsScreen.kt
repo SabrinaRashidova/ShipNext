@@ -1,5 +1,7 @@
 package com.sabrina.gooline.feature.settings.presentation
 
+import com.sabrina.gooline.core.theme.TextPrimary
+
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -45,12 +47,12 @@ fun SettingsScreen(
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                     contentDescription = null,
-                    tint = Color.White
+                    tint = TextPrimary
                 )
             }
             Text(
                 text = stringResource(R.string.settings_title),
-                color = Color.White,
+                color = TextPrimary,
                 fontSize = 22.sp
             )
         }
@@ -79,7 +81,7 @@ fun SettingsScreen(
 
         Text(
             text = stringResource(R.string.settings_about_app),
-            color = Color.White,
+            color = TextPrimary,
             modifier = Modifier
                 .fillMaxWidth()
                 .clickable(onClick = onAboutClick)
@@ -117,7 +119,7 @@ private fun LanguageOption(
         )
         Text(
             text = label,
-            color = Color.White,
+            color = TextPrimary,
             modifier = Modifier.padding(start = 12.dp)
         )
     }
