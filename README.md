@@ -64,7 +64,9 @@ The app supports Android 7.0 and newer (API 24+).
 
 ## Screenshots
 
-<img width="360" alt="GooLine app preview" src="https://github.com/user-attachments/assets/c1369625-553e-4888-89ec-72d1d9f8e660" />
-<img width="360" alt="GooLine app preview" src="https://github.com/user-attachments/assets/63d64dc2-7c59-44a6-9813-45e09dea32c1" />
+<img width="342" height="740" alt="image" src="https://github.com/user-attachments/assets/d31d7b38-4303-4e89-b3b9-17073dfb838a" />
+
+<img width="338" height="739" alt="image" src="https://github.com/user-attachments/assets/a93c5ea4-6a22-40ec-bf6c-2197fc7b5c56" />
+
 
 Screenshots may show an earlier version of the interface as the design continues to evolve.
