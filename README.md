@@ -1,8 +1,8 @@
-# GooLine
+# Ship Next
 
-GooLine is an Android logistics marketplace connecting cargo clients with drivers. Clients can publish cargo requests, drivers can browse and manage orders, and participants can communicate in the app.
+Ship Next is an Android logistics marketplace connecting cargo clients with drivers. Clients can publish cargo requests, drivers can browse and manage orders, and participants can communicate in the app.
 
-**Work in progress.** GooLine is under active development. Some features use demo services or still need production integrations.
+**Work in progress.** Ship Next is under active development. Some features use demo services or still need production integrations.
 
 ## Features
 
@@ -64,7 +64,4 @@ The app supports Android 7.0 and newer (API 24+).
 
 ## Screenshots
 
-<img width="360" alt="GooLine app preview" src="https://github.com/user-attachments/assets/c1369625-553e-4888-89ec-72d1d9f8e660" />
-<img width="360" alt="GooLine app preview" src="https://github.com/user-attachments/assets/63d64dc2-7c59-44a6-9813-45e09dea32c1" />
-
-Screenshots may show an earlier version of the interface as the design continues to evolve.
+![Ship Next profile and cargo publishing screen](docs/screenshots/ship-next-profile.png)
