@@ -68,5 +68,10 @@ The app supports Android 7.0 and newer (API 24+).
 
 <img width="338" height="739" alt="image" src="https://github.com/user-attachments/assets/a93c5ea4-6a22-40ec-bf6c-2197fc7b5c56" />
 
+<img width="348" height="752" alt="image" src="https://github.com/user-attachments/assets/36312649-1dc1-49db-9c1d-314b3561ab4b" />
+<img width="327" height="727" alt="image" src="https://github.com/user-attachments/assets/45bc42e0-ed6b-4a5b-ba65-cc04a0c40e62" />
+
+
+
 
 Screenshots may show an earlier version of the interface as the design continues to evolve.
