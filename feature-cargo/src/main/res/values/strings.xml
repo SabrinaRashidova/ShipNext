@@ -92,7 +92,7 @@
     <string name="cargo_detail_header_tag">BUYURTMA</string>
     <string name="cargo_detail_title_format">Yuk #%1$s</string>
     <string name="cargo_detail_share">Ulashish</string>
-    <string name="cargo_detail_share_text">GooLine ilovasidagi yangi yuk buyurtmasi!\nYuk ID: #%1$s</string>
+    <string name="cargo_detail_share_text">Ship Next ilovasidagi yangi yuk buyurtmasi!\nYuk ID: #%1$s</string>
     <string name="cargo_detail_share_chooser">Yukni ulashish</string>
     <string name="cargo_detail_loading">Yuklanmoqda...</string>
     <string name="cargo_detail_load_error">Yuk ma\'lumotlarini yuklashda xatolik yuz berdi</string>

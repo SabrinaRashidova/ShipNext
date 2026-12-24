@@ -8,7 +8,7 @@ plugins {
 }
 
 android {
-    namespace = "com.sabrina.gooline.features.cargo"
+    namespace = "com.sabrina.shipnext.features.cargo"
     compileSdk {
         version = release(36)
     }

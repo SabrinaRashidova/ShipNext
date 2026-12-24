@@ -18,7 +18,7 @@
     <string name="orders_apply_filter">Show results</string>
 
     <!-- Shared navigation, active orders, and report strings -->
-    <string name="app_name">GooLine</string>
+    <string name="app_name">Ship Next</string>
     <string name="nav_orders">Cargos</string>
     <string name="nav_process">In progress</string>
     <string name="nav_wallet">Wallet</string>

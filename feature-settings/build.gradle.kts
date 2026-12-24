@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.sabrina.gooline.feature.settings"
+    namespace = "com.sabrina.shipnext.feature.settings"
     compileSdk {
         version = release(36)
     }

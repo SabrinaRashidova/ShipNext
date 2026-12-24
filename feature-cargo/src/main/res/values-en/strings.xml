@@ -93,7 +93,7 @@
     <string name="cargo_detail_header_tag">ORDER</string>
     <string name="cargo_detail_title_format">Cargo #%1$s</string>
     <string name="cargo_detail_share">Share</string>
-    <string name="cargo_detail_share_text">New cargo order in GooLine!\nCargo ID: #%1$s</string>
+    <string name="cargo_detail_share_text">New cargo order in Ship Next!\nCargo ID: #%1$s</string>
     <string name="cargo_detail_share_chooser">Share cargo</string>
     <string name="cargo_detail_loading">Loading...</string>
     <string name="cargo_detail_load_error">Could not load cargo details</string>

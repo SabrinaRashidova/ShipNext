@@ -13,13 +13,13 @@
         android:label="@string/app_name"
         android:roundIcon="@drawable/truck"
         android:supportsRtl="true"
-        android:theme="@style/Theme.GooLine"
-        android:name=".app.GoolineApplication">
+        android:theme="@style/Theme.ShipNext"
+        android:name=".app.ShipNextApplication">
         <activity
             android:name=".MainActivity"
             android:exported="true"
             android:label="@string/app_name"
-            android:theme="@style/Theme.GooLine"
+            android:theme="@style/Theme.ShipNext"
             android:launchMode="singleTop">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -36,7 +36,7 @@
                 android:value="true" />
         </service>
         <service
-            android:name=".app.GoolineFirebaseMessagingService"
+            android:name=".app.ShipNextFirebaseMessagingService"
             android:exported="false">
             <intent-filter>
                 <action android:name="com.google.firebase.MESSAGING_EVENT" />

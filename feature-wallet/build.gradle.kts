@@ -9,7 +9,7 @@ plugins {
 }
 
 android {
-    namespace = "com.sabrina.gooline.features.wallet"
+    namespace = "com.sabrina.shipnext.features.wallet"
     compileSdk {
         version = release(36)
     }

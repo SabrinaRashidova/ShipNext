@@ -9,7 +9,7 @@
     <string name="language_english">English</string>
 
     <string name="about_title">О приложении</string>
-    <string name="about_description">GooLine — логистическое приложение, которое связывает заказчиков и водителей.</string>
+    <string name="about_description">Ship Next — логистическое приложение, которое связывает заказчиков и водителей.</string>
     <string name="about_version">Версия %1$s</string>
 
     <string name="navigate_back">Назад</string>

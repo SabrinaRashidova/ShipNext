@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">GooLine</string>
+    <string name="app_name">Ship Next</string>
 
     <!-- App Navigation -->
     <string name="nav_orders">Yuklar</string>

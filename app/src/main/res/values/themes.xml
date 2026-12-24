@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <style name="Theme.GooLine" parent="Theme.AppCompat.DayNight.NoActionBar">
+    <style name="Theme.ShipNext" parent="Theme.AppCompat.DayNight.NoActionBar">
         <!-- Sets the status bar color to match your dark background -->
-        <item name="android:statusBarColor">@color/gooline_background</item>
+        <item name="android:statusBarColor">@color/shipnext_background</item>
 
         <!-- Forces status bar icons (clock, battery, wifi) to white -->
         <item name="android:windowLightStatusBar">false</item>
 
         <!-- Optional: Matches the bottom navigation bar color too -->
-        <item name="android:navigationBarColor">@color/gooline_background</item>
+        <item name="android:navigationBarColor">@color/shipnext_background</item>
     </style>
 
 </resources>

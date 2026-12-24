@@ -14,11 +14,11 @@ plugins {
 }
 
 android {
-    namespace = "com.sabrina.gooline"
+    namespace = "com.sabrina.shipnext"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.sabrina.gooline"
+        applicationId = "com.sabrina.shipnext"
         minSdk = 24
         targetSdk = 36
         versionCode = 1

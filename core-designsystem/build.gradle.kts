@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.sabrina.gooline.core.designsystem"
+    namespace = "com.sabrina.shipnext.core.designsystem"
     compileSdk {
         version = release(36)
     }

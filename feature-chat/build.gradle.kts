@@ -9,7 +9,7 @@ plugins {
 }
 
 android {
-    namespace = "com.sabrina.gooline.feature.chat"
+    namespace = "com.sabrina.shipnext.feature.chat"
     compileSdk {
         version = release(36)
     }

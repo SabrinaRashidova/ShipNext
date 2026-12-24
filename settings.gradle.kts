@@ -22,7 +22,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "GooLine"
+rootProject.name = "Ship Next"
 include(":app")
 include(":core-designsystem")
 include(":feature-cargo")
