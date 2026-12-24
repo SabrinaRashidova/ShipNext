@@ -64,4 +64,9 @@ The app supports Android 7.0 and newer (API 24+).
 
 ## Screenshots
 
-![Ship Next profile and cargo publishing screen](docs/screenshots/ship-next-profile.png)
+<img width="344" height="751" alt="image" src="https://github.com/user-attachments/assets/f044c8ce-341c-48ec-aee1-e080bd02fdbc" />
+<img width="346" height="750" alt="image" src="https://github.com/user-attachments/assets/f75f98ea-b27d-4992-9831-b41b2d0c15cc" />
+<img width="340" height="740" alt="image" src="https://github.com/user-attachments/assets/9e99af47-b18b-41fe-aabf-790383be0896" />
+
+
+
