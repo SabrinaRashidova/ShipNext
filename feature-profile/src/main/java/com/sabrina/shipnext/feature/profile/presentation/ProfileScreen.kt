@@ -138,7 +138,7 @@ fun ProfileScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFFF4F3ED))
+            .background(Color(0xFFF6F7F2))
             .verticalScroll(rememberScrollState())
             .padding(horizontal = 16.dp, vertical = 20.dp)
     ) {
@@ -204,8 +204,8 @@ fun ProfileScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .background(
-                        brush = Brush.horizontalGradient(
-                            colors = listOf(Color(0xFFD5EDE2), Color(0xFFB9DFCE))
+                        brush = Brush.linearGradient(
+                            colors = listOf(Color(0xFF0B7468), Color(0xFF155B52))
                         )
                     )
                     .padding(20.dp)
@@ -218,7 +218,7 @@ fun ProfileScreen(
                     ) {
                         Text(
                             text = stringResource(R.string.profile_balance_title),
-                            color = TextPrimary.copy(alpha = 0.8f),
+                            color = Color.White.copy(alpha = 0.76f),
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold,
                             letterSpacing = 1.sp
@@ -226,14 +226,14 @@ fun ProfileScreen(
                         Icon(
                             imageVector = Icons.Default.Wallet,
                             contentDescription = null,
-                            tint = TextPrimary.copy(alpha = 0.8f),
+                            tint = Color.White.copy(alpha = 0.9f),
                             modifier = Modifier.size(22.dp)
                         )
                     }
                     Spacer(modifier = Modifier.height(6.dp))
                     Text(
                         text = "${state.balance} UZS",
-                        color = TextPrimary,
+                        color = Color.White,
                         fontSize = 26.sp,
                         fontWeight = FontWeight.Bold
                     )
@@ -265,7 +265,7 @@ fun ProfileScreen(
                         ) {
                             Text(
                                 text = stringResource(R.string.profile_history),
-                                color = TextPrimary,
+                                color = Color.White,
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 14.sp
                             )
@@ -290,7 +290,8 @@ fun ProfileScreen(
         Card(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(20.dp),
-            colors = CardDefaults.cardColors(containerColor = Color(0xFFFFFFFF))
+            colors = CardDefaults.cardColors(containerColor = Color(0xFFFFFFFF)),
+            border = androidx.compose.material3.CardDefaults.outlinedCardBorder()
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
                 // From Location Field
@@ -489,12 +490,16 @@ fun ProfileScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(50.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = Color.White),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = ShipNextSecondary,
+                        contentColor = Color.White,
+                        disabledContainerColor = ShipNextSecondary.copy(alpha = 0.55f)
+                    ),
                     shape = RoundedCornerShape(14.dp)
                 ) {
                     if (state.isPublishing){
                         CircularProgressIndicator(
-                            color = TextPrimary,
+                            color = Color.White,
                             modifier = Modifier.size(22.dp),
                             strokeWidth = 2.dp
                         )
@@ -502,13 +507,13 @@ fun ProfileScreen(
                         Icon(
                             imageVector = Icons.Default.Add,
                             contentDescription = null,
-                            tint = TextPrimary,
+                            tint = Color.White,
                             modifier = Modifier.size(18.dp)
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
                             text = stringResource(R.string.profile_publish_cargo),
-                            color = TextPrimary,
+                            color = Color.White,
                             fontSize = 15.sp,
                             fontWeight = FontWeight.Bold
                         )
